@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-11-29T22:11:22.859958+00:00"
+  "generated_at": "2026-11-30T01:22:16.493614+00:00"
  },
  "season": 2026,
  "week": 12,
@@ -8,21 +8,6 @@
  "live": true,
  "rule_mph": 10,
  "spots": [
-  {
-   "game_id": "2026_12_SEA_SF",
-   "week": 12,
-   "gameday": "2026-11-29",
-   "gametime": "16:25",
-   "weekday": "Sunday",
-   "kickoff_utc": "2026-11-29T21:25:00+00:00",
-   "away_team": "SEA",
-   "home_team": "SF",
-   "forecast_mph": 11.8,
-   "gust_mph": 23.3,
-   "total": 41.5,
-   "spot": true,
-   "locked_at": "2026-11-28T22:49:02.598103+00:00"
-  },
   {
    "game_id": "2026_12_LV_CLE",
    "week": 12,
@@ -41,11 +26,21 @@
  ],
  "outdoor_games": 8,
  "record": {
-  "under": 5,
+  "under": 6,
   "over": 3,
   "push": 0
  },
  "past": [
+  {
+   "game_id": "2026_12_SEA_SF",
+   "week": 12,
+   "away_team": "SEA",
+   "home_team": "SF",
+   "forecast_mph": 11.8,
+   "total": 41.5,
+   "final": 37,
+   "result": "under"
+  },
   {
    "game_id": "2026_12_NO_CIN",
    "week": 12,
