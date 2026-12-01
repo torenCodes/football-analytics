@@ -2,17 +2,20 @@ name: Football Wind Watch
 
 on:
   schedule:
-    # Game-day refreshes, so a Wind Watch spot reflects the forecast close to kickoff
-    # (the rule was tested on short-range forecasts). A game's numbers freeze at its own
-    # kickoff, so a run only ever touches games that haven't started. The Tuesday-Friday
-    # refreshes come from the Betting scan, which runs this script too.
-    # NOTE: cron is UTC-only -- these assume EST (UTC-5). During EDT they fire an hour later in ET.
-    - cron: '17 21 * * 4'  # Thursday ~4pm ET, before the night game
-    - cron: '17 17 * * 6'  # Saturday ~noon ET, for late-season Saturday games
-    - cron: '17 15 * * 0'  # Sunday ~10am ET, before the early games
-    - cron: '17 19 * * 0'  # Sunday ~2pm ET, before the late games
-    - cron: '17 23 * * 0'  # Sunday ~6pm ET, before the night game
-    - cron: '17 22 * * 1'  # Monday ~5pm ET, before the night game
+    # GitHub starts scheduled runs late, and by a lot: through November 2026 runs began
+    # 4-12 hours after their cron time, and the Tuesday-morning ones were the worst
+    # (set for 1am-6am ET, they started 9-11 hours late on Nov 17 and Nov 24, and on
+    # Dec 1 none had started by 11am ET). Exact times can't be relied on, so this
+    # schedule buys chances instead: a run without a real diff commits nothing, so
+    # extra runs are free, and whichever lands first after nflverse posts new data
+    # publishes it. Times are UTC; ET is UTC-5 in winter, UTC-4 before Nov 1.
+    #   Every two hours on game days. A run only touches games that haven't kicked off,
+    #   so each extra run just moves a forecast closer to kickoff. Tuesday-Friday
+    #   refreshes come from the Betting scan, which runs this script too.
+    - cron: '17 */2 * * 4'    # Thursday
+    - cron: '17 */2 * * 6'    # Saturday
+    - cron: '17 */2 * * 0'    # Sunday
+    - cron: '17 */2 * * 1'    # Monday
   workflow_dispatch:
 
 permissions:
@@ -44,5 +47,10 @@ jobs:
           git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
           git add data/betting
           git diff --staged --quiet || git commit -m "chore: wind watch $(date -u +%Y-%m-%dT%H:%M)Z"
-          git pull --rebase -Xtheirs origin ${{ github.ref_name }}
-          git push origin HEAD:${{ github.ref_name }}
+          # Another scan may push between this run's pull and push; retry rather than fail.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase -Xtheirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 15))
+          done
+          exit 1
