@@ -20,18 +20,24 @@ HISTORY_SEASONS = list(range(HISTORY_START, CURRENT_SEASON))  # completed season
 ALL_SEASONS = list(range(HISTORY_START, CURRENT_SEASON + 1))  # includes in-progress/upcoming season
 
 
+RETRY_WAITS = (60, 120, 240, 480)  # seconds before each retry; 15 minutes in all
+
+
 def _fetch(loader, **kwargs):
     """nflverse downloads occasionally arrive cut off ("parquet: File out of
-    specification" on 2026-12-01), which used to fail the whole scan. Try again
-    a couple of times before giving up."""
-    for attempt in range(3):
+    specification"), which used to fail the whole scan. On 2026-12-01 three
+    tries 20 and 40 seconds apart all failed, each on a different season's
+    file, so the bad patch outlasted a short wait. Waits now double from a
+    minute, five tries in all; a multi-season load re-downloads every season
+    on each try, so a single cut-off file sends it around again."""
+    for attempt, wait in enumerate(RETRY_WAITS + (None,)):
         try:
             return loader(**kwargs)
         except Exception as e:  # nflreadpy raises ValueError for a truncated file, network errors otherwise
-            if attempt == 2:
+            if wait is None:
                 raise
-            print(f"  retrying {loader.__name__} after: {str(e)[:120]}")
-            time.sleep(20 * (attempt + 1))
+            print(f"  try {attempt + 1} of {len(RETRY_WAITS) + 1} for {loader.__name__} failed, waiting {wait}s: {str(e)[:120]}", flush=True)
+            time.sleep(wait)
 
 
 def _save(df, name):
