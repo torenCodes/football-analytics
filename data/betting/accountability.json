@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T15:57:13.310652+00:00"
+    "generated_at": "2026-12-01T16:42:57.534426+00:00"
   },
   "weeks_graded": 13,
   "ats": {
@@ -61,8 +61,7 @@
       "weeks": [
         10,
         11,
-        12,
-        13
+        12
       ],
       "ats": {
         "graded": 41,
@@ -77,6 +76,24 @@
       "games": 43,
       "model_corr": 0.586,
       "vegas_corr": 0.635
+    },
+    "v2.1": {
+      "weeks": [
+        13
+      ],
+      "ats": {
+        "graded": 0,
+        "correct": 0,
+        "accuracy": null
+      },
+      "outright": {
+        "graded": 0,
+        "correct": 0,
+        "accuracy": null
+      },
+      "games": 0,
+      "model_corr": null,
+      "vegas_corr": null
     }
   },
   "season_to_date": [
@@ -2808,8 +2825,8 @@
     {
       "season": 2026,
       "week": 13,
-      "model_version": "v2",
-      "locked_at": "2026-12-01T15:57:13.302375+00:00",
+      "model_version": "v2.1",
+      "locked_at": "2026-12-01T16:42:57.525060+00:00",
       "ats": {
         "graded": 0,
         "correct": 0,
@@ -2838,9 +2855,9 @@
           "game_id": "2026_13_CIN_CLE",
           "home_team": "CLE",
           "away_team": "CIN",
-          "model_margin_home": -6.5,
+          "model_margin_home": -7.5,
           "spread_home": -7.0,
-          "our_pick": "home",
+          "our_pick": "away",
           "no_lean": false,
           "result": null,
           "push": null,
@@ -2890,10 +2907,10 @@
           "game_id": "2026_13_LAC_TB",
           "home_team": "TB",
           "away_team": "LAC",
-          "model_margin_home": 7.0,
+          "model_margin_home": 11.4,
           "spread_home": 7.0,
-          "our_pick": null,
-          "no_lean": true,
+          "our_pick": "home",
+          "no_lean": false,
           "result": null,
           "push": null,
           "correct": null,
@@ -2904,7 +2921,7 @@
           "home_team": "NYG",
           "away_team": "SF",
           "model_margin_home": -4.8,
-          "spread_home": -6.0,
+          "spread_home": -6.5,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
@@ -2929,7 +2946,7 @@
           "game_id": "2026_13_MIA_DEN",
           "home_team": "DEN",
           "away_team": "MIA",
-          "model_margin_home": 10.8,
+          "model_margin_home": 8.3,
           "spread_home": 14.5,
           "our_pick": "away",
           "no_lean": false,
@@ -2955,7 +2972,7 @@
           "game_id": "2026_13_BUF_NE",
           "home_team": "NE",
           "away_team": "BUF",
-          "model_margin_home": -5.5,
+          "model_margin_home": -1.7,
           "spread_home": -9.5,
           "our_pick": "home",
           "no_lean": false,
@@ -2968,7 +2985,7 @@
           "game_id": "2026_13_CAR_MIN",
           "home_team": "MIN",
           "away_team": "CAR",
-          "model_margin_home": 0.4,
+          "model_margin_home": 2.9,
           "spread_home": 6.5,
           "our_pick": "away",
           "no_lean": false,
@@ -2981,9 +2998,9 @@
           "game_id": "2026_13_HOU_PIT",
           "home_team": "PIT",
           "away_team": "HOU",
-          "model_margin_home": -2.1,
+          "model_margin_home": -3.1,
           "spread_home": -2.5,
-          "our_pick": "home",
+          "our_pick": "away",
           "no_lean": false,
           "result": null,
           "push": null,
