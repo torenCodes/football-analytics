@@ -1,36 +1,61 @@
 {
  "meta": {
-  "generated_at": "2026-11-30T04:17:31.289099+00:00"
+  "generated_at": "2026-12-01T10:57:43.931379+00:00"
  },
  "season": 2026,
- "week": 12,
+ "week": 13,
  "first_week": 9,
  "live": true,
  "rule_mph": 10,
  "spots": [
   {
-   "game_id": "2026_12_LV_CLE",
-   "week": 12,
-   "gameday": "2026-11-29",
+   "game_id": "2026_13_WAS_TEN",
+   "week": 13,
+   "gameday": "2026-12-06",
+   "gametime": "13:00",
+   "weekday": "Sunday",
+   "kickoff_utc": "2026-12-06T18:00:00+00:00",
+   "away_team": "WAS",
+   "home_team": "TEN",
+   "forecast_mph": 13.8,
+   "gust_mph": 39.1,
+   "total": 48.5,
+   "spot": true,
+   "locked_at": "2026-12-01T10:57:43.931379+00:00"
+  },
+  {
+   "game_id": "2026_13_HOU_PIT",
+   "week": 13,
+   "gameday": "2026-12-06",
    "gametime": "20:20",
    "weekday": "Sunday",
-   "kickoff_utc": "2026-11-30T01:20:00+00:00",
-   "away_team": "LV",
-   "home_team": "CLE",
-   "forecast_mph": 13.1,
-   "gust_mph": 28.0,
-   "total": 38.5,
+   "kickoff_utc": "2026-12-07T01:20:00+00:00",
+   "away_team": "HOU",
+   "home_team": "PIT",
+   "forecast_mph": 14.6,
+   "gust_mph": 37.8,
+   "total": 40.5,
    "spot": true,
-   "locked_at": "2026-11-29T22:11:22.859958+00:00"
+   "locked_at": "2026-12-01T10:57:43.931379+00:00"
   }
  ],
- "outdoor_games": 8,
+ "outdoor_games": 9,
  "record": {
-  "under": 6,
+  "under": 7,
   "over": 3,
   "push": 0
  },
  "past": [
+  {
+   "game_id": "2026_12_LV_CLE",
+   "week": 12,
+   "away_team": "LV",
+   "home_team": "CLE",
+   "forecast_mph": 13.1,
+   "total": 38.5,
+   "final": 29,
+   "result": "under"
+  },
   {
    "game_id": "2026_12_SEA_SF",
    "week": 12,
