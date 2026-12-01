@@ -148,7 +148,7 @@ def main():
     core = [pd_gap, swap, home, DOWN]
     v2 = loso([epa_gap] + core)
     base_se = (v2 - Y) ** 2
-    variants = [score("v2 as it runs", v2)]
+    variants = [score("The model as it runs", v2)]
     for name, cols in [
         ("EPA without turnovers", [gap("no_to")] + core),
         ("Neutral-game EPA (no garbage time)", [gap("neutral")] + core),
@@ -158,9 +158,9 @@ def main():
         ("No-turnover EPA + turnovers apart", [gap("no_to"), F["to_off"], F["to_def"]] + core),
         ("Offense and defense weighted apart", [F["base_off"], F["base_def"]] + core),
         ("Pass and rush weighted apart", [F["pass_off"], F["pass_def"], F["rush_off"], F["rush_def"]] + core),
-        ("v2 + special teams", [epa_gap, F["st"]] + core),
-        ("v2 + explosive plays", [epa_gap, gap("explosive")] + core),
-        ("v2 + sack rates", [epa_gap, F["sack_off"], F["sack_def"]] + core),
+        ("The model + special teams", [epa_gap, F["st"]] + core),
+        ("The model + explosive plays", [epa_gap, gap("explosive")] + core),
+        ("The model + sack rates", [epa_gap, F["sack_off"], F["sack_def"]] + core),
         ("Everything", [gap("no_to"), gap("success"), F["pass_off"], F["pass_def"], F["to_off"], F["to_def"], F["sack_off"], F["sack_def"], F["st"], gap("explosive")] + core),
     ]:
         variants.append(score(name, loso(cols), base_se))

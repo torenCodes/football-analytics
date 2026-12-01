@@ -28,6 +28,8 @@
         <a href="fantasy.html" class="site-nav-link">Fantasy</a>
         <ul class="site-subnav">
           <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
+          <li><a href="fantasy.html#weekly-rankings">Weekly Rankings</a></li>
+          <li><a href="fantasy.html#waiver-wire-section">Waiver Watch</a></li>
           <li><a href="fantasy.html#draft-board">Draft Board</a></li>
         </ul>
       </li>
@@ -63,7 +65,6 @@
     <a href="#factors">Factor lab</a>
     <a href="#edge-hunt">Edge hunt</a>
     <a href="#pipeline">Pipeline &amp; data</a>
-    <a href="#log">Lab notebook</a>
     <a href="#method">Method</a>
   </nav>
 
@@ -214,7 +215,7 @@
         <figcaption><h3 class="viz-title">When the model says 7, does the team win by 7?</h3><p class="viz-sub" id="viz-calibration-sub"></p></figcaption>
       </figure>
       <figure class="viz card" id="viz-compare">
-        <figcaption><h3 class="viz-title">v1 and v2 on seasons they never saw</h3><p class="viz-sub">Each model replayed week by week, on the same games, without the QB-out adjustment (the injury report as it stood before kickoff isn't kept historically). This is a test, not the frozen record.</p></figcaption>
+        <figcaption><h3 class="viz-title">The model on seasons it never saw</h3><p class="viz-sub">The model replayed week by week on seasons its constants weren't fit to, beside Vegas on the same games, without the QB adjustment (who was expected to start isn't kept historically). This is a test, not the frozen record.</p></figcaption>
       </figure>
     </div>
     <div class="viz-grid">
@@ -225,9 +226,6 @@
         <figcaption><h3 class="viz-title">Every mix of the model and Vegas is worse than Vegas alone</h3><p class="viz-sub" id="viz-blend-sub"></p></figcaption>
       </figure>
     </div>
-    <figure class="viz card" id="viz-rating">
-      <figcaption><h3 class="viz-title" id="viz-rating-title"></h3><p class="viz-sub" id="viz-rating-sub"></p></figcaption>
-    </figure>
   </section>
 
   <section class="section" id="season">
@@ -332,40 +330,6 @@
       <p>New ideas don't go straight into a model. Separate test scripts run each one against past seasons it wasn't fit on, and only what holds up there moves into the scans.</p>
     </div>
     <div class="card table-scroll inventory" id="inventory"></div>
-  </section>
-
-  <section class="section" id="log">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">The Lab Notebook</div>
-        <h2>Tested, Changed or Left Out</h2>
-      </div>
-      <span class="section-note">Newest first. Wrong turns stay on the record.</span>
-    </div>
-    <div class="card table-scroll">
-      <table class="data-table log-table">
-        <thead><tr><th class="w-md">When</th><th class="w-lg">Outcome</th><th class="left">What happened</th></tr></thead>
-        <tbody>
-          <tr><td>Dec 2026</td><td><span class="pill up">Adopted</span></td><td>Game Picks v2.1: the step-down-at-QB penalty rises to 3.5 points but ends after the new starter's third game. In those first three games teams ran 3.6 points below the model; from the fourth game on, 1.1, a range that includes zero, because the season's own numbers have caught up. Starts Week 13.</td></tr>
-          <tr><td>Dec 2026</td><td><span class="pill down">Corrected</span></td><td>The week's starting QB now comes from the schedule's named starters before the depth chart. The depth chart listed the wrong QB1 in 31 of 358 games this season, which missed injured starters (LAC in Week 12) and once flagged a healthy one (NE).</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill up">Adopted</span></td><td>Wind Watch, a live test of unders at 10+ mph of forecast wind. The rule was fixed before any live game was graded, and the first spots run on Week 9's Sunday games.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill up">Adopted</span></td><td>Defense streaming on the lowest opponent Vegas total, after it beat FantasyPros' top streamer by 1.1 points a week over 87 weeks.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill up">Adopted</span></td><td>Team verdicts, each one checked against how teams in the same spot finished from 2019 to 2025.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill down">Corrected</span></td><td>The first pass at those team tests counted the same team-season several times, which made the ranges far too tight. Resampling whole team-seasons took the pressure and balance effects from clear to suggestive.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill pos">Left out</span></td><td>A dozen richer ratings from full play-by-play, our own totals model, moneylines, big home underdogs and special teams against the spread. None held up on seasons they weren't fit to.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill up">Adopted</span></td><td>Game Picks v2: point differential, a shift for a new starting QB, and a QB-out adjustment cut from 4.0 points to 2.5. The penalty now applies only when the replacement has a weaker record: those teams ran 2.6 points below expectations, while teams with an equal or better replacement ran about even. Starts Week 10.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill up">Adopted</span></td><td>A fitted Start Score, replacing hand-set adjustments. It adds Vegas team totals and recent usage, and drops the former-team, former-coach and receiver's-QB nudges, which added nothing.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill up">Adopted</span></td><td>From 2027, the Draft Board's order leans 75% on FantasyPros consensus. A look at 2026 alone suggested we beat consensus at kickers and defenses; five more seasons showed that was noise.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill pos">Left out</span></td><td>Revenge games and facing a former coach, each worth a hand-set point in v1. Revenge showed nothing across 1,896 games. Former-coach games came up 8 times in 20 seasons, too few to test. Both are context now.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill pos">Context only</span></td><td>Playoff-race motivation. Teams 3+ games out do fade a little, but adding it didn't improve predictions on held-out seasons. "On the cusp, keep trying" showed nothing at all. Late-season cards carry it as a tag.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill down">Bug fixed</span></td><td>A Friday scan rewrote each week's frozen file from a board that only lists unplayed games, which dropped that week's Thursday game. Six went ungraded. They're restored from their pre-kickoff commits, and games now lock one at a time.</td></tr>
-          <tr><td>Nov 2026</td><td><span class="pill down">Bug fixed</span></td><td>Weekly Rankings still ranked players on reserve lists, because those players drop off the injury report, along with backup QBs whose numbers came from a game or two. Both now count as not playing.</td></tr>
-          <tr><td>Oct 2026</td><td><span class="pill pos">Left out</span></td><td>Offensive-line continuity. A returning line sounds like an obvious edge, but across 1,359 games it didn't lift offenses or improve predictions on held-out seasons. It stays a context tag.</td></tr>
-          <tr><td>Sep 2026</td><td><span class="pill down">Bug fixed</span></td><td>The board picked winners but graded them against the spread. Every past week was re-graded from its frozen margin and line, and the record went from 17–14 to 15–15.</td></tr>
-          <tr><td>Sep 2026</td><td><span class="pill down">Bug fixed</span></td><td>A sign error counted each defense backward, which nearly cancelled the whole rating: margins correlated 0.06 with results. After the fix, 0.37. Weeks 1–2 stay on the record as v0.</td></tr>
-        </tbody>
-      </table>
-    </div>
   </section>
 
   <section class="section" id="method">

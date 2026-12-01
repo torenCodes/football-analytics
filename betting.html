@@ -28,6 +28,8 @@
         <a href="fantasy.html" class="site-nav-link">Fantasy</a>
         <ul class="site-subnav">
           <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
+          <li><a href="fantasy.html#weekly-rankings">Weekly Rankings</a></li>
+          <li><a href="fantasy.html#waiver-wire-section">Waiver Watch</a></li>
           <li><a href="fantasy.html#draft-board">Draft Board</a></li>
         </ul>
       </li>
@@ -606,35 +608,24 @@ async function loadBacktestSummary() {
   }
 }
 
-const MODEL_NOTES = {
-  v0: 'Before the defense sign fix, so these margins are close to noise.',
-  v1: 'EPA rating plus QB-out, revenge and former-coach nudges.',
-  v2: 'Adds scoring margin and QB changes; a smaller penalty, only for a step down at QB; revenge and former coach are context only.',
-  'v2.1': 'v2 with a larger step-down-at-QB penalty (3.5) that ends after a new starter’s third game.',
-};
-
-function weekRange(weeks) {
-  return weeks.length > 1 ? `${weeks[0]}–${weeks[weeks.length - 1]}` : `${weeks[0]}`;
-}
-
-function renderModelVersions(acc) {
+// One record for one model. The model keeps changing as tests come in, but every
+// pick is graded exactly as it was published, so the whole season adds up as is.
+function renderSeasonRecord(acc, lastGraded) {
   const el = document.getElementById('track-record-versions');
-  const rows = Object.entries(acc.by_model || {});
-  // Every week gets its own version's record; v2 appears once its first week is locked.
-  if (!rows.length) { el.style.display = 'none'; return; }
+  if (!lastGraded) { el.style.display = 'none'; return; }
+  const firstWeek = acc.weeks[0].week;
   el.innerHTML = `
     <table class="data-table">
-      <thead><tr><th class="w-sm">Model</th><th class="w-sm">Weeks</th><th class="w-lg">Spread picks</th><th class="w-lg">Picked winner</th><th class="left">What it is</th></tr></thead>
-      <tbody>${rows.map(([v, m]) => `
+      <thead><tr><th class="left">The model</th><th class="w-record">Spread picks</th><th class="w-record">Picked winner</th></tr></thead>
+      <tbody>
         <tr>
-          <td class="center"><span class="pill pos">${v}</span></td>
-          <td class="num-center">${weekRange(m.weeks)}</td>
-          <td class="num-center">${recordText(m.ats) || 'Pending'}</td>
-          <td class="num-center">${recordText(m.outright) || 'Pending'}</td>
-          <td class="wrap">${MODEL_NOTES[v] || ''}</td>
-        </tr>`).join('')}
+          <td class="left">${acc.weeks[0].season} season, Weeks ${firstWeek}–${lastGraded}</td>
+          <td class="num-center">${recordText(acc.ats) || 'Pending'}</td>
+          <td class="num-center">${recordText(acc.outright) || 'Pending'}</td>
+        </tr>
       </tbody>
-    </table>`;
+    </table>
+    <p class="section-note tr-versions-note">The model is updated as our tests turn things up. Every pick is graded as it was published before kickoff.</p>`;
 }
 
 async function loadTrackRecord() {
@@ -646,11 +637,10 @@ async function loadTrackRecord() {
       el.innerHTML = `<p class="empty-state">No graded weeks yet — picks get locked before kickoff, then graded once that week's games are final.</p>`;
       return;
     }
-    const seasonAts = recordText(acc.ats), seasonOutright = recordText(acc.outright);
-    overallEl.textContent = seasonAts
-      ? `Spread picks: ${seasonAts} · Picked the winner: ${seasonOutright || '—'}`
-      : '';
-    renderModelVersions(acc);
+    const graded = acc.weeks.filter(w => w.ats.graded || w.outright.graded);
+    const lastGraded = graded.length ? graded[graded.length - 1].week : null;
+    overallEl.textContent = lastGraded ? `Graded through Week ${lastGraded}` : '';
+    renderSeasonRecord(acc, lastGraded);
     el.innerHTML = [...acc.weeks].reverse().map(w => {
       const wAts = recordText(w.ats), wOutright = recordText(w.outright);
       const wRecord = wAts
@@ -672,7 +662,7 @@ async function loadTrackRecord() {
         <details class="game-card">
           <summary>
             <div class="game-card-top">
-              <div class="matchup-line"><div class="game-matchup">Week ${w.week}</div><span class="pill pos">${w.model_version}</span></div>
+              <div class="matchup-line"><div class="game-matchup">Week ${w.week}</div></div>
               <div class="game-pick">${wRecord}</div>
             </div>
           </summary>

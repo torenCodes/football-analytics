@@ -288,22 +288,23 @@ function renderSeason(acc, compare) {
   const std = acc.season_to_date;
   const weeks = std.map(w => w.week);
   const xDomain = [Math.min(1, weeks[0]), Math.max(weeks[weeks.length - 1], 8)];
-  const markers = [{ x: 3, label: 'Sign fix' }, { x: 10, label: 'v2' }, { x: 13, label: 'v2.1' }];
   const xTicks = weeks.filter(w => w % 2 === 0 || w === 1);
   const latest = std[std.length - 1];
 
-  $('viz-ats-title').textContent = `${pct(latest.ats.accuracy)} against the spread, just over break-even`;
+  $('viz-ats-title').textContent = `${pct(latest.ats.accuracy)} against the spread, ${latest.ats.accuracy >= 0.524 ? 'above' : 'short of'} the 52.4% break-even`;
   mount('viz-ats', {
     table: { columns: ['Week', 'Right', 'Graded', 'Rate'], rows: std.map(w => [`Week ${w.week}`, w.ats.correct, w.ats.graded, pct(w.ats.accuracy)]) },
     draw: (host, w) => lineChart(host, w, {
       series: [{ name: 'Spread picks', color: SERIES.model, values: std.map(s => ({ x: s.week, y: s.ats.accuracy, n: s.ats })), tipLabel: v => `${v.n.correct} of ${v.n.graded} right` }],
       xDomain, xTicks, yDomain: [0.4, 0.7], yTicks: [0.4, 0.5, 0.6, 0.7], yFmt: v => pct(v, 0), valueFmt: v => pct(v), xLabel: 'Week', endLabels: true,
-      refs: [{ y: 0.524, label: 'Break-even 52.4%' }], markers, tipTitle: x => `Through Week ${x}`,
+      refs: [{ y: 0.524, label: 'Break-even 52.4%' }], tipTitle: x => `Through Week ${x}`,
       aria: `Season-to-date spread record by week, now ${pct(latest.ats.accuracy)}.`,
     }),
   });
 
-  $('viz-corr-title').textContent = `Vegas leads, and the gap narrowed once the bug was fixed`;
+  $('viz-corr-title').textContent = latest.vegas_corr > latest.model_corr
+    ? `Vegas tracks final margins more closely, ${num(latest.vegas_corr)} to ${num(latest.model_corr)}`
+    : `The model tracks final margins as well as Vegas, ${num(latest.model_corr)} to ${num(latest.vegas_corr)}`;
   mount('viz-corr', {
     legend: [{ name: 'Our model', color: SERIES.model }, { name: 'Vegas', color: SERIES.vegas }],
     table: { columns: ['Week', 'Our model', 'Vegas', 'Our avg miss', 'Vegas avg miss'], rows: std.map(w => [`Week ${w.week}`, num(w.model_corr), num(w.vegas_corr), num(w.model_mae, 1), num(w.vegas_mae, 1)]) },
@@ -313,7 +314,7 @@ function renderSeason(acc, compare) {
         { name: 'Vegas', color: SERIES.vegas, values: std.map(s => ({ x: s.week, y: s.vegas_corr })) },
       ],
       xDomain, xTicks, yDomain: [0, 0.5], yTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5], yFmt: v => num(v), xLabel: 'Week', endLabels: true,
-      markers, tipTitle: x => `Through Week ${x}`, aria: `Season-to-date correlation with final margins, model ${num(latest.model_corr)}, Vegas ${num(latest.vegas_corr)}.`,
+      tipTitle: x => `Through Week ${x}`, aria: `Season-to-date correlation with final margins, model ${num(latest.model_corr)}, Vegas ${num(latest.vegas_corr)}.`,
     }),
   });
 
@@ -323,14 +324,12 @@ function renderSeason(acc, compare) {
     return [{ value: side(m), label: 'projected', color: null }, { value: side(g.result).replace('.0', ''), label: 'final', color: null }];
   };
   const toPoints = key => games.map(g => ({
-    x: g[key], y: g.result, early: g.week <= 2,
+    x: g[key], y: g.result,
     title: `Week ${g.week}: ${g.away_team} @ ${g.home_team}`, rows: describe(g, g[key]),
   }));
-  const later = games.filter(g => g.week > 2);
   const rOf = (list, key) => corr(list.map(g => g[key]), list.map(g => g.result)).r;
-  $('viz-scatter-title').textContent = `Since the fix, our margins correlate ${num(rOf(later, 'model_margin_home'))} with results, Vegas's ${num(rOf(later, 'spread_home'))}`;
+  $('viz-scatter-title').textContent = `Our margins correlate ${num(rOf(games, 'model_margin_home'))} with results, Vegas's ${num(rOf(games, 'spread_home'))}`;
   mount('viz-scatter', {
-    legend: [{ name: 'Weeks 3 and later', color: 'var(--text-3)', dot: true }, { name: 'Weeks 1–2, before the sign fix', color: 'var(--text-3)', dot: true, hollow: true }],
     table: { columns: ['Game', 'Week', 'Our model', 'Vegas', 'Final (home)'], rows: games.map(g => [`${g.away_team} @ ${g.home_team}`, g.week, signed(g.model_margin_home, 1), signed(g.spread_home, 1), signed(g.result, 0)]) },
     draw: (host, w) => {
       const grid = html('div', 'small-multiples', undefined, host);
@@ -351,9 +350,9 @@ function renderSeason(acc, compare) {
 
   if (compare) {
     const bins = s => compare.calibration.find(c => c.series === s).bins;
-    $('viz-calibration-sub').textContent = `Games grouped by how much the forecast favored a team, across ${compare.calibration_games.toLocaleString()} games from 2021 on, replayed with v2. On the diagonal, a 7-point favorite wins by 7 on average. 2021–2024 are the seasons v2 was fit on.`;
+    $('viz-calibration-sub').textContent = `Games grouped by how much the forecast favored a team, across ${compare.calibration_games.toLocaleString()} games from 2021 on, replayed with the model. On the diagonal, a 7-point favorite wins by 7 on average. 2021–2024 are the seasons its constants were fit on.`;
     mount('viz-calibration', {
-      legend: [{ name: 'Our model (v2)', color: SERIES.model }, { name: 'Vegas', color: SERIES.vegas }],
+      legend: [{ name: 'Our model', color: SERIES.model }, { name: 'Vegas', color: SERIES.vegas }],
       table: {
         columns: ['Forecast', 'Predicted', 'Actual', '95% range', 'Games'],
         rows: ['model', 'vegas'].flatMap(s => bins(s).map(b => [s === 'model' ? 'Our model' : 'Vegas', num(b.pred, 1), num(b.actual, 1), `${num(b.lo, 1)} to ${num(b.hi, 1)}`, b.n])),
@@ -396,8 +395,8 @@ function renderSeason(acc, compare) {
       const h = compare.holdouts[key];
       const group = html('td', 'wrap compare-group', `${label} (${h.v2.games} games)`, html('tr', '', undefined, body));
       group.colSpan = 5;
-      for (const [name, c] of [['v1', h.v1], ['v2', h.v2], ['Vegas', h.vegas]]) {
-        const tr = html('tr', name === 'v2' ? 'compare-v2' : '', undefined, body);
+      for (const [name, c] of [['The model', h.v2], ['Vegas', h.vegas]]) {
+        const tr = html('tr', name === 'The model' ? 'compare-v2' : '', undefined, body);
         html('td', '', name, tr);
         html('td', 'num-center', num(c.corr), tr);
         html('td', 'num-center', num(c.mae), tr);
@@ -405,8 +404,8 @@ function renderSeason(acc, compare) {
         html('td', 'num-center', c.ats === undefined ? '—' : pct(c.ats), tr);
       }
     }
-    const d = compare.holdouts['2025'].v2_minus_v1_mse, d26 = compare.holdouts['2026'].v2_minus_v1_mse;
-    html('p', 'viz-note', `v2 cut squared error by ${Math.abs(d.diff).toFixed(1)} on 2025 (95% range ${Math.abs(d.hi).toFixed(1)} to ${Math.abs(d.lo).toFixed(1)}) and by ${Math.abs(d26.diff).toFixed(1)} on 2026 so far (${num(-d26.hi, 1)} to ${num(-d26.lo, 1)}). It predicts better. It still doesn't beat the spread: neither version clears 52.4%. The idea to try these two terms came from a test that included those seasons, so the holdouts aren't perfectly clean; the constants never saw them.`, fig);
+    const h25 = compare.holdouts['2025'];
+    html('p', 'viz-note', `On 2025 the model's margins correlated ${num(h25.v2.corr)} with results, against Vegas's ${num(h25.vegas.corr)}, and its spread picks went ${pct(h25.v2.ats)}, short of the 52.4% break-even. Vegas has no spread record here: the line is what the picks are graded against.`, fig);
   }
 }
 
@@ -418,12 +417,10 @@ const FACTOR_GROUPS = {
 };
 const FACTOR_STATUS = {
   qb_downgrade_early: { text: 'In the model', cls: 'mini-tag flag' },
-  qb_downgrade_settled: { text: 'Dropped in v2.1', cls: 'mini-tag' },
   lost_cause: { text: 'Context tag', cls: 'mini-tag' },
   on_the_cusp: { text: 'Context tag', cls: 'mini-tag' },
   playoff_safe: { text: 'Context tag', cls: 'mini-tag' },
   rest_diff: { text: 'Context tag', cls: 'mini-tag' },
-  revenge: { text: 'Removed in v2', cls: 'mini-tag' },
 };
 
 function renderMotivation(factors) {
@@ -459,41 +456,6 @@ function renderMotivation(factors) {
     draw: (host, w) => dotRows(host, w, {
       rows, domain: [-6, 4], ticks: [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4], zero: 0, fmt: v => signed(v), offset: 11, rowHeight: 36, labelWidth: 300, noteWidth: 210,
       axisLabel: 'Points for the team with the factor',
-    }),
-  });
-}
-
-const VARIANT_ROWS = [
-  ['recency 0.9', 'Weight recent games more (10% a week)', 'Tried and rejected'],
-  ['recency 0.8', 'Weight recent games much more (20% a week)', 'Tried and rejected'],
-  ['opponent-adjusted', 'Adjust for opponents faced', 'Tried and rejected'],
-  ['rushing EPA x0.5', 'Count rushing EPA at half', 'Tried and rejected'],
-  ['+ point differential', 'Add point differential', 'One at a time'],
-  ['QB-swap x0.25', 'Shift the offense for a new starting QB', 'One at a time'],
-  ['+ backup-QB flag', 'Flag any change from the usual QB', 'One at a time'],
-  ['v2: differential + QB swap', 'Differential + new QB', 'Together'],
-  ['v2 + QB downgrade flag', 'v2: differential + new QB + step down at QB, every game', 'Together'],
-  ['v2 + QB downgrade, first three games', 'v2.1: step down at QB, first three games only', 'Together'],
-  ['v2 + QB downgrade, rest, lost cause', 'v2.1 + rest and playoff race', 'Together'],
-];
-
-function renderRating(rating) {
-  const v = Object.fromEntries(rating.variants.map(x => [x.name, x]));
-  const live = v['v2 + QB downgrade, first three games'], base = v['live structure'];
-  $('viz-rating-title').textContent = `v2.1 improves on v1 by about ${Math.abs(live.diff / base.mse * 100).toFixed(1)}%, and nothing added on top of it helped`;
-  $('viz-rating-sub').textContent = `Change in squared prediction error against the v1 structure, ${rating.games.toLocaleString()} games from ${rating.seasons[0]} to ${rating.seasons[1]}, each season predicted by a fit on the others. Left of zero predicts better. Adding rest and the playoff race on top of v2.1 didn't help.`;
-  mount('viz-rating', {
-    table: {
-      columns: ['Change', 'Vs. v1', '95% range', 'Correlation', 'Winners', 'Vs. spread'],
-      rows: VARIANT_ROWS.map(([k, label]) => [label, signed(v[k].diff), `${signed(v[k].lo)} to ${signed(v[k].hi)}`, num(v[k].corr, 3), pct(v[k].winners), pct(v[k].ats)]),
-    },
-    draw: (host, w) => dotRows(host, w, {
-      rows: VARIANT_ROWS.map(([k, label, group]) => ({
-        group, label,
-        points: [{ name: label, value: v[k].diff, lo: v[k].lo, hi: v[k].hi, color: k === 'v2 + QB downgrade, first three games' ? SERIES.model : SERIES.muted }],
-      })),
-      domain: [-5, 5], ticks: [-4, -2, 0, 2, 4], zero: 0, fmt: x => signed(x), rowHeight: 28, labelWidth: 320,
-      axisLabel: 'Change in squared error (left is better)',
     }),
   });
 }
@@ -546,20 +508,20 @@ function renderFantasy(lab, weeklyAcc) {
   });
 
   const vc = ppr.vs_consensus;
-  $('viz-weekly-title').textContent = `The fitted Start Score closes most of the gap to the experts`;
-  $('viz-weekly-sub').textContent = `Rank correlation with that week's points, 2021–2026, players who sat out counted as zero. Hand-set was the score through Week 8: ${num(ppr.overall.start_score_v1)} overall. Fitted: ${num(ppr.overall.fitted)}. FantasyPros: ${num(ppr.overall.ecr)}. On 2026, a season the fit never saw, fitted ran ${num(ppr.season_2026.fitted)} and FantasyPros ${num(ppr.season_2026.ecr)}.`;
+  $('viz-weekly-title').textContent = `The Start Score closes most of the gap to the experts`;
+  $('viz-weekly-sub').textContent = `Rank correlation with that week's points, 2021–2026, players who sat out counted as zero. Recent points per game alone: ${num(ppr.overall.recent_ppg)}. Start Score: ${num(ppr.overall.fitted)}. FantasyPros: ${num(ppr.overall.ecr)}. On 2026, a season the fit never saw, the Start Score ran ${num(ppr.season_2026.fitted)} and FantasyPros ${num(ppr.season_2026.ecr)}.`;
   const weekly = [
-    { key: 'start_score_v1', name: 'Hand-set (through Week 8)', color: SERIES.muted },
-    { key: 'fitted', name: 'Fitted Start Score', color: SERIES.model },
+    { key: 'recent_ppg', name: 'Recent PPG', color: SERIES.muted },
+    { key: 'fitted', name: 'Start Score', color: SERIES.model },
     { key: 'ecr', name: 'FantasyPros', color: SERIES.vegas },
   ];
   mount('viz-weekly', {
     legend: weekly.map(s => ({ ...s, dot: true })),
     table: {
-      columns: ['Position', 'Recent PPG', 'Hand-set', 'Fitted', 'FantasyPros'],
-      rows: POSITIONS.map(p => [p, num(ppr.by_position[p].recent_ppg), num(ppr.by_position[p].start_score_v1), num(ppr.by_position[p].fitted), num(ppr.by_position[p].ecr)]),
+      columns: ['Position', 'Recent PPG', 'Start Score', 'FantasyPros'],
+      rows: POSITIONS.map(p => [p, num(ppr.by_position[p].recent_ppg), num(ppr.by_position[p].fitted), num(ppr.by_position[p].ecr)]),
     },
-    note: `Across every week FantasyPros still leads the fitted score by ${Math.abs(vc.fitted_minus_ecr.diff).toFixed(3)}. Vegas totals give us the edge at defenses. QB is flattered a little here, since these tests use who actually started while experts rank before that's always known.`,
+    note: `Across every week FantasyPros still leads the Start Score by ${Math.abs(vc.fitted_minus_ecr.diff).toFixed(3)}. Vegas totals give us the edge at defenses. QB is flattered a little here, since these tests use who actually started while experts rank before that's always known.`,
     draw: (host, w) => dotRows(host, w, {
       rows: POSITIONS.map(p => ({ label: p, points: weekly.map(s => ({ name: s.name, value: ppr.by_position[p][s.key], color: s.color })) })),
       domain: [0, 0.7], ticks: [0, 0.2, 0.4, 0.6], fmt: v => num(v), connect: true, labelWidth: 50, axisLabel: 'Rank correlation with results',
@@ -582,7 +544,6 @@ function renderFantasy(lab, weeklyAcc) {
         columns: ['Position', 'Recent PPG', 'Start Score', 'FantasyPros', 'Weeks'],
         rows: positions.map(p => [p, pct(season[p].recent_ppg), pct(season[p].start_score), pct(season[p].market), season[p].weeks]),
       },
-      note: 'Weeks through 8 are the hand-set score, rebuilt from the git history of what the site showed. The fitted score is graded from Week 9 on.',
       draw: (host, w) => dotRows(host, w, {
         rows: positions.map(p => ({ label: p, points: rec.filter(s => season[p][s.key] !== undefined).map(s => ({ name: s.name, value: season[p][s.key], color: s.color })) })),
         domain: [0.4, 0.8], ticks: [0.4, 0.5, 0.6, 0.7, 0.8], zero: 0.5, fmt: v => pct(v), tickFmt: v => pct(v, 0), connect: true, labelWidth: 50, axisLabel: 'Head-to-head (50% is a coin flip)',
@@ -790,7 +751,7 @@ function renderFound(wind, profiles, stream, lab) {
   }
   if (lab) {
     const o = lab.weekly.ppr.overall;
-    tile(box, { href: '#start-score', label: 'Start Score', value: num(o.fitted), sub: `Rank correlation with weekly points, up from ${num(o.start_score_v1)} when it was hand-set. FantasyPros: ${num(o.ecr)}.`, more: 'See the math' });
+    tile(box, { href: '#start-score', label: 'Start Score', value: num(o.fitted), sub: `Rank correlation with weekly points, 2021–26. Recent points per game alone: ${num(o.recent_ppg)}. FantasyPros: ${num(o.ecr)}.`, more: 'See the math' });
   }
 }
 
@@ -1023,7 +984,7 @@ function renderGameModel(board, compare, acc) {
     }
     html('p', 'viz-note', `Off and def are EPA per play against league average, where a higher def number means a worse defense. Diff is point differential per game. QB gap is the new starter's EPA per dropback over his last two seasons, shrunk toward replacement level, minus last season's primary QB's. Constants are fit on ${compare.fit_seasons[0]}–${compare.fit_seasons[compare.fit_seasons.length - 1]}, by least squares on final margins.`, f);
     const vs = compare.vs_vegas;
-    $('viz-gaps-sub').textContent = `v2 replayed on 2021–26: spread picks by how far the model's margin sat from the line. Nothing clears break-even at any size, and when the model and Vegas name different winners, the model is right ${pct(vs.different_winner.rate, 0)} of the time (${vs.different_winner.n} games).`;
+    $('viz-gaps-sub').textContent = `The model replayed on 2021–26: spread picks by how far the model's margin sat from the line. Nothing clears break-even at any size, and when the model and Vegas name different winners, the model is right ${pct(vs.different_winner.rate, 0)} of the time (${vs.different_winner.n} games).`;
     const gapName = x => x.gap_to >= 99 ? `${x.gap_from}+ points` : `${x.gap_from}–${x.gap_to} points`;
     mount('viz-gaps', {
       table: { columns: ['Gap from Vegas', 'Hit rate', '95% range', 'Games'], rows: vs.gaps.map(x => [gapName(x), pct(x.rate), `${pct(x.lo)} to ${pct(x.hi)}`, x.n]) },
@@ -1062,7 +1023,7 @@ function renderGameModel(board, compare, acc) {
     select.addEventListener('change', () => { if (plot) { plot.replaceChildren(); draw(plot, width); } });
   }
   if (acc) {
-    const latest = acc.season_to_date[acc.season_to_date.length - 1], fixed = acc.by_model.v1, box = $('stat-tiles');
+    const latest = acc.season_to_date[acc.season_to_date.length - 1], box = $('stat-tiles');
     const plain = t => {
       const d = html('div', 'stat-tile card', undefined, box);
       html('div', 'stat-label', t.label, d);
@@ -1070,7 +1031,7 @@ function renderGameModel(board, compare, acc) {
       html('div', 'stat-sub', t.sub, d);
     };
     plain({ label: 'Spread picks', value: `${acc.ats.correct}–${acc.ats.graded - acc.ats.correct}`, sub: `${pct(acc.ats.accuracy)}, break-even is 52.4%` });
-    plain({ label: 'Margin correlation', value: num(latest.model_corr), sub: `Vegas ${num(latest.vegas_corr)}. Since the Week 3 fix: ${num(fixed.model_corr)} vs. ${num(fixed.vegas_corr)}` });
+    plain({ label: 'Margin correlation', value: num(latest.model_corr), sub: `With final margins. Vegas: ${num(latest.vegas_corr)}` });
     plain({ label: 'Picked the winner', value: pct(acc.outright.accuracy), sub: `The Vegas favorite won ${pct(latest.vegas_winners)}` });
     plain({ label: 'Games graded', value: String(latest.games), sub: 'Every one frozen before kickoff' });
     $('data-through').textContent = `Through Week ${latest.week} · 2026`;
@@ -1107,11 +1068,11 @@ function renderEdgeHunt(edge) {
   if (!edge) return;
   const r = edge.ratings, vars = r.variants.filter(v => v.diff !== undefined), best = vars.reduce((a, b) => (b.diff < a.diff ? b : a));
   $('viz-pbp-title').textContent = `${vars.length} richer ratings from play-by-play, no real gain`;
-  $('viz-pbp-sub').textContent = `Change in squared error against v2 on ${r.games.toLocaleString()} games, each season held out. Left is better. The best, "${best.name}", gained ${Math.abs(best.diff).toFixed(1)} against a Vegas lead of about ${(r.variants[0].mse - r.vegas.mse).toFixed(0)}, so the rating is on a plateau. The table adds each version's weight beside Vegas: near zero means it adds nothing the line lacks.`;
+  $('viz-pbp-sub').textContent = `Change in squared error against the model on ${r.games.toLocaleString()} games, each season held out. Left is better. The best, "${best.name}", gained ${Math.abs(best.diff).toFixed(1)} against a Vegas lead of about ${(r.variants[0].mse - r.vegas.mse).toFixed(0)}, so the rating is on a plateau. The table adds each rating's weight beside Vegas: near zero means it adds nothing the line lacks.`;
   mount('viz-pbp', {
-    table: { columns: ['Rating', 'Vs. v2', '95% range', 'Correlation', 'Avg miss', 'Winners', 'Vs. spread', 'Weight beside Vegas'], rows: r.variants.map(v => [v.name, v.diff === undefined ? '—' : signed(v.diff), v.diff === undefined ? '—' : `${signed(v.lo)} to ${signed(v.hi)}`, num(v.corr, 3), num(v.miss), pct(v.winners), pct(v.ats), `${signed(v.weight)} (${signed(v.weight_lo)} to ${signed(v.weight_hi)})`]) },
+    table: { columns: ['Rating', 'Vs. the model', '95% range', 'Correlation', 'Avg miss', 'Winners', 'Vs. spread', 'Weight beside Vegas'], rows: r.variants.map(v => [v.name, v.diff === undefined ? '—' : signed(v.diff), v.diff === undefined ? '—' : `${signed(v.lo)} to ${signed(v.hi)}`, num(v.corr, 3), num(v.miss), pct(v.winners), pct(v.ats), `${signed(v.weight)} (${signed(v.weight_lo)} to ${signed(v.weight_hi)})`]) },
     draw: (host, w) => dotRows(host, w, {
-      rows: vars.map(v => ({ label: v.name, points: [{ name: 'Vs. v2', value: v.diff, lo: v.lo, hi: v.hi, color: SERIES.model }] })),
+      rows: vars.map(v => ({ label: v.name, points: [{ name: 'Vs. the model', value: v.diff, lo: v.lo, hi: v.hi, color: SERIES.model }] })),
       domain: [-4, 4], ticks: [-4, -2, 0, 2, 4], zero: 0, fmt: x => signed(x), labelWidth: 280, rowHeight: 26, axisLabel: 'Change in squared error (left is better)',
     }),
   });
@@ -1170,8 +1131,8 @@ function renderInventory(edge, lab, wind) {
 
 async function main() {
   const load = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  const [acc, factors, rating, compare, lab, weeklyAcc, wind, profiles, stream, rankings, inputs, board, edge] = await Promise.all([
-    load('data/betting/accountability.json'), load('data/lab/factor_lab.json'), load('data/lab/rating_lab.json'),
+  const [acc, factors, compare, lab, weeklyAcc, wind, profiles, stream, rankings, inputs, board, edge] = await Promise.all([
+    load('data/betting/accountability.json'), load('data/lab/factor_lab.json'),
     load('data/lab/model_compare.json'), load('data/lab/fantasy_lab.json'), load('data/fantasy/weekly_accountability.json'),
     load('data/betting/wind_watch.json'), load('data/betting/team_profiles.json'), load('data/lab/streaming_lab.json'),
     load('data/fantasy/weekly_rankings.json'), load('data/fantasy/start_score_inputs.json'), load('data/betting/game_board.json'), load('data/lab/edge_lab.json'),
@@ -1181,7 +1142,7 @@ async function main() {
   const sections = [
     () => renderFound(wind, profiles, stream, lab), () => renderWind(wind, week, edge), () => renderTeams(profiles), () => renderStreaming(rankings, stream),
     () => renderScoreExplorer(inputs), () => renderFantasy(lab, weeklyAcc), () => renderGameModel(board, compare, acc), () => renderSeason(acc, compare),
-    () => renderRating(rating), () => renderMotivation(factors), () => renderLasts(edge), () => renderEdgeHunt(edge), () => renderInventory(edge, lab, wind),
+    () => renderMotivation(factors), () => renderLasts(edge), () => renderEdgeHunt(edge), () => renderInventory(edge, lab, wind),
   ];
   for (const run of sections) {
     try { run(); } catch (err) { console.error(err); }

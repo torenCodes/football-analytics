@@ -461,11 +461,17 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 12px); }
   .site-subnav a { padding: 6px var(--gutter) 6px calc(var(--gutter) + var(--space-4)); }
 }
 
-/* Track Record: one row per model version. */
+/* Track Record: the season record for the model. */
 .tr-versions { margin-bottom: var(--space-4); }
-.tr-versions table.data-table { min-width: 620px; }
-.tr-versions td.wrap { white-space: normal; font-size: 13px; color: var(--text-2); }
+.tr-versions table.data-table { min-width: 420px; }
+.tr-versions-note { padding: var(--space-2) var(--space-3) var(--space-3); margin: 0; }
 .tr-versions th.left { text-align: left; }
+.tr-versions .w-record { width: 9.5rem; }
+@media (max-width: 560px) {
+  .tr-versions table.data-table { min-width: 0; }
+  .tr-versions .w-record { width: 6.5rem; }
+  .tr-versions table.data-table td { white-space: normal; }
+}
 .game-card-top .matchup-line .pill { align-self: center; margin-left: 2px; }
 
 /* ---- Data Breakdown page ---- */
