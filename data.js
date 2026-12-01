@@ -288,7 +288,7 @@ function renderSeason(acc, compare) {
   const std = acc.season_to_date;
   const weeks = std.map(w => w.week);
   const xDomain = [Math.min(1, weeks[0]), Math.max(weeks[weeks.length - 1], 8)];
-  const markers = [{ x: 3, label: 'Sign fix' }, { x: 10, label: 'v2' }];
+  const markers = [{ x: 3, label: 'Sign fix' }, { x: 10, label: 'v2' }, { x: 13, label: 'v2.1' }];
   const xTicks = weeks.filter(w => w % 2 === 0 || w === 1);
   const latest = std[std.length - 1];
 
@@ -414,10 +414,11 @@ const FACTOR_GROUPS = {
   off_loss: 'Motivation: last week', off_blowout_loss: 'Motivation: last week', off_blowout_win: 'Motivation: last week',
   lost_cause: 'Motivation: the playoff race', on_the_cusp: 'Motivation: the playoff race', playoff_safe: 'Motivation: the playoff race',
   off_bye: 'Schedule', rest_diff: 'Schedule', west_early: 'Schedule',
-  revenge: 'Storylines', qb_downgrade: 'Personnel', qb_upgrade: 'Personnel',
+  revenge: 'Storylines', qb_downgrade_early: 'Personnel', qb_downgrade_settled: 'Personnel', qb_upgrade: 'Personnel',
 };
 const FACTOR_STATUS = {
-  qb_downgrade: { text: 'In the model', cls: 'mini-tag flag' },
+  qb_downgrade_early: { text: 'In the model', cls: 'mini-tag flag' },
+  qb_downgrade_settled: { text: 'Dropped in v2.1', cls: 'mini-tag' },
   lost_cause: { text: 'Context tag', cls: 'mini-tag' },
   on_the_cusp: { text: 'Context tag', cls: 'mini-tag' },
   playoff_safe: { text: 'Context tag', cls: 'mini-tag' },
@@ -429,8 +430,8 @@ function renderMotivation(factors) {
   const f = factors.factors;
   const coach = f.find(x => x.key === 'former_coach');
   $('motivation-intro').textContent = `We tested the situations fans and TV love to talk about on ${factors.market_games.toLocaleString()} games back to ${factors.market_seasons[0]}, using only what was known before kickoff. The model test asks whether a factor explains our misses (${factors.model_games.toLocaleString()} games since ${factors.model_seasons[0]}). The Vegas test asks whether it explains the line's misses. A factor can matter on the field and still be useless for picks if Vegas already prices it in. No factor got the side that has it to the 52.4% break-even by a meaningful margin.`;
-  $('viz-forest-title').textContent = `Only a step down at QB clearly moves the needle, and Vegas already has it`;
-  const order = ['off_loss', 'off_blowout_loss', 'off_blowout_win', 'lost_cause', 'on_the_cusp', 'playoff_safe', 'off_bye', 'rest_diff', 'west_early', 'revenge', 'qb_downgrade', 'qb_upgrade'];
+  $('viz-forest-title').textContent = `Only a step down at QB clearly moves the needle, for about three games, and Vegas already has it`;
+  const order = ['off_loss', 'off_blowout_loss', 'off_blowout_win', 'lost_cause', 'on_the_cusp', 'playoff_safe', 'off_bye', 'rest_diff', 'west_early', 'revenge', 'qb_downgrade_early', 'qb_downgrade_settled', 'qb_upgrade'];
   const rows = order.map(key => {
     const x = f.find(y => y.key === key);
     const status = FACTOR_STATUS[key] || { text: 'Not scored', cls: 'mini-tag' };
@@ -456,7 +457,7 @@ function renderMotivation(factors) {
       rows: f.filter(x => x.key !== 'backup_qb').map(x => [x.label, x.games.toLocaleString(), signed(x.model.pts), `${signed(x.model.lo)} to ${signed(x.model.hi)}`, signed(x.market.pts), `${signed(x.market.lo)} to ${signed(x.market.hi)}`, pct(x.covers.rate)]),
     },
     draw: (host, w) => dotRows(host, w, {
-      rows, domain: [-4, 4], ticks: [-4, -3, -2, -1, 0, 1, 2, 3, 4], zero: 0, fmt: v => signed(v), offset: 11, rowHeight: 36, labelWidth: 300, noteWidth: 210,
+      rows, domain: [-6, 4], ticks: [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4], zero: 0, fmt: v => signed(v), offset: 11, rowHeight: 36, labelWidth: 300, noteWidth: 210,
       axisLabel: 'Points for the team with the factor',
     }),
   });
@@ -471,15 +472,16 @@ const VARIANT_ROWS = [
   ['QB-swap x0.25', 'Shift the offense for a new starting QB', 'One at a time'],
   ['+ backup-QB flag', 'Flag any change from the usual QB', 'One at a time'],
   ['v2: differential + QB swap', 'Differential + new QB', 'Together'],
-  ['v2 + QB downgrade flag', 'v2: differential + new QB + step down at QB', 'Together'],
-  ['v2 + QB downgrade, rest, lost cause', 'v2 + rest and playoff race', 'Together'],
+  ['v2 + QB downgrade flag', 'v2: differential + new QB + step down at QB, every game', 'Together'],
+  ['v2 + QB downgrade, first three games', 'v2.1: step down at QB, first three games only', 'Together'],
+  ['v2 + QB downgrade, rest, lost cause', 'v2.1 + rest and playoff race', 'Together'],
 ];
 
 function renderRating(rating) {
   const v = Object.fromEntries(rating.variants.map(x => [x.name, x]));
-  const live = v['v2 + QB downgrade flag'], base = v['live structure'];
-  $('viz-rating-title').textContent = `v2 improves on v1 by about ${Math.abs(live.diff / base.mse * 100).toFixed(1)}%, the most any combination managed`;
-  $('viz-rating-sub').textContent = `Change in squared prediction error against the v1 structure, ${rating.games.toLocaleString()} games from ${rating.seasons[0]} to ${rating.seasons[1]}, each season predicted by a fit on the others. Left of zero predicts better. Adding rest and the playoff race on top of v2 didn't help.`;
+  const live = v['v2 + QB downgrade, first three games'], base = v['live structure'];
+  $('viz-rating-title').textContent = `v2.1 improves on v1 by about ${Math.abs(live.diff / base.mse * 100).toFixed(1)}%, and nothing added on top of it helped`;
+  $('viz-rating-sub').textContent = `Change in squared prediction error against the v1 structure, ${rating.games.toLocaleString()} games from ${rating.seasons[0]} to ${rating.seasons[1]}, each season predicted by a fit on the others. Left of zero predicts better. Adding rest and the playoff race on top of v2.1 didn't help.`;
   mount('viz-rating', {
     table: {
       columns: ['Change', 'Vs. v1', '95% range', 'Correlation', 'Winners', 'Vs. spread'],
@@ -488,7 +490,7 @@ function renderRating(rating) {
     draw: (host, w) => dotRows(host, w, {
       rows: VARIANT_ROWS.map(([k, label, group]) => ({
         group, label,
-        points: [{ name: label, value: v[k].diff, lo: v[k].lo, hi: v[k].hi, color: k === 'v2 + QB downgrade flag' ? SERIES.model : SERIES.muted }],
+        points: [{ name: label, value: v[k].diff, lo: v[k].lo, hi: v[k].hi, color: k === 'v2 + QB downgrade, first three games' ? SERIES.model : SERIES.muted }],
       })),
       domain: [-5, 5], ticks: [-4, -2, 0, 2, 4], zero: 0, fmt: x => signed(x), rowHeight: 28, labelWidth: 320,
       axisLabel: 'Change in squared error (left is better)',
@@ -1007,7 +1009,7 @@ function renderGameModel(board, compare, acc) {
   if (compare) {
     const k = compare.constants, f = $('model-formula');
     const lines = [
-      ['margin', `${k.MARGIN_SCALE} × [(home off − away off) + (away def − home def)] + ${k.PD_WEIGHT} × (home diff − away diff) + ${k.HOME_FIELD_ADJ} home field − ${k.QB_OUT_PENALTY} step down at QB`],
+      ['margin', `${k.MARGIN_SCALE} × [(home off − away off) + (away def − home def)] + ${k.PD_WEIGHT} × (home diff − away diff) + ${k.HOME_FIELD_ADJ} home field − ${k.QB_OUT_PENALTY} step down at QB (first ${k.QB_OUT_GAMES || 3} games)`],
       ['off', `w × this season + (1 − w) × (${k.RHO_OFF} × last season + ${k.QB_SWAP_SHARE} × QB gap)`],
       ['def', `w × this season + (1 − w) × ${k.RHO_DEF} × last season`],
       ['diff', `g × this season + (1 − g) × ${k.RHO_PD} × last season`],

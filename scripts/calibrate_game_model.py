@@ -242,7 +242,7 @@ def main():
     report["calibration_games"] = len(all_seasons)
     report["vs_vegas"] = versus_vegas(predict_v2(all_seasons, c), all_seasons, c)
     report["constants"] = {
-        "MARGIN_SCALE": bs.MARGIN_SCALE, "PD_WEIGHT": bs.PD_WEIGHT, "QB_SWAP_SHARE": bs.QB_SWAP_SHARE, "QB_OUT_PENALTY": bs.QB_OUT_PENALTY,
+        "MARGIN_SCALE": bs.MARGIN_SCALE, "PD_WEIGHT": bs.PD_WEIGHT, "QB_SWAP_SHARE": bs.QB_SWAP_SHARE, "QB_OUT_PENALTY": bs.QB_OUT_PENALTY, "QB_OUT_GAMES": bs.QB_OUT_GAMES,
         "HOME_FIELD_ADJ": bs.HOME_FIELD_ADJ, "RHO_OFF": bs.RHO_OFF, "RHO_DEF": bs.RHO_DEF, "RHO_PD": bs.RHO_PD, "K_PLAYS": bs.K_PLAYS, "K_GAMES": bs.K_GAMES,
     }
     os.makedirs(LAB_DIR, exist_ok=True)

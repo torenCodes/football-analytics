@@ -255,8 +255,12 @@ function factorTags(g) {
   const homeQbOut = g.qb_injury && g.qb_injury.home;
   const awayQbOut = g.qb_injury && g.qb_injury.away;
   const qbStatusLabel = s => s === 'Reserve' ? 'QB on Reserve' : s === 'Backup starting' ? 'backup QB starting' : `QB ${s}`;
-  if (homeQbOut) tags.push(`<span class="factor-tag flag">${teamSpan(g.home_team)} ${qbStatusLabel(homeQbOut.status)}</span>`);
-  if (awayQbOut) tags.push(`<span class="factor-tag flag">${teamSpan(g.away_team)} ${qbStatusLabel(awayQbOut.status)}</span>`);
+  // A flag past a new starter's third game is context only: the model no longer scores it.
+  const qbTag = (team, f) => f.settled
+    ? `<span class="factor-tag">${teamSpan(team)} ${qbStatusLabel(f.status)}, game ${f.games_without + 1} (no penalty)</span>`
+    : `<span class="factor-tag flag">${teamSpan(team)} ${qbStatusLabel(f.status)}</span>`;
+  if (homeQbOut) tags.push(qbTag(g.home_team, homeQbOut));
+  if (awayQbOut) tags.push(qbTag(g.away_team, awayQbOut));
   for (const side of ['away', 'home']) {
     if (g.qb_change && g.qb_change[side]) tags.push(`<span class="factor-tag flag">${teamSpan(g[side + '_team'])} new QB since last season</span>`);
   }
@@ -491,7 +495,8 @@ function summaryChips(g) {
   if (g.primetime) chips.push('<span class="mini-tag blue">Primetime</span>');
   if (g.div_game) chips.push('<span class="mini-tag">Division</span>');
   for (const side of ['away', 'home']) {
-    if (g.qb_injury && g.qb_injury[side]) chips.push(`<span class="mini-tag flag">${g[side + '_team']} QB out</span>`);
+    const qb = g.qb_injury && g.qb_injury[side];
+    if (qb) chips.push(`<span class="mini-tag${qb.settled ? '' : ' flag'}">${g[side + '_team']} ${qb.settled ? 'backup QB' : 'QB out'}</span>`);
   }
   if (g.revenge_game && (g.revenge_game.home || g.revenge_game.away)) chips.push(`<span class="mini-tag${scored(g, 'revenge') ? ' flag' : ''}">Revenge</span>`);
   if (g.former_coach) chips.push(`<span class="mini-tag${scored(g, 'former_coach') ? ' flag' : ''}">Former coach</span>`);
@@ -605,6 +610,7 @@ const MODEL_NOTES = {
   v0: 'Before the defense sign fix, so these margins are close to noise.',
   v1: 'EPA rating plus QB-out, revenge and former-coach nudges.',
   v2: 'Adds scoring margin and QB changes; a smaller penalty, only for a step down at QB; revenge and former coach are context only.',
+  'v2.1': 'v2 with a larger step-down-at-QB penalty (3.5) that ends after a new starter’s third game.',
 };
 
 function weekRange(weeks) {

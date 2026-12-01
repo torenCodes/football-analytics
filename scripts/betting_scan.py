@@ -61,7 +61,7 @@ ARCHIVE_DIR = os.path.join(OUT_DIR, "archive")
 
 RETRO_SEASON = 2025  # most recently completed season -> backtest + prior-season baseline
 UPCOMING_SEASON = 2026
-MODEL_VERSION = "v2"  # stamped on every archived week; older archives carry none and read as "v1"
+MODEL_VERSION = "v2.1"  # stamped on every archived week; older archives carry none and read as "v1"
 SIGN_BUG_WEEKS = {(2026, 1), (2026, 2)}  # locked before the defense sign fix on 2026-09-23 -- graded as "v0"
 # Fitted by scripts/calibrate_game_model.py on 2026-11-05 (least squares on final margins, walk-forward
 # over 2021-2024 REG games; best fit scale 37.2, differential 0.245, QB swap 0.40, HFA 2.01, rho_pd 0.6,
@@ -81,10 +81,13 @@ K_PLAYS = 480  # plays of this season's data that count as much as last season's
 K_GAMES = 8  # the same idea for point differential, in games
 QB_SHRINK = 300  # dropbacks of replacement-level play mixed into every QB's track record
 MIN_BACKTEST_CORR = 0.2  # sanity guard: below this the model is broken (e.g. a sign flip), fail the run
-QB_OUT_PENALTY = 2.5  # points. scripts/factor_lab.py: on 2019-2026, a team replacing its usual QB with one
-# who has a weaker track record runs 2.6 points worse than this model expects, 95% CI [1.3, 3.8]. Replacing him
-# with one as good or better runs +0.4 [-1.6, +2.4], so that case isn't penalized. v1 used a flat 4.0 from
-# published estimates, outside what the backtest supports
+QB_OUT_PENALTY = 3.5  # points, for the first QB_OUT_GAMES games without the usual starter. scripts/factor_lab.py
+# on 2019-2026: a team replacing its usual QB with one who has a weaker track record runs 3.6 points worse than this
+# model expects in those games, 95% CI [2.1, 5.1] (322 team-games); from the fourth game on it's 1.1 [-1.3, +3.5]
+# (124), because this season's plays and scores have caught up with the change. Replacing him with one as good or
+# better runs +0.4 [-1.6, +2.4], so that case isn't penalized. v2 (Weeks 10-12) used 2.5 for every game, the
+# average of the two; v1 used a flat 4.0 from published estimates
+QB_OUT_GAMES = 3  # games in a row without the usual starter that the penalty covers
 RACE_FROM_WEEK = 11  # playoff-race status (context only, never scored) means little earlier in the year
 INDOOR_ROOFS = ("dome", "closed")  # nflverse roof values where the forecast doesn't matter
 
@@ -278,24 +281,48 @@ def qb_gaps_for_week(starters, season, primary, q):
     return gaps
 
 
-def usual_qb_by_team(schedules, season, week):
-    """Each team's most-started QB this season before `week`, once he has at
-    least two starts -- the same rule factor_lab.py's backup_qb test uses."""
-    counts = {}
+def games_without(usual, past_starters):
+    """Games in a row, most recent first, that a team started someone other than
+    its usual QB. past_starters: that team's starters this season, in order."""
+    run = 0
+    for qb in reversed(past_starters):
+        if qb == usual:
+            break
+        run += 1
+    return run
+
+
+def starters_so_far(schedules, season, week):
+    """Each team's starting QBs this season before `week`, in game order."""
     played = schedules.filter(
         (pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") < week) & pl.col("result").is_not_null()
-    )
+    ).sort("week")
+    order = {}
     for r in played.iter_rows(named=True):
         for side in ("home", "away"):
             if r[f"{side}_qb_id"]:
-                tally = counts.setdefault(r[f"{side}_team"], {})
-                tally[r[f"{side}_qb_id"]] = tally.get(r[f"{side}_qb_id"], 0) + 1
-    return {t: max(tally, key=tally.get) for t, tally in counts.items() if sum(tally.values()) >= 2}
+                order.setdefault(r[f"{side}_team"], []).append(r[f"{side}_qb_id"])
+    return order
+
+
+def usual_qb_by_team(schedules, season, week):
+    """Each team's most-started QB this season before `week`, once he has at
+    least two starts -- the same rule factor_lab.py's backup_qb test uses
+    (ties go to whoever started first)."""
+    return {
+        t: max(dict.fromkeys(qbs), key=qbs.count)
+        for t, qbs in starters_so_far(schedules, season, week).items() if len(qbs) >= 2
+    }
 
 
 def live_qb_starters(schedules, depth_charts, season, week):
-    """Each team's expected QB for an upcoming week, when the schedule hasn't
-    named one: the depth chart's starter, else whoever started most recently."""
+    """Each team's expected QB for an upcoming week: the starter the schedule
+    names for that week, else the depth chart's QB1, else whoever started most
+    recently. The schedule comes first because nflverse's depth charts lag: on
+    2026 Weeks 1-12 the QB1 listed the day before kickoff wasn't the starter in
+    31 of 358 team-games -- mostly an injured starter still listed (LAC's
+    Herbert in Week 12), once a healthy one listed third (NE's Maye). With no
+    2026 injury-report feed, those games went unflagged or flagged wrongly."""
     played = schedules.filter(
         (pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") < week) & pl.col("result").is_not_null()
     ).sort("week")
@@ -305,6 +332,11 @@ def live_qb_starters(schedules, depth_charts, season, week):
             if r[f"{side}_qb_id"]:
                 starters[r[f"{side}_team"]] = r[f"{side}_qb_id"]
     starters.update({t: qb for t, qb in starting_qb_by_team(depth_charts, season).items() if qb})
+    named = schedules.filter((pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") == week))
+    for r in named.iter_rows(named=True):
+        for side in ("home", "away"):
+            if r[f"{side}_qb_id"]:
+                starters[r[f"{side}_team"]] = r[f"{side}_qb_id"]
     return starters
 
 
@@ -724,7 +756,9 @@ def build_storyline(
     verdict = pick_verdict(phr, home, away, model_margin_home, spread_home, our_pick)
     if model_margin_home is None:
         return verdict, verdict
-    qb_injury = {home: qb_injury_home, away: qb_injury_away}
+    qb_flags = {home: qb_injury_home, away: qb_injury_away}
+    # Only a flag still inside its first QB_OUT_GAMES games moves the number.
+    qb_injury = {t: f if f and not f.get("settled") else None for t, f in qb_flags.items()}
     driver_kind = None
     short = [verdict]
     if breakdown and ranks:
@@ -756,6 +790,12 @@ def build_storyline(
         )
     elif pick_qb_out and pick_team not in told:
         sentences.append(f"{pick_team}'s starting QB is {_qb_status(pick_qb_out)} — the model already docks them {QB_OUT_PENALTY:g} points for it.")
+    for team, flag in qb_flags.items():
+        if flag and flag.get("settled"):
+            sentences.append(
+                f"{team} has gone {flag['games_without']} straight games without its usual starting QB. By now "
+                f"{team}'s {UPCOMING_SEASON} numbers carry that change, so the model no longer adds a QB penalty."
+            )
 
     if weights:
         share = sum(weights[s][p] for s in ("home", "away") for p in ("off", "def")) / 4
@@ -890,10 +930,19 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
     # Once a depth chart moves the backup up, the injury report no longer flags
     # anyone -- but the team is still playing without the QB its numbers came from.
     # Only a step down counts: a starter returning from injury isn't a penalty.
-    for team, usual in usual_qb_by_team(schedules, UPCOMING_SEASON, next_week).items():
+    usual_qb = usual_qb_by_team(schedules, UPCOMING_SEASON, next_week)
+    for team, usual in usual_qb.items():
         new = starters.get(team)
         if team not in qb_injury_flags and new and new != usual and q(new, UPCOMING_SEASON) < q(usual, UPCOMING_SEASON):
             qb_injury_flags[team] = {"gsis_id": usual, "status": "Backup starting"}
+    # The penalty covers the first QB_OUT_GAMES games without the usual starter. After
+    # that the flag stays on the card as context, unscored: this season's plays and
+    # scores already carry the change, and the backtest finds no cost left to add.
+    past_starters = starters_so_far(schedules, UPCOMING_SEASON, next_week)
+    for team, flag in qb_injury_flags.items():
+        run = games_without(usual_qb[team], past_starters.get(team, [])) if team in usual_qb else 0
+        if run >= QB_OUT_GAMES:
+            flag.update(settled=True, games_without=run)
 
     picks = []
     for r in week_games.iter_rows(named=True):
@@ -911,9 +960,9 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
 
         qb_injury_home, qb_injury_away = qb_injury_flags.get(home), qb_injury_flags.get(away)
         adjustments = []  # breakdown rows on top of the base margin (home-relative points)
-        if qb_injury_home:
+        if qb_injury_home and not qb_injury_home.get("settled"):
             adjustments.append({"kind": "qb_out", "team": home, "raw": -QB_OUT_PENALTY})
-        if qb_injury_away:
+        if qb_injury_away and not qb_injury_away.get("settled"):
             adjustments.append({"kind": "qb_out", "team": away, "raw": QB_OUT_PENALTY})
         breakdown = None
         if model_margin_home is not None:
@@ -1020,7 +1069,8 @@ def archive_current_week(game_board):
     until its kickoff date (by calendar day, not by whether a score has
     posted), so Sunday's games pick up Friday's final injury report; from that
     day on its numbers never change. A week locked by an earlier model version
-    is left alone entirely.
+    is left alone once any of its games has reached its kickoff date; until
+    then nothing in it has been graded, so the new version re-locks it whole.
 
     Before Week 10 this replaced the whole file on every run, and the board
     only lists unplayed games -- so a Friday run dropped each week's Thursday
@@ -1034,11 +1084,15 @@ def archive_current_week(game_board):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             existing = json.load(f)
-        if existing.get("model_version", "v1") != MODEL_VERSION:
-            print(f"  Week {week} was locked by {existing.get('model_version', 'v1')} -- leaving its archive untouched.")
-            return
     today = datetime.now(timezone.utc).date().isoformat()
     has_started = lambda g: (g.get("gameday") or "9999-99-99") <= today
+    if existing and existing.get("model_version", "v1") != MODEL_VERSION:
+        old = existing.get("model_version", "v1")
+        if any(has_started(g) for g in existing.get("games", [])):
+            print(f"  Week {week} was locked by {old} and is under way -- leaving its archive untouched.")
+            return
+        print(f"  Week {week} was locked by {old} but no game has kicked off -- re-locking it with {MODEL_VERSION}.")
+        existing = None
     kept = [g for g in (existing or {}).get("games", []) if has_started(g)]
     kept_ids = {g["game_id"] for g in kept}
     fresh = [g for g in games if not has_started(g) and g["game_id"] not in kept_ids]
@@ -1059,7 +1113,8 @@ def archive_current_week(game_board):
 def hold_locked_week(game_board):
     """A week locked by an earlier model version keeps showing its locked
     numbers on the board until it's over, so the switch to a new version can't
-    change a pick that's already being graded."""
+    change a pick that's already being graded. (A week with no game started
+    yet is re-locked by archive_current_week before this runs.)"""
     if not game_board.get("games"):
         return game_board
     path = archive_path(game_board["season"], game_board["week"])

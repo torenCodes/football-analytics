@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-05T21:38:26.906028+00:00",
+ "generated_at": "2026-12-01T16:12:25.882665+00:00",
  "inventory": {
   "team_games": 4496,
   "plays": 292425,
@@ -12,234 +12,234 @@
    2006,
    2026
   ],
-  "model_games": 1976
+  "model_games": 2034
  },
  "ratings": {
   "vegas": {
-   "mse": 160.73,
-   "corr": 0.454,
-   "miss": 9.8
+   "mse": 159.72,
+   "corr": 0.461,
+   "miss": 9.77
   },
-  "games": 1976,
+  "games": 2034,
   "variants": [
    {
     "name": "v2 as it runs",
-    "mse": 170.69,
-    "corr": 0.395,
-    "miss": 10.17,
-    "winners": 0.64,
-    "ats": 0.503,
-    "weight": -0.08,
-    "weight_lo": -0.3,
-    "weight_hi": 0.14
+    "mse": 169.16,
+    "corr": 0.407,
+    "miss": 10.14,
+    "winners": 0.644,
+    "ats": 0.5,
+    "weight": -0.04,
+    "weight_lo": -0.25,
+    "weight_hi": 0.18
    },
    {
     "name": "EPA without turnovers",
-    "mse": 170.52,
-    "corr": 0.397,
-    "miss": 10.18,
-    "winners": 0.636,
-    "ats": 0.497,
-    "weight": -0.06,
-    "weight_lo": -0.29,
-    "weight_hi": 0.17,
-    "diff": -0.17,
-    "lo": -0.78,
-    "hi": 0.43
+    "mse": 169.1,
+    "corr": 0.407,
+    "miss": 10.15,
+    "winners": 0.641,
+    "ats": 0.499,
+    "weight": -0.02,
+    "weight_lo": -0.23,
+    "weight_hi": 0.19,
+    "diff": -0.05,
+    "lo": -0.74,
+    "hi": 0.65
    },
    {
     "name": "Neutral-game EPA (no garbage time)",
-    "mse": 170.92,
-    "corr": 0.394,
-    "miss": 10.17,
-    "winners": 0.641,
-    "ats": 0.495,
-    "weight": -0.08,
-    "weight_lo": -0.29,
-    "weight_hi": 0.14,
-    "diff": 0.23,
-    "lo": -0.43,
-    "hi": 0.87
+    "mse": 169.46,
+    "corr": 0.405,
+    "miss": 10.15,
+    "winners": 0.645,
+    "ats": 0.494,
+    "weight": -0.05,
+    "weight_lo": -0.24,
+    "weight_hi": 0.16,
+    "diff": 0.31,
+    "lo": -0.48,
+    "hi": 1.07
    },
    {
     "name": "Early-down EPA",
-    "mse": 170.74,
-    "corr": 0.395,
-    "miss": 10.17,
-    "winners": 0.639,
-    "ats": 0.503,
-    "weight": -0.06,
-    "weight_lo": -0.27,
-    "weight_hi": 0.17,
-    "diff": 0.05,
-    "lo": -0.66,
-    "hi": 0.74
+    "mse": 169.25,
+    "corr": 0.406,
+    "miss": 10.15,
+    "winners": 0.644,
+    "ats": 0.495,
+    "weight": -0.02,
+    "weight_lo": -0.23,
+    "weight_hi": 0.2,
+    "diff": 0.09,
+    "lo": -0.74,
+    "hi": 0.92
    },
    {
     "name": "Success rate",
-    "mse": 170.14,
-    "corr": 0.399,
-    "miss": 10.14,
-    "winners": 0.632,
-    "ats": 0.504,
-    "weight": -0.02,
-    "weight_lo": -0.21,
-    "weight_hi": 0.2,
-    "diff": -0.55,
-    "lo": -1.54,
-    "hi": 0.51
+    "mse": 168.65,
+    "corr": 0.41,
+    "miss": 10.11,
+    "winners": 0.641,
+    "ats": 0.501,
+    "weight": 0.02,
+    "weight_lo": -0.17,
+    "weight_hi": 0.22,
+    "diff": -0.51,
+    "lo": -1.65,
+    "hi": 0.58
    },
    {
     "name": "Success rate + EPA",
-    "mse": 170.41,
-    "corr": 0.397,
-    "miss": 10.15,
-    "winners": 0.633,
+    "mse": 168.89,
+    "corr": 0.408,
+    "miss": 10.12,
+    "winners": 0.638,
     "ats": 0.5,
-    "weight": -0.05,
-    "weight_lo": -0.27,
-    "weight_hi": 0.17,
-    "diff": -0.28,
-    "lo": -1.14,
-    "hi": 0.53
+    "weight": -0.01,
+    "weight_lo": -0.21,
+    "weight_hi": 0.19,
+    "diff": -0.26,
+    "lo": -1.15,
+    "hi": 0.54
    },
    {
     "name": "No-turnover EPA + turnovers apart",
-    "mse": 171.25,
-    "corr": 0.392,
-    "miss": 10.21,
+    "mse": 169.88,
+    "corr": 0.402,
+    "miss": 10.19,
     "winners": 0.638,
     "ats": 0.498,
-    "weight": -0.05,
-    "weight_lo": -0.27,
-    "weight_hi": 0.14,
-    "diff": 0.56,
-    "lo": -0.45,
-    "hi": 1.49
+    "weight": -0.04,
+    "weight_lo": -0.24,
+    "weight_hi": 0.18,
+    "diff": 0.73,
+    "lo": -0.23,
+    "hi": 1.66
    },
    {
     "name": "Offense and defense weighted apart",
-    "mse": 170.56,
-    "corr": 0.396,
-    "miss": 10.16,
+    "mse": 168.92,
+    "corr": 0.408,
+    "miss": 10.13,
     "winners": 0.647,
-    "ats": 0.504,
-    "weight": -0.06,
-    "weight_lo": -0.27,
-    "weight_hi": 0.16,
-    "diff": -0.13,
-    "lo": -1.15,
-    "hi": 0.89
+    "ats": 0.51,
+    "weight": -0.01,
+    "weight_lo": -0.21,
+    "weight_hi": 0.2,
+    "diff": -0.24,
+    "lo": -1.31,
+    "hi": 0.83
    },
    {
     "name": "Pass and rush weighted apart",
-    "mse": 170.02,
-    "corr": 0.4,
-    "miss": 10.17,
+    "mse": 168.48,
+    "corr": 0.411,
+    "miss": 10.14,
     "winners": 0.64,
-    "ats": 0.501,
-    "weight": 0.03,
-    "weight_lo": -0.18,
-    "weight_hi": 0.23,
+    "ats": 0.504,
+    "weight": 0.06,
+    "weight_lo": -0.13,
+    "weight_hi": 0.27,
     "diff": -0.67,
-    "lo": -1.98,
-    "hi": 0.72
+    "lo": -2.01,
+    "hi": 0.68
    },
    {
     "name": "v2 + special teams",
-    "mse": 170.13,
-    "corr": 0.399,
-    "miss": 10.17,
-    "winners": 0.638,
-    "ats": 0.5,
-    "weight": 0.01,
-    "weight_lo": -0.2,
-    "weight_hi": 0.22,
+    "mse": 168.6,
+    "corr": 0.41,
+    "miss": 10.14,
+    "winners": 0.644,
+    "ats": 0.508,
+    "weight": 0.05,
+    "weight_lo": -0.16,
+    "weight_hi": 0.25,
     "diff": -0.56,
-    "lo": -1.56,
-    "hi": 0.41
+    "lo": -1.55,
+    "hi": 0.38
    },
    {
     "name": "v2 + explosive plays",
-    "mse": 170.8,
-    "corr": 0.395,
-    "miss": 10.17,
-    "winners": 0.638,
-    "ats": 0.504,
-    "weight": -0.08,
-    "weight_lo": -0.28,
-    "weight_hi": 0.13,
+    "mse": 169.26,
+    "corr": 0.406,
+    "miss": 10.14,
+    "winners": 0.644,
+    "ats": 0.502,
+    "weight": -0.04,
+    "weight_lo": -0.24,
+    "weight_hi": 0.17,
     "diff": 0.11,
-    "lo": -0.02,
-    "hi": 0.23
+    "lo": -0.01,
+    "hi": 0.22
    },
    {
     "name": "v2 + sack rates",
-    "mse": 170.32,
-    "corr": 0.398,
-    "miss": 10.15,
-    "winners": 0.639,
+    "mse": 168.61,
+    "corr": 0.41,
+    "miss": 10.12,
+    "winners": 0.64,
     "ats": 0.503,
-    "weight": -0.03,
-    "weight_lo": -0.24,
-    "weight_hi": 0.19,
-    "diff": -0.37,
-    "lo": -1.51,
-    "hi": 0.75
+    "weight": 0.02,
+    "weight_lo": -0.19,
+    "weight_hi": 0.23,
+    "diff": -0.55,
+    "lo": -1.8,
+    "hi": 0.65
    },
    {
     "name": "Everything",
-    "mse": 169.7,
-    "corr": 0.402,
-    "miss": 10.15,
-    "winners": 0.647,
-    "ats": 0.517,
-    "weight": 0.12,
-    "weight_lo": -0.07,
-    "weight_hi": 0.3,
-    "diff": -0.99,
-    "lo": -3.18,
-    "hi": 1.0
+    "mse": 168.13,
+    "corr": 0.413,
+    "miss": 10.11,
+    "winners": 0.653,
+    "ats": 0.516,
+    "weight": 0.14,
+    "weight_lo": -0.04,
+    "weight_hi": 0.33,
+    "diff": -1.02,
+    "lo": -3.37,
+    "hi": 1.09
    }
   ]
  },
  "misses": [
   {
    "name": "Our misses so far, our next miss",
-   "slope": 0.005,
-   "lo": -0.078,
-   "hi": 0.087
-  },
-  {
-   "name": "Our last 3 misses, our next miss",
-   "slope": 0.013,
-   "lo": -0.045,
+   "slope": -0.001,
+   "lo": -0.08,
    "hi": 0.076
   },
   {
+   "name": "Our last 3 misses, our next miss",
+   "slope": 0.005,
+   "lo": -0.053,
+   "hi": 0.06
+  },
+  {
    "name": "Vegas misses so far, Vegas's next miss",
-   "slope": -0.033,
-   "lo": -0.124,
-   "hi": 0.049
+   "slope": -0.025,
+   "lo": -0.102,
+   "hi": 0.06
   },
   {
    "name": "Vegas's last 3 misses, Vegas's next miss",
-   "slope": -0.034,
-   "lo": -0.098,
-   "hi": 0.026
+   "slope": -0.029,
+   "lo": -0.082,
+   "hi": 0.027
   },
   {
    "name": "Our misses so far, Vegas's next miss",
-   "slope": -0.011,
-   "lo": -0.087,
-   "hi": 0.063
+   "slope": -0.004,
+   "lo": -0.083,
+   "hi": 0.076
   }
  ],
  "explained": {
   "model": {
-   "turnovers": 0.306,
-   "plus_special_teams": 0.325,
-   "plus_offense": 0.772
+   "turnovers": 0.305,
+   "plus_special_teams": 0.324,
+   "plus_offense": 0.764
   },
   "vegas": {
    "turnovers": 0.303,
@@ -345,42 +345,42 @@
   ]
  },
  "totals": {
-  "line_corr": 0.318,
-  "line_miss": 10.39,
-  "model_corr": 0.207,
+  "line_corr": 0.322,
+  "line_miss": 10.38,
+  "model_corr": 0.211,
   "model_miss": 10.79,
   "gaps": [
    {
     "gap_from": 0,
     "gap_to": 1.5,
-    "rate": 0.521,
-    "n": 634,
-    "lo": 0.482,
-    "hi": 0.559
+    "rate": 0.509,
+    "n": 660,
+    "lo": 0.471,
+    "hi": 0.547
    },
    {
     "gap_from": 1.5,
     "gap_to": 3,
-    "rate": 0.483,
-    "n": 534,
-    "lo": 0.441,
-    "hi": 0.526
+    "rate": 0.486,
+    "n": 539,
+    "lo": 0.444,
+    "hi": 0.528
    },
    {
     "gap_from": 3,
     "gap_to": 5,
-    "rate": 0.458,
-    "n": 459,
-    "lo": 0.412,
-    "hi": 0.503
+    "rate": 0.478,
+    "n": 471,
+    "lo": 0.433,
+    "hi": 0.523
    },
    {
     "gap_from": 5,
     "gap_to": 99,
-    "rate": 0.518,
-    "n": 332,
-    "lo": 0.464,
-    "hi": 0.572
+    "rate": 0.513,
+    "n": 347,
+    "lo": 0.46,
+    "hi": 0.566
    }
   ]
  },
@@ -735,10 +735,10 @@
    }
   ],
   "luck": {
-   "Wind 10+ mph": 0.185,
-   "Road underdogs": 0.698,
-   "Home underdogs of 7+": 0.937,
-   "Wind 15+ mph": 0.95
+   "Wind 10+ mph": 0.184,
+   "Road underdogs": 0.695,
+   "Home underdogs of 7+": 0.923,
+   "Wind 15+ mph": 0.946
   }
  },
  "moneyline": [
@@ -834,71 +834,71 @@
  "combined": {
   "leave_one_season_out": {
    "rate": 0.543,
-   "n": 1927,
+   "n": 1984,
    "lo": 0.521,
    "hi": 0.565
   },
   "trained_on_the_past": {
    "rate": 0.527,
-   "n": 1441,
-   "lo": 0.502,
-   "hi": 0.553
+   "n": 1498,
+   "lo": 0.501,
+   "hi": 0.552
   },
   "by_season": [
    {
     "season": 2021,
-    "rate": 0.541,
+    "rate": 0.545,
     "n": 268,
-    "lo": 0.481,
-    "hi": 0.601
+    "lo": 0.485,
+    "hi": 0.604
    },
    {
     "season": 2022,
-    "rate": 0.479,
+    "rate": 0.475,
     "n": 261,
-    "lo": 0.418,
-    "hi": 0.54
+    "lo": 0.415,
+    "hi": 0.536
    },
    {
     "season": 2023,
-    "rate": 0.543,
+    "rate": 0.547,
     "n": 258,
-    "lo": 0.482,
-    "hi": 0.603
+    "lo": 0.486,
+    "hi": 0.607
    },
    {
     "season": 2024,
-    "rate": 0.537,
+    "rate": 0.53,
     "n": 268,
-    "lo": 0.478,
-    "hi": 0.597
+    "lo": 0.47,
+    "hi": 0.59
    },
    {
     "season": 2025,
-    "rate": 0.554,
+    "rate": 0.546,
     "n": 271,
-    "lo": 0.494,
-    "hi": 0.613
+    "lo": 0.487,
+    "hi": 0.605
    },
    {
     "season": 2026,
-    "rate": 0.487,
-    "n": 115,
-    "lo": 0.396,
-    "hi": 0.578
+    "rate": 0.512,
+    "n": 172,
+    "lo": 0.437,
+    "hi": 0.586
    }
   ],
   "always_underdog": {
-   "rate": 0.517,
-   "n": 1927,
-   "lo": 0.495,
-   "hi": 0.539
+   "rate": 0.514,
+   "n": 1984,
+   "lo": 0.492,
+   "hi": 0.536
   },
   "top_decile": {
-   "rate": 0.51,
-   "n": 145,
-   "lo": 0.429,
-   "hi": 0.592
+   "rate": 0.527,
+   "n": 150,
+   "lo": 0.447,
+   "hi": 0.607
   }
  }
 }

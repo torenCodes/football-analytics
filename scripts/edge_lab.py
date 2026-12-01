@@ -90,7 +90,7 @@ def main():
     rows = {r["game_id"]: r for r in sch.iter_rows(named=True)}
     s_long = fl.long_schedules()
     feats = fl.game_features(s_long, fl.team_games(s_long), fl.conferences())
-    down_of = dict(zip(feats["game_id"].to_list(), feats["qb_downgrade"].to_list()))
+    down_of = dict(zip(feats["game_id"].to_list(), feats["qb_downgrade_early"].to_list()))  # v2.1: first three games only
     DOWN = np.array([down_of.get(g, 0.0) for g in ids])
 
     F = {f"{v}_{k}": np.zeros(len(ids)) for v in VARS for k in ("off", "def")}

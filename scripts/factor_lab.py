@@ -107,6 +107,7 @@ def game_features(s, tg, conf):
     # Starting QBs seen so far per team-season. schedules' qb ids are the actual
     # starters -- announced before kickoff in all but rare late scratches.
     qb_seen = {}
+    qb_order = {}  # each team-season's starters, in order, for the games-in-a-row count
     rows = []
     for r in s.sort(["season", "week"]).iter_rows(named=True):
         h, a, season, week = r["home_team"], r["away_team"], r["season"], r["week"]
@@ -120,6 +121,8 @@ def game_features(s, tg, conf):
             lm = tr["last_margin"]
             seen = qb_seen.get((season, t), {})
             usual = max(seen, key=seen.get) if sum(seen.values()) >= 2 else None
+            downgrade = usual is not None and qb is not None and qb != usual and season >= 2019 and q(qb, season) < q(usual, season)
+            streak = bs.games_without(usual, qb_order.get((season, t), [])) if usual else 0
             st = race.get((season, week, canon(t)))
             pc = coach_of.get((season - 1, canon(t)))
             return {
@@ -134,7 +137,9 @@ def game_features(s, tg, conf):
                 "former_coach": float(pc is not None and pc == opp_coach and pc != tr["coach"]),
                 "west_early": float(not tr["is_home"] and t in WEST and opp in EAST and (r["gametime"] or "99") < "14:00"),
                 "backup_qb": float(usual is not None and qb is not None and qb != usual),
-                "qb_downgrade": float(usual is not None and qb is not None and qb != usual and season >= 2019 and q(qb, season) < q(usual, season)),
+                "qb_downgrade": float(downgrade),
+                "qb_downgrade_early": float(downgrade and streak < bs.QB_OUT_GAMES),
+                "qb_downgrade_settled": float(downgrade and streak >= bs.QB_OUT_GAMES),
                 "qb_upgrade": float(usual is not None and qb is not None and qb != usual and season >= 2019 and q(qb, season) >= q(usual, season)),
             }
 
@@ -150,6 +155,7 @@ def game_features(s, tg, conf):
                 if qb:
                     qb_seen.setdefault((season, t), {}).setdefault(qb, 0)
                     qb_seen[(season, t)][qb] += 1
+                    qb_order.setdefault((season, t), []).append(qb)
     return pl.DataFrame(rows)
 
 
@@ -167,6 +173,8 @@ FACTORS = {
     "west_early": "West-coast team at a 1 PM ET kickoff (away)",
     "backup_qb": "Starting someone other than the usual QB",
     "qb_downgrade": "Usual QB replaced by a weaker track record",
+    "qb_downgrade_early": "Weaker QB replacing the usual starter, first three games",
+    "qb_downgrade_settled": "Weaker QB replacing the usual starter, fourth game on",
     "qb_upgrade": "Usual QB replaced by an equal or better one",
 }
 

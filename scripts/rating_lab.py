@@ -164,7 +164,7 @@ def main():
     import factor_lab as fl
     s_long = fl.long_schedules()
     factors = fl.game_features(s_long, fl.team_games(s_long), fl.conferences())
-    fac = {k: dict(zip(factors["game_id"].to_list(), factors[k].to_list())) for k in ("backup_qb", "qb_downgrade", "rest_diff", "lost_cause")}
+    fac = {k: dict(zip(factors["game_id"].to_list(), factors[k].to_list())) for k in ("backup_qb", "qb_downgrade", "qb_downgrade_early", "rest_diff", "lost_cause")}
     L = (1.0, False, 1.0)
     variants = [("live structure", L, 0.0, False, ())]
     variants += [(f"recency {d}", (d, False, 1.0), 0.0, False, ()) for d in (0.95, 0.9, 0.85, 0.8)]
@@ -176,8 +176,9 @@ def main():
     variants += [(f"QB-swap x{b:g}", L, ("swap", b), False, ()) for b in (0.25, 0.5, 0.75, 1.0)]
     variants += [("v2: differential + QB swap", L, ("swap", bs.QB_SWAP_SHARE), True, ())]
     variants += [("v2 + backup-QB flag", L, ("swap", bs.QB_SWAP_SHARE), True, ("backup_qb",))]
-    variants += [("v2 + QB downgrade flag", L, ("swap", bs.QB_SWAP_SHARE), True, ("qb_downgrade",))]
-    variants += [("v2 + QB downgrade, rest, lost cause", L, ("swap", bs.QB_SWAP_SHARE), True, ("qb_downgrade", "rest_diff", "lost_cause"))]
+    variants += [("v2 + QB downgrade flag", L, ("swap", bs.QB_SWAP_SHARE), True, ("qb_downgrade",))]  # v2: every game
+    variants += [("v2 + QB downgrade, first three games", L, ("swap", bs.QB_SWAP_SHARE), True, ("qb_downgrade_early",))]  # v2.1
+    variants += [("v2 + QB downgrade, rest, lost cause", L, ("swap", bs.QB_SWAP_SHARE), True, ("qb_downgrade_early", "rest_diff", "lost_cause"))]
     cache = {}
     results = []
     base = None

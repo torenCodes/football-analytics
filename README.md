@@ -57,7 +57,7 @@ It stays a context tag on the cards until more seasons say otherwise.
 - The one factor that clearly holds up is a step down at QB: a team replacing its usual QB with a weaker track record runs 2.6 points worse than expected (95% CI 1.3 to 3.8). An equal or better replacement runs about even, which is why a flat "backup" penalty was the wrong shape. Vegas prices this in too.
 - No factor gets the side that has it meaningfully past the 52.4% break-even.
 
-`scripts/rating_lab.py` tested the standard refinements to the rating on 1,992 games, each season predicted by a fit on the others. Weighting recent games more, adjusting for opponents and discounting rushing all made predictions worse. Point differential and a shift for a new starting QB helped, and together with the step-down flag they cut squared error by 3.0 (95% CI 0.8 to 5.2). That's **Game Picks v2**, live from Week 10, with revenge and former-coach games demoted to context. On the 2025 holdout, v2 correlates 0.40 with final margins against v1's 0.37 and Vegas's 0.50. It predicts better and still doesn't beat the spread.
+`scripts/rating_lab.py` tested the standard refinements to the rating on 1,992 games, each season predicted by a fit on the others. Weighting recent games more, adjusting for opponents and discounting rushing all made predictions worse. Point differential and a shift for a new starting QB helped, and together with the step-down flag they cut squared error by 3.0 (95% CI 0.8 to 5.2). That's **Game Picks v2**, live from Week 10, with revenge and former-coach games demoted to context. On the 2025 holdout, v2 correlates 0.40 with final margins against v1's 0.37 and Vegas's 0.50. It predicts better and still doesn't beat the spread. **v2.1** (Week 13) raised the step-down penalty to 3.5 points and ended it after the new starter's third game: teams ran 3.6 points below the model in those games and 1.1 after, a range that includes zero.
 
 **Two more bugs the review turned up.** Every Friday scan rewrote that week's frozen file from a board that only lists unplayed games, which silently dropped the Thursday game: six games, Weeks 3 through 8, were never graded. `scripts/restore_thursday_games.py` put them back from their pre-kickoff commits (the record moved from 57–51 to 61–53), and games now lock one at a time. And Weekly Rankings kept ranking players on reserve lists, who drop off the injury report: Jalen Hurts was QB15 and Davante Adams WR10 with no flag.
 
@@ -94,14 +94,14 @@ Every signal is a named input with a weight fitted on past seasons or checked ou
 | Point differential | Game Picks | 0.25 pts per 1 pt/game of gap | Picks up what EPA misses on the scoreboard; last season (×0.6) blended in by games played |
 | New starting QB | Game Picks | About 15 pts per 1.0 EPA/dropback at the start of a season, fading | Last year's offense, shifted by the gap between the new starter's record and last season's primary QB |
 | Home-field | Game Picks | +2.0 pts, 0 at neutral sites | Fitted on 2021–24 final margins |
-| Step down at QB | Game Picks | ±2.5 pts | Starter ruled out, or usual QB replaced by a weaker track record. Backtested on 2019–26 |
+| Step down at QB | Game Picks | ±3.5 pts | Usual QB replaced by one with a weaker track record, for the new starter's first three games (v2.1). Backtested on 2019–26 |
 | Start Score | Fantasy | Fitted per position | Recent form, Vegas team total, the opposing defense, targets and carries, and availability, weighted by least squares on 2021–25 (`reference/start_score_weights.json`) |
 | Consensus blend | Fantasy Draft Board, from 2027 | 75% consensus, 25% our rank | Consensus out-predicted a stats-only board in 29 of 30 position-seasons |
 | Wind Watch | Game Picks, over/unders only | Lean under at 10+ mph forecast, open-air stadiums | Fixed before any live game was graded; frozen at each kickoff |
 | O-line / D-line continuity | Fantasy (scored); shown as a factor tag in Game Picks, not scored there | 1.5 × (continuity% − 60%) | Returning starters (last season's regulars or its final starters) vs. a rebuilt unit, centered on a 60% baseline. Backtested for Game Picks and left out: no measurable gain |
 | Head coach / coordinator continuity | Fantasy | +0.2 / −0.5 pts | Scheme continuity vs. a new system to learn |
 
-The QB-out adjustment is in points on top of the fitted rating. The published backtest doesn't include it, because the injury report as it stood before kickoff isn't kept historically; `factor_lab.py` estimates it from who actually started.
+The QB-out adjustment is in points on top of the fitted rating. The published backtest doesn't include it, because the injury report as it stood before kickoff isn't kept historically; `factor_lab.py` estimates it from who actually started. Live, the week's starter comes from the schedule's named starters first, then the depth chart, which named the wrong QB1 in 31 of 358 games in 2026.
 
 ---
 
