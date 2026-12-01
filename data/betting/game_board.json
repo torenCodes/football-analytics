@@ -1,86 +1,76 @@
 {
   "meta": {
-    "generated_at": "2026-11-28T09:25:23.677067+00:00"
+    "generated_at": "2026-12-01T15:57:13.310652+00:00"
   },
   "season": 2026,
-  "week": 12,
+  "week": 13,
   "games": [
     {
-      "game_id": "2026_12_ATL_MIN",
+      "game_id": "2026_13_KC_LA",
       "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
-      "weekday": "Sunday",
-      "gametime": "13:00",
-      "primetime": false,
-      "home_team": "MIN",
-      "away_team": "ATL",
+      "week": 13,
+      "gameday": "2026-12-03",
+      "weekday": "Thursday",
+      "gametime": "20:15",
+      "primetime": true,
+      "home_team": "LA",
+      "away_team": "KC",
       "div_game": false,
-      "model_margin_home": 2.9,
+      "model_margin_home": 2.3,
       "margin_breakdown": [
         {
           "kind": "offense",
-          "team": "MIN",
-          "opp": "ATL",
-          "pts_home": -2.6
+          "team": "LA",
+          "opp": "KC",
+          "pts_home": 0.3
         },
         {
           "kind": "offense",
-          "team": "ATL",
-          "opp": "MIN",
-          "pts_home": 3.9
+          "team": "KC",
+          "opp": "LA",
+          "pts_home": -0.1
         },
         {
           "kind": "point_diff",
-          "home_pd": 1.6,
-          "away_pd": -3.9,
-          "pts_home": 1.4
-        },
-        {
-          "kind": "new_qb",
-          "team": "MIN",
-          "pts_home": 0.7
+          "home_pd": 6.5,
+          "away_pd": 6.0,
+          "pts_home": 0.1
         },
         {
           "kind": "home_field",
-          "team": "MIN",
+          "team": "LA",
           "pts_home": 2.0
-        },
-        {
-          "kind": "qb_out",
-          "team": "MIN",
-          "pts_home": -2.5
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 26,
-          "def": 4
+          "off": 8,
+          "def": 2
         },
         "away": {
-          "off": 22,
-          "def": 18
+          "off": 7,
+          "def": 5
         }
       },
       "current_season_weight": {
         "home": {
-          "off": 0.54,
-          "def": 0.54
+          "off": 0.6,
+          "def": 0.56
         },
         "away": {
-          "off": 0.55,
-          "def": 0.56
+          "off": 0.58,
+          "def": 0.58
         }
       },
-      "our_pick": "away",
+      "our_pick": "home",
       "pick_status": "pick",
       "neutral_site": false,
-      "rest_days_edge_home": -7,
+      "rest_days_edge_home": 1,
       "oline_continuity": {
         "home": {
-          "returning_starters": 3,
+          "returning_starters": 4,
           "total_starters": 5,
-          "continuity_pct": 0.6
+          "continuity_pct": 0.8
         },
         "away": {
           "returning_starters": 3,
@@ -90,112 +80,104 @@
       },
       "coach_continuity": {
         "home": {
-          "coach_prior": "Kevin O'Connell",
-          "coach_current": "Kevin O'Connell",
+          "coach_prior": "Sean McVay",
+          "coach_current": "Sean McVay",
           "same_coach": true
         },
         "away": {
-          "coach_prior": "Raheem Morris",
-          "coach_current": "Kevin Stefanski",
-          "same_coach": false
+          "coach_prior": "Andy Reid",
+          "coach_current": "Andy Reid",
+          "same_coach": true
         }
       },
       "qb_injury": {
-        "home": {
-          "gsis_id": "00-0035228",
-          "status": "Backup starting"
-        },
+        "home": null,
         "away": null
       },
       "qb_change": {
-        "home": true,
+        "home": false,
         "away": false
       },
       "playoff_race": {
         "home": "cusp",
-        "away": "out"
+        "away": "middle"
       },
       "revenge_game": null,
       "former_coach": null,
       "roof": "dome",
       "international_site": false,
       "weather": null,
-      "storyline": "MIN's #4 defense against ATL's #22 offense is where the model sees this one tilting. Vegas and the model agree MIN should win; the model just expects ATL to keep it closer than 7. MIN's #26 offense is the question mark, facing ATL's #18 defense. MIN's starting QB is out of the lineup for a lower-rated replacement \u2014 the model already docks them 2.5 points for it. About 55% of these ratings now come from 2026 games. ATL is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. ATL comes in with 7 extra days of rest \u2014 context, not something the model scores. ATL is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Played indoors, so weather isn't a factor here.",
-      "storyline_short": "MIN's #4 defense against ATL's #22 offense is where the model sees this one tilting. Vegas and the model agree MIN should win; the model just expects ATL to keep it closer than 7.",
+      "storyline": "Take away home field and the model has this one nearly even; the 2-point home edge tips it to LA. Vegas has KC; the model has LA, by 2.3. That flips the lean to LA +2.5. About 58% of these ratings now come from 2026 games. LA brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. LA comes in with 1 extra day of rest \u2014 context, not something the model scores. Played indoors, so weather isn't a factor here.",
+      "storyline_short": "Take away home field and the model has this one nearly even; the 2-point home edge tips it to LA. Vegas has KC; the model has LA, by 2.3. That flips the lean to LA +2.5.",
       "market": {
-        "spread_home": 7.0,
-        "spread_home_odds": -101,
-        "spread_away_odds": -119,
-        "moneyline_home": -310,
-        "moneyline_away": 252,
-        "total": 41.5,
-        "over_odds": -109,
-        "under_odds": -110,
-        "market_favorite": "home",
-        "edge_vs_market": -4.1
+        "spread_home": -2.5,
+        "spread_home_odds": -113,
+        "spread_away_odds": -106,
+        "moneyline_home": 110,
+        "moneyline_away": -130,
+        "total": 43.5,
+        "over_odds": -111,
+        "under_odds": -108,
+        "market_favorite": "away",
+        "edge_vs_market": 4.8
       }
     },
     {
-      "game_id": "2026_12_BAL_HOU",
+      "game_id": "2026_13_CIN_CLE",
       "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
+      "week": 13,
+      "gameday": "2026-12-06",
       "weekday": "Sunday",
       "gametime": "13:00",
       "primetime": false,
-      "home_team": "HOU",
-      "away_team": "BAL",
-      "div_game": false,
-      "model_margin_home": 8.5,
+      "home_team": "CLE",
+      "away_team": "CIN",
+      "div_game": true,
+      "model_margin_home": -6.5,
       "margin_breakdown": [
         {
           "kind": "offense",
-          "team": "HOU",
-          "opp": "BAL",
-          "pts_home": 1.1
+          "team": "CLE",
+          "opp": "CIN",
+          "pts_home": -2.4
         },
         {
           "kind": "offense",
-          "team": "BAL",
-          "opp": "HOU",
-          "pts_home": 0.7
+          "team": "CIN",
+          "opp": "CLE",
+          "pts_home": -1.9
         },
         {
           "kind": "point_diff",
-          "home_pd": 3.8,
-          "away_pd": -2.4,
-          "pts_home": 1.5
-        },
-        {
-          "kind": "new_qb",
-          "team": "BAL",
-          "pts_home": 0.7
+          "home_pd": -3.3,
+          "away_pd": 3.7,
+          "pts_home": -1.8
         },
         {
           "kind": "home_field",
-          "team": "HOU",
+          "team": "CLE",
           "pts_home": 2.0
         },
         {
           "kind": "qb_out",
-          "team": "BAL",
-          "pts_home": 2.5
+          "team": "CLE",
+          "pts_home": -2.4
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 11,
-          "def": 7
+          "off": 28,
+          "def": 10
         },
         "away": {
-          "off": 16,
-          "def": 24
+          "off": 6,
+          "def": 16
         }
       },
       "current_season_weight": {
         "home": {
-          "off": 0.56,
-          "def": 0.55
+          "off": 0.57,
+          "def": 0.58
         },
         "away": {
           "off": 0.57,
@@ -205,7 +187,135 @@
       "our_pick": "home",
       "pick_status": "pick",
       "neutral_site": false,
-      "rest_days_edge_home": 3,
+      "rest_days_edge_home": 0,
+      "oline_continuity": {
+        "home": {
+          "returning_starters": 0,
+          "total_starters": 5,
+          "continuity_pct": 0.0
+        },
+        "away": {
+          "returning_starters": 5,
+          "total_starters": 5,
+          "continuity_pct": 1.0
+        }
+      },
+      "coach_continuity": {
+        "home": {
+          "coach_prior": "Kevin Stefanski",
+          "coach_current": "Todd Monken",
+          "same_coach": false
+        },
+        "away": {
+          "coach_prior": "Zac Taylor",
+          "coach_current": "Zac Taylor",
+          "same_coach": true
+        }
+      },
+      "qb_injury": {
+        "home": {
+          "gsis_id": "00-0033537",
+          "status": "Backup starting"
+        },
+        "away": null
+      },
+      "qb_change": {
+        "home": false,
+        "away": false
+      },
+      "playoff_race": {
+        "home": "cusp",
+        "away": "middle"
+      },
+      "revenge_game": {
+        "home": false,
+        "away": true,
+        "last_season": 2025
+      },
+      "former_coach": null,
+      "roof": "outdoors",
+      "international_site": false,
+      "weather": {
+        "short_forecast": "Mostly Cloudy then Chance Light Rain",
+        "temperature_f": 52,
+        "wind": "5 to 9 mph"
+      },
+      "storyline": "The model doesn't trust CLE's offense (#28) to move the ball, up against CIN's #16 defense \u2014 worth about 2.5 points by its math. The model likes CIN too, just not by 7 \u2014 it has them by 6.5, so the lean is CLE +7. CLE does get 2 points of home field back. CLE's own starting QB is out of the lineup for a lower-rated replacement. The model docks them 2.5 points for it and still thinks the line moved too far. About 57% of these ratings now come from 2026 games. CLE is breaking in a mostly new offensive line (0% continuity) \u2014 a real wildcard this early in the year. CLE is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. CIN lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. Forecast for kickoff: Mostly Cloudy then Chance Light Rain, 52\u00b0F, wind 5 to 9 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "The model doesn't trust CLE's offense (#28) to move the ball, up against CIN's #16 defense \u2014 worth about 2.5 points by its math. The model likes CIN too, just not by 7 \u2014 it has them by 6.5, so the lean is CLE +7.",
+      "market": {
+        "spread_home": -7.0,
+        "spread_home_odds": -105,
+        "spread_away_odds": -114,
+        "moneyline_home": 285,
+        "moneyline_away": -356,
+        "total": 43.5,
+        "over_odds": -102,
+        "under_odds": -118,
+        "market_favorite": "away",
+        "edge_vs_market": 0.5
+      }
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "model_version": "v2",
+      "week": 13,
+      "gameday": "2026-12-06",
+      "weekday": "Sunday",
+      "gametime": "13:00",
+      "primetime": false,
+      "home_team": "ATL",
+      "away_team": "DET",
+      "div_game": false,
+      "model_margin_home": -4.6,
+      "margin_breakdown": [
+        {
+          "kind": "offense",
+          "team": "ATL",
+          "opp": "DET",
+          "pts_home": -0.8
+        },
+        {
+          "kind": "offense",
+          "team": "DET",
+          "opp": "ATL",
+          "pts_home": -3.6
+        },
+        {
+          "kind": "point_diff",
+          "home_pd": -4.5,
+          "away_pd": 4.4,
+          "pts_home": -2.2
+        },
+        {
+          "kind": "home_field",
+          "team": "ATL",
+          "pts_home": 2.0
+        }
+      ],
+      "unit_ranks": {
+        "home": {
+          "off": 23,
+          "def": 19
+        },
+        "away": {
+          "off": 3,
+          "def": 28
+        }
+      },
+      "current_season_weight": {
+        "home": {
+          "off": 0.57,
+          "def": 0.59
+        },
+        "away": {
+          "off": 0.59,
+          "def": 0.58
+        }
+      },
+      "our_pick": "home",
+      "pick_status": "pick",
+      "neutral_site": false,
+      "rest_days_edge_home": -3,
       "oline_continuity": {
         "home": {
           "returning_starters": 3,
@@ -213,36 +323,33 @@
           "continuity_pct": 0.6
         },
         "away": {
-          "returning_starters": 2,
+          "returning_starters": 3,
           "total_starters": 5,
-          "continuity_pct": 0.4
+          "continuity_pct": 0.6
         }
       },
       "coach_continuity": {
         "home": {
-          "coach_prior": "DeMeco Ryans",
-          "coach_current": "DeMeco Ryans",
-          "same_coach": true
+          "coach_prior": "Raheem Morris",
+          "coach_current": "Kevin Stefanski",
+          "same_coach": false
         },
         "away": {
-          "coach_prior": "John Harbaugh",
-          "coach_current": "Jesse Minter",
-          "same_coach": false
+          "coach_prior": "Dan Campbell",
+          "coach_current": "Dan Campbell",
+          "same_coach": true
         }
       },
       "qb_injury": {
         "home": null,
-        "away": {
-          "gsis_id": "00-0034796",
-          "status": "Backup starting"
-        }
+        "away": null
       },
       "qb_change": {
         "home": false,
-        "away": true
+        "away": false
       },
       "playoff_race": {
-        "home": "middle",
+        "home": "out",
         "away": "middle"
       },
       "revenge_game": null,
@@ -250,84 +357,322 @@
       "roof": null,
       "international_site": false,
       "weather": {
-        "short_forecast": "Mostly Sunny",
+        "short_forecast": "Rain Showers Likely",
         "temperature_f": 69,
-        "wind": "15 to 20 mph"
+        "wind": "0 to 10 mph"
       },
-      "storyline": "The headline is under center: BAL's starting QB is out of the lineup for a lower-rated replacement, which costs them 2.5 points in the model. HOU is a 6.5-point favorite, and the model thinks that's not enough \u2014 it has them by 8.5. About 57% of these ratings now come from 2026 games. HOU comes in with 3 extra days of rest \u2014 context, not something the model scores. Forecast for kickoff: Mostly Sunny, 69\u00b0F, wind 15 to 20 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "The headline is under center: BAL's starting QB is out of the lineup for a lower-rated replacement, which costs them 2.5 points in the model. HOU is a 6.5-point favorite, and the model thinks that's not enough \u2014 it has them by 8.5.",
+      "storyline": "The matchup doing the most work: DET's #3 offense vs. ATL's #19 defense, worth about 3.5 points by the model's math. The model's DET by 4.6 lands inside the 5.5-point spread, so ATL +5.5 gets the lean. ATL does get 2 points of home field back. About 58% of these ratings now come from 2026 games. ATL is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. DET comes in with 3 extra days of rest \u2014 context, not something the model scores. ATL is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Rain Showers Likely, 69\u00b0F, wind 0 to 10 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "The matchup doing the most work: DET's #3 offense vs. ATL's #19 defense, worth about 3.5 points by the model's math. The model's DET by 4.6 lands inside the 5.5-point spread, so ATL +5.5 gets the lean.",
       "market": {
-        "spread_home": 6.5,
+        "spread_home": -5.5,
         "spread_home_odds": -112,
         "spread_away_odds": -107,
-        "moneyline_home": -332,
-        "moneyline_away": 267,
-        "total": 47.5,
-        "over_odds": -106,
-        "under_odds": -113,
-        "market_favorite": "home",
-        "edge_vs_market": 2.0
+        "moneyline_home": 208,
+        "moneyline_away": -253,
+        "total": 52.5,
+        "over_odds": -111,
+        "under_odds": -108,
+        "market_favorite": "away",
+        "edge_vs_market": 0.9
       }
     },
     {
-      "game_id": "2026_12_NO_CIN",
+      "game_id": "2026_13_GB_NO",
       "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
+      "week": 13,
+      "gameday": "2026-12-06",
       "weekday": "Sunday",
       "gametime": "13:00",
       "primetime": false,
-      "home_team": "CIN",
-      "away_team": "NO",
+      "home_team": "NO",
+      "away_team": "GB",
       "div_game": false,
-      "model_margin_home": 7.7,
+      "model_margin_home": -2.4,
       "margin_breakdown": [
         {
           "kind": "offense",
-          "team": "CIN",
-          "opp": "NO",
-          "pts_home": 3.0
+          "team": "NO",
+          "opp": "GB",
+          "pts_home": -2.3
         },
         {
           "kind": "offense",
-          "team": "NO",
-          "opp": "CIN",
-          "pts_home": 1.0
+          "team": "GB",
+          "opp": "NO",
+          "pts_home": -1.1
         },
         {
           "kind": "point_diff",
-          "home_pd": 3.4,
-          "away_pd": -3.5,
-          "pts_home": 1.7
+          "home_pd": -3.9,
+          "away_pd": 0.0,
+          "pts_home": -1.0
         },
         {
           "kind": "home_field",
-          "team": "CIN",
+          "team": "NO",
           "pts_home": 2.0
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 5,
-          "def": 20
+          "off": 21,
+          "def": 17
         },
         "away": {
-          "off": 21,
-          "def": 16
+          "off": 10,
+          "def": 11
         }
       },
       "current_season_weight": {
         "home": {
-          "off": 0.55,
+          "off": 0.59,
+          "def": 0.58
+        },
+        "away": {
+          "off": 0.57,
+          "def": 0.59
+        }
+      },
+      "our_pick": "home",
+      "pick_status": "pick",
+      "neutral_site": false,
+      "rest_days_edge_home": -4,
+      "oline_continuity": {
+        "home": {
+          "returning_starters": 4,
+          "total_starters": 5,
+          "continuity_pct": 0.8
+        },
+        "away": {
+          "returning_starters": 3,
+          "total_starters": 5,
+          "continuity_pct": 0.6
+        }
+      },
+      "coach_continuity": {
+        "home": {
+          "coach_prior": "Kellen Moore",
+          "coach_current": "Kellen Moore",
+          "same_coach": true
+        },
+        "away": {
+          "coach_prior": "Matt LaFleur",
+          "coach_current": "Matt LaFleur",
+          "same_coach": true
+        }
+      },
+      "qb_injury": {
+        "home": null,
+        "away": null
+      },
+      "qb_change": {
+        "home": false,
+        "away": false
+      },
+      "playoff_race": {
+        "home": "out",
+        "away": "cusp"
+      },
+      "revenge_game": null,
+      "former_coach": null,
+      "roof": "dome",
+      "international_site": false,
+      "weather": null,
+      "storyline": "This projection is built on defense: GB's #11 unit against NO's #21 offense. Asking GB to win by more than 7 is a lot when the model has them by 2.4. Lean NO +7. NO does get 2 points of home field back. About 58% of these ratings now come from 2026 games. NO brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. GB comes in with 4 extra days of rest \u2014 context, not something the model scores. NO is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Played indoors, so weather isn't a factor here.",
+      "storyline_short": "This projection is built on defense: GB's #11 unit against NO's #21 offense. Asking GB to win by more than 7 is a lot when the model has them by 2.4. Lean NO +7.",
+      "market": {
+        "spread_home": -7.0,
+        "spread_home_odds": -111,
+        "spread_away_odds": -108,
+        "moneyline_home": 265,
+        "moneyline_away": -329,
+        "total": 44.5,
+        "over_odds": -105,
+        "under_odds": -115,
+        "market_favorite": "away",
+        "edge_vs_market": 4.6
+      }
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "model_version": "v2",
+      "week": 13,
+      "gameday": "2026-12-06",
+      "weekday": "Sunday",
+      "gametime": "13:00",
+      "primetime": false,
+      "home_team": "CHI",
+      "away_team": "JAX",
+      "div_game": false,
+      "model_margin_home": -2.9,
+      "margin_breakdown": [
+        {
+          "kind": "offense",
+          "team": "CHI",
+          "opp": "JAX",
+          "pts_home": -1.4
+        },
+        {
+          "kind": "offense",
+          "team": "JAX",
+          "opp": "CHI",
+          "pts_home": -2.2
+        },
+        {
+          "kind": "point_diff",
+          "home_pd": 4.0,
+          "away_pd": 9.3,
+          "pts_home": -1.3
+        },
+        {
+          "kind": "home_field",
+          "team": "CHI",
+          "pts_home": 2.0
+        }
+      ],
+      "unit_ranks": {
+        "home": {
+          "off": 9,
+          "def": 13
+        },
+        "away": {
+          "off": 5,
+          "def": 1
+        }
+      },
+      "current_season_weight": {
+        "home": {
+          "off": 0.61,
           "def": 0.55
         },
         "away": {
           "off": 0.57,
-          "def": 0.56
+          "def": 0.57
         }
       },
       "our_pick": "away",
       "pick_status": "pick",
+      "neutral_site": false,
+      "rest_days_edge_home": 3,
+      "oline_continuity": {
+        "home": {
+          "returning_starters": 4,
+          "total_starters": 5,
+          "continuity_pct": 0.8
+        },
+        "away": {
+          "returning_starters": 3,
+          "total_starters": 5,
+          "continuity_pct": 0.6
+        }
+      },
+      "coach_continuity": {
+        "home": {
+          "coach_prior": "Ben Johnson",
+          "coach_current": "Ben Johnson",
+          "same_coach": true
+        },
+        "away": {
+          "coach_prior": "Liam Coen",
+          "coach_current": "Liam Coen",
+          "same_coach": true
+        }
+      },
+      "qb_injury": {
+        "home": null,
+        "away": null
+      },
+      "qb_change": {
+        "home": false,
+        "away": false
+      },
+      "playoff_race": {
+        "home": "safe",
+        "away": "middle"
+      },
+      "revenge_game": null,
+      "former_coach": null,
+      "roof": "outdoors",
+      "international_site": false,
+      "weather": {
+        "short_forecast": "Rain Likely",
+        "temperature_f": 50,
+        "wind": "5 to 10 mph"
+      },
+      "storyline": "JAX brings the #5 offense in the model's ratings and draws a CHI defense ranked #13. Upset call: Vegas favors CHI by 3.5, but the model has JAX winning outright by 2.9. CHI does get 2 points of home field back. About 57% of these ratings now come from 2026 games. CHI comes in with 3 extra days of rest \u2014 context, not something the model scores. Forecast for kickoff: Rain Likely, 50\u00b0F, wind 5 to 10 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "JAX brings the #5 offense in the model's ratings and draws a CHI defense ranked #13. Upset call: Vegas favors CHI by 3.5, but the model has JAX winning outright by 2.9.",
+      "market": {
+        "spread_home": 3.5,
+        "spread_home_odds": -107,
+        "spread_away_odds": -112,
+        "moneyline_home": -193,
+        "moneyline_away": 162,
+        "total": 47.5,
+        "over_odds": -103,
+        "under_odds": -117,
+        "market_favorite": "home",
+        "edge_vs_market": -6.4
+      }
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "model_version": "v2",
+      "week": 13,
+      "gameday": "2026-12-06",
+      "weekday": "Sunday",
+      "gametime": "13:00",
+      "primetime": false,
+      "home_team": "TB",
+      "away_team": "LAC",
+      "div_game": false,
+      "model_margin_home": 7.0,
+      "margin_breakdown": [
+        {
+          "kind": "offense",
+          "team": "TB",
+          "opp": "LAC",
+          "pts_home": -1.2
+        },
+        {
+          "kind": "offense",
+          "team": "LAC",
+          "opp": "TB",
+          "pts_home": 4.9
+        },
+        {
+          "kind": "point_diff",
+          "home_pd": -0.7,
+          "away_pd": -6.1,
+          "pts_home": 1.3
+        },
+        {
+          "kind": "home_field",
+          "team": "TB",
+          "pts_home": 2.0
+        }
+      ],
+      "unit_ranks": {
+        "home": {
+          "off": 22,
+          "def": 7
+        },
+        "away": {
+          "off": 32,
+          "def": 21
+        }
+      },
+      "current_season_weight": {
+        "home": {
+          "off": 0.58,
+          "def": 0.56
+        },
+        "away": {
+          "off": 0.57,
+          "def": 0.58
+        }
+      },
+      "our_pick": null,
+      "pick_status": "no_lean",
       "neutral_site": false,
       "rest_days_edge_home": -1,
       "oline_continuity": {
@@ -337,20 +682,20 @@
           "continuity_pct": 1.0
         },
         "away": {
-          "returning_starters": 4,
+          "returning_starters": 1,
           "total_starters": 5,
-          "continuity_pct": 0.8
+          "continuity_pct": 0.2
         }
       },
       "coach_continuity": {
         "home": {
-          "coach_prior": "Zac Taylor",
-          "coach_current": "Zac Taylor",
+          "coach_prior": "Todd Bowles",
+          "coach_current": "Todd Bowles",
           "same_coach": true
         },
         "away": {
-          "coach_prior": "Kellen Moore",
-          "coach_current": "Kellen Moore",
+          "coach_prior": "Jim Harbaugh",
+          "coach_current": "Jim Harbaugh",
           "same_coach": true
         }
       },
@@ -363,7 +708,7 @@
         "away": false
       },
       "playoff_race": {
-        "home": "cusp",
+        "home": "out",
         "away": "out"
       },
       "revenge_game": null,
@@ -371,238 +716,81 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Rain Showers",
-        "temperature_f": 54,
-        "wind": "2 to 14 mph"
+        "short_forecast": "Mostly Sunny",
+        "temperature_f": 82,
+        "wind": "2 to 7 mph"
       },
-      "storyline": "CIN brings the #5 offense in the model's ratings and draws a NO defense ranked #16. The model's CIN by 7.7 lands inside the 9.5-point spread, so NO +9.5 gets the lean. About 56% of these ratings now come from 2026 games. NO brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. NO comes in with 1 extra day of rest \u2014 context, not something the model scores. NO is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Rain Showers, 54\u00b0F, wind 2 to 14 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "CIN brings the #5 offense in the model's ratings and draws a NO defense ranked #16. The model's CIN by 7.7 lands inside the 9.5-point spread, so NO +9.5 gets the lean.",
+      "storyline": "LAC's offense ranks #32 in the model's ratings, and it runs into a TB defense ranked #7. The model lands exactly on the TB 7-point spread \u2014 no lean either way. About 57% of these ratings now come from 2026 games. TB brings back most of last year's offensive line (100% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. LAC comes in with 1 extra day of rest \u2014 context, not something the model scores. TB and LAC are three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Mostly Sunny, 82\u00b0F, wind 2 to 7 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "LAC's offense ranks #32 in the model's ratings, and it runs into a TB defense ranked #7. The model lands exactly on the TB 7-point spread \u2014 no lean either way.",
       "market": {
-        "spread_home": 9.5,
-        "spread_home_odds": -115,
-        "spread_away_odds": -105,
-        "moneyline_home": -550,
-        "moneyline_away": 418,
-        "total": 48.5,
-        "over_odds": -109,
-        "under_odds": -110,
-        "market_favorite": "home",
-        "edge_vs_market": -1.8
-      }
-    },
-    {
-      "game_id": "2026_12_NYG_IND",
-      "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
-      "weekday": "Sunday",
-      "gametime": "13:00",
-      "primetime": false,
-      "home_team": "IND",
-      "away_team": "NYG",
-      "div_game": false,
-      "model_margin_home": -1.9,
-      "margin_breakdown": [
-        {
-          "kind": "offense",
-          "team": "IND",
-          "opp": "NYG",
-          "pts_home": -2.7
-        },
-        {
-          "kind": "offense",
-          "team": "NYG",
-          "opp": "IND",
-          "pts_home": -0.1
-        },
-        {
-          "kind": "point_diff",
-          "home_pd": -3.7,
-          "away_pd": -0.2,
-          "pts_home": -0.9
-        },
-        {
-          "kind": "new_qb",
-          "team": "IND",
-          "pts_home": -0.8
-        },
-        {
-          "kind": "new_qb",
-          "team": "NYG",
-          "pts_home": 0.6
-        },
-        {
-          "kind": "home_field",
-          "team": "IND",
-          "pts_home": 2.0
-        },
-        {
-          "kind": "qb_out",
-          "team": "IND",
-          "pts_home": -2.5
-        },
-        {
-          "kind": "qb_out",
-          "team": "NYG",
-          "pts_home": 2.5
-        }
-      ],
-      "unit_ranks": {
-        "home": {
-          "off": 30,
-          "def": 22
-        },
-        "away": {
-          "off": 19,
-          "def": 13
-        }
-      },
-      "current_season_weight": {
-        "home": {
-          "off": 0.58,
-          "def": 0.57
-        },
-        "away": {
-          "off": 0.57,
-          "def": 0.55
-        }
-      },
-      "our_pick": "home",
-      "pick_status": "pick",
-      "neutral_site": false,
-      "rest_days_edge_home": 3,
-      "oline_continuity": {
-        "home": {
-          "returning_starters": 3,
-          "total_starters": 5,
-          "continuity_pct": 0.6
-        },
-        "away": {
-          "returning_starters": 3,
-          "total_starters": 5,
-          "continuity_pct": 0.6
-        }
-      },
-      "coach_continuity": {
-        "home": {
-          "coach_prior": "Shane Steichen",
-          "coach_current": "Shane Steichen",
-          "same_coach": true
-        },
-        "away": {
-          "coach_prior": "Brian Daboll",
-          "coach_current": "John Harbaugh",
-          "same_coach": false
-        }
-      },
-      "qb_injury": {
-        "home": {
-          "gsis_id": "00-0035710",
-          "status": "Backup starting"
-        },
-        "away": {
-          "gsis_id": "00-0031503",
-          "status": "Backup starting"
-        }
-      },
-      "qb_change": {
-        "home": true,
-        "away": true
-      },
-      "playoff_race": {
-        "home": "out",
-        "away": "cusp"
-      },
-      "revenge_game": null,
-      "former_coach": null,
-      "roof": null,
-      "international_site": false,
-      "weather": {
-        "short_forecast": "Rain Showers",
-        "temperature_f": 49,
-        "wind": "3 to 9 mph"
-      },
-      "storyline": "IND's #30 offense is the weak link the model keys on, up against NYG's #13 defense. The model likes NYG too, just not by 5.5 \u2014 it has them by 1.9, so the lean is IND +5.5. NYG's starting QB is out of the lineup for a lower-rated replacement \u2014 the model already docks them 2.5 points for it. IND's own starting QB is out of the lineup for a lower-rated replacement. The model docks them 2.5 points for it and still thinks the line moved too far. About 57% of these ratings now come from 2026 games. IND comes in with 3 extra days of rest \u2014 context, not something the model scores. IND is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Rain Showers, 49\u00b0F, wind 3 to 9 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "IND's #30 offense is the weak link the model keys on, up against NYG's #13 defense. The model likes NYG too, just not by 5.5 \u2014 it has them by 1.9, so the lean is IND +5.5.",
-      "market": {
-        "spread_home": -5.5,
+        "spread_home": 7.0,
         "spread_home_odds": -112,
         "spread_away_odds": -107,
-        "moneyline_home": 221,
-        "moneyline_away": -267,
-        "total": 41.5,
-        "over_odds": -111,
-        "under_odds": -108,
-        "market_favorite": "away",
-        "edge_vs_market": 3.6
+        "moneyline_home": -367,
+        "moneyline_away": 293,
+        "total": 40.5,
+        "over_odds": -110,
+        "under_odds": -109,
+        "market_favorite": "home",
+        "edge_vs_market": 0.0
       }
     },
     {
-      "game_id": "2026_12_NYJ_MIA",
+      "game_id": "2026_13_SF_NYG",
       "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
+      "week": 13,
+      "gameday": "2026-12-06",
       "weekday": "Sunday",
       "gametime": "13:00",
       "primetime": false,
-      "home_team": "MIA",
-      "away_team": "NYJ",
-      "div_game": true,
-      "model_margin_home": -2.2,
+      "home_team": "NYG",
+      "away_team": "SF",
+      "div_game": false,
+      "model_margin_home": -4.8,
       "margin_breakdown": [
         {
           "kind": "offense",
-          "team": "MIA",
-          "opp": "NYJ",
+          "team": "NYG",
+          "opp": "SF",
           "pts_home": -0.5
         },
         {
           "kind": "offense",
-          "team": "NYJ",
-          "opp": "MIA",
-          "pts_home": 0.1
+          "team": "SF",
+          "opp": "NYG",
+          "pts_home": -4.0
         },
         {
           "kind": "point_diff",
-          "home_pd": -6.4,
-          "away_pd": -6.0,
-          "pts_home": -0.1
+          "home_pd": -0.0,
+          "away_pd": 6.9,
+          "pts_home": -1.7
         },
         {
           "kind": "new_qb",
-          "team": "MIA",
-          "pts_home": -0.9
-        },
-        {
-          "kind": "new_qb",
-          "team": "NYJ",
-          "pts_home": -0.2
+          "team": "NYG",
+          "pts_home": -0.6
         },
         {
           "kind": "home_field",
-          "team": "MIA",
+          "team": "NYG",
           "pts_home": 2.0
-        },
-        {
-          "kind": "qb_out",
-          "team": "MIA",
-          "pts_home": -2.6
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 29,
-          "def": 26
+          "off": 18,
+          "def": 14
         },
         "away": {
-          "off": 18,
-          "def": 28
+          "off": 1,
+          "def": 15
         }
       },
       "current_season_weight": {
         "home": {
-          "off": 0.53,
-          "def": 0.55
+          "off": 0.59,
+          "def": 0.58
         },
         "away": {
           "off": 0.57,
@@ -615,9 +803,9 @@
       "rest_days_edge_home": 0,
       "oline_continuity": {
         "home": {
-          "returning_starters": 4,
+          "returning_starters": 3,
           "total_starters": 5,
-          "continuity_pct": 0.8
+          "continuity_pct": 0.6
         },
         "away": {
           "returning_starters": 4,
@@ -627,114 +815,107 @@
       },
       "coach_continuity": {
         "home": {
-          "coach_prior": "Mike McDaniel",
-          "coach_current": "Jeff Hafley",
+          "coach_prior": "Brian Daboll",
+          "coach_current": "John Harbaugh",
           "same_coach": false
         },
         "away": {
-          "coach_prior": "Aaron Glenn",
-          "coach_current": "Aaron Glenn",
+          "coach_prior": "Kyle Shanahan",
+          "coach_current": "Kyle Shanahan",
           "same_coach": true
         }
       },
       "qb_injury": {
-        "home": {
-          "gsis_id": "00-0038128",
-          "status": "Backup starting"
-        },
+        "home": null,
         "away": null
       },
       "qb_change": {
         "home": true,
-        "away": true
+        "away": false
       },
       "playoff_race": {
-        "home": "out",
-        "away": "out"
+        "home": "middle",
+        "away": "safe"
       },
-      "revenge_game": {
-        "home": false,
-        "away": true,
-        "last_season": 2026
-      },
+      "revenge_game": null,
       "former_coach": null,
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Mostly Cloudy",
-        "temperature_f": 81,
-        "wind": "3 to 7 mph"
+        "short_forecast": "Partly Sunny",
+        "temperature_f": 55,
+        "wind": "6 mph"
       },
-      "storyline": "MIA's starting QB is out of the lineup for a lower-rated replacement, and that 2.5-point adjustment is the biggest single piece of the model's number. Asking NYJ to win by more than 5.5 is a lot when the model has them by 2.2. Lean MIA +5.5. MIA does get 2 points of home field back. About 56% of these ratings now come from 2026 games. MIA brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. MIA is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. NYJ lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. MIA and NYJ are three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Mostly Cloudy, 81\u00b0F, wind 3 to 7 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "MIA's starting QB is out of the lineup for a lower-rated replacement, and that 2.5-point adjustment is the biggest single piece of the model's number. Asking NYJ to win by more than 5.5 is a lot when the model has them by 2.2. Lean MIA +5.5.",
+      "storyline": "Follow SF's #1 offense into NYG's #14 defense \u2014 that's where the model finds its edge. Vegas and the model agree SF should win; the model just expects NYG to keep it closer than 6. NYG does get 2 points of home field back. About 58% of these ratings now come from 2026 games. NYG is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. Forecast for kickoff: Partly Sunny, 55\u00b0F, wind 6 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "Follow SF's #1 offense into NYG's #14 defense \u2014 that's where the model finds its edge. Vegas and the model agree SF should win; the model just expects NYG to keep it closer than 6.",
       "market": {
-        "spread_home": -5.5,
-        "spread_home_odds": -113,
-        "spread_away_odds": -106,
-        "moneyline_home": 212,
-        "moneyline_away": -258,
-        "total": 39.5,
-        "over_odds": -117,
-        "under_odds": -103,
+        "spread_home": -6.0,
+        "spread_home_odds": -109,
+        "spread_away_odds": -110,
+        "moneyline_home": 221,
+        "moneyline_away": -269,
+        "total": 46.5,
+        "over_odds": -104,
+        "under_odds": -115,
         "market_favorite": "away",
-        "edge_vs_market": 3.3
+        "edge_vs_market": 1.2
       }
     },
     {
-      "game_id": "2026_12_TEN_JAX",
+      "game_id": "2026_13_WAS_TEN",
       "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
+      "week": 13,
+      "gameday": "2026-12-06",
       "weekday": "Sunday",
       "gametime": "13:00",
       "primetime": false,
-      "home_team": "JAX",
-      "away_team": "TEN",
-      "div_game": true,
-      "model_margin_home": 16.2,
+      "home_team": "TEN",
+      "away_team": "WAS",
+      "div_game": false,
+      "model_margin_home": -3.6,
       "margin_breakdown": [
         {
           "kind": "offense",
-          "team": "JAX",
-          "opp": "TEN",
-          "pts_home": 4.9
+          "team": "TEN",
+          "opp": "WAS",
+          "pts_home": -1.7
         },
         {
           "kind": "offense",
-          "team": "TEN",
-          "opp": "JAX",
-          "pts_home": 5.0
+          "team": "WAS",
+          "opp": "TEN",
+          "pts_home": -2.3
         },
         {
           "kind": "point_diff",
-          "home_pd": 8.8,
-          "away_pd": -8.2,
-          "pts_home": 4.3
+          "home_pd": -8.7,
+          "away_pd": -2.2,
+          "pts_home": -1.6
         },
         {
           "kind": "home_field",
-          "team": "JAX",
+          "team": "TEN",
           "pts_home": 2.0
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 8,
-          "def": 1
+          "off": 26,
+          "def": 31
         },
         "away": {
-          "off": 27,
-          "def": 31
+          "off": 15,
+          "def": 22
         }
       },
       "current_season_weight": {
         "home": {
-          "off": 0.55,
-          "def": 0.55
+          "off": 0.56,
+          "def": 0.59
         },
         "away": {
-          "off": 0.53,
-          "def": 0.57
+          "off": 0.58,
+          "def": 0.59
         }
       },
       "our_pick": "home",
@@ -743,26 +924,26 @@
       "rest_days_edge_home": 0,
       "oline_continuity": {
         "home": {
-          "returning_starters": 4,
-          "total_starters": 5,
-          "continuity_pct": 0.8
-        },
-        "away": {
           "returning_starters": 2,
           "total_starters": 5,
           "continuity_pct": 0.4
+        },
+        "away": {
+          "returning_starters": 3,
+          "total_starters": 5,
+          "continuity_pct": 0.6
         }
       },
       "coach_continuity": {
         "home": {
-          "coach_prior": "Liam Coen",
-          "coach_current": "Liam Coen",
-          "same_coach": true
-        },
-        "away": {
           "coach_prior": "Brian Callahan",
           "coach_current": "Robert Saleh",
           "same_coach": false
+        },
+        "away": {
+          "coach_prior": "Dan Quinn",
+          "coach_current": "Dan Quinn",
+          "same_coach": true
         }
       },
       "qb_injury": {
@@ -774,144 +955,132 @@
         "away": false
       },
       "playoff_race": {
-        "home": "cusp",
-        "away": "out"
+        "home": "out",
+        "away": "cusp"
       },
-      "revenge_game": {
-        "home": false,
-        "away": true,
-        "last_season": 2026
-      },
+      "revenge_game": null,
       "former_coach": null,
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Cloudy",
-        "temperature_f": 67,
-        "wind": "1 to 7 mph"
+        "short_forecast": "Rain Showers",
+        "temperature_f": 68,
+        "wind": "0 to 15 mph"
       },
-      "storyline": "This projection is built on defense: JAX's #1 unit against TEN's #27 offense. The model is even higher on JAX than Vegas is: 16.2 points to the market's 14. About 55% of these ratings now come from 2026 games. JAX brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. TEN lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. TEN is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Cloudy, 67\u00b0F, wind 1 to 7 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "This projection is built on defense: JAX's #1 unit against TEN's #27 offense. The model is even higher on JAX than Vegas is: 16.2 points to the market's 14.",
+      "storyline": "TEN's defense ranks #31, and the model expects WAS's #15 offense to take advantage \u2014 worth about 2.5 points by its math. The model's WAS by 3.6 lands inside the 5.5-point spread, so TEN +5.5 gets the lean. TEN does get 2 points of home field back. About 58% of these ratings now come from 2026 games. TEN is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. TEN is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. TEN is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Rain Showers, 68\u00b0F, wind 0 to 15 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "TEN's defense ranks #31, and the model expects WAS's #15 offense to take advantage \u2014 worth about 2.5 points by its math. The model's WAS by 3.6 lands inside the 5.5-point spread, so TEN +5.5 gets the lean.",
       "market": {
-        "spread_home": 14.0,
-        "spread_home_odds": -107,
-        "spread_away_odds": -112,
-        "moneyline_home": -930,
-        "moneyline_away": 630,
-        "total": 48.5,
-        "over_odds": -105,
-        "under_odds": -115,
-        "market_favorite": "home",
-        "edge_vs_market": 2.2
+        "spread_home": -5.5,
+        "spread_home_odds": -110,
+        "spread_away_odds": -109,
+        "moneyline_home": 218,
+        "moneyline_away": -265,
+        "total": 47.5,
+        "over_odds": -108,
+        "under_odds": -111,
+        "market_favorite": "away",
+        "edge_vs_market": 1.9
       }
     },
     {
-      "game_id": "2026_12_NE_LAC",
+      "game_id": "2026_13_MIA_DEN",
       "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
+      "week": 13,
+      "gameday": "2026-12-06",
       "weekday": "Sunday",
       "gametime": "16:05",
       "primetime": false,
-      "home_team": "LAC",
-      "away_team": "NE",
+      "home_team": "DEN",
+      "away_team": "MIA",
       "div_game": false,
-      "model_margin_home": -2.3,
+      "model_margin_home": 10.8,
       "margin_breakdown": [
         {
           "kind": "offense",
-          "team": "LAC",
-          "opp": "NE",
-          "pts_home": -2.2
+          "team": "DEN",
+          "opp": "MIA",
+          "pts_home": 0.3
         },
         {
           "kind": "offense",
-          "team": "NE",
-          "opp": "LAC",
-          "pts_home": -1.9
+          "team": "MIA",
+          "opp": "DEN",
+          "pts_home": 3.1
         },
         {
           "kind": "point_diff",
-          "home_pd": -5.0,
-          "away_pd": 1.5,
-          "pts_home": -1.6
+          "home_pd": 1.5,
+          "away_pd": -6.6,
+          "pts_home": 2.0
         },
         {
           "kind": "new_qb",
-          "team": "NE",
-          "pts_home": 1.4
+          "team": "MIA",
+          "pts_home": 0.9
         },
         {
           "kind": "home_field",
-          "team": "LAC",
+          "team": "DEN",
           "pts_home": 2.0
         },
         {
           "kind": "qb_out",
-          "team": "LAC",
-          "pts_home": -2.5
-        },
-        {
-          "kind": "qb_out",
-          "team": "NE",
+          "team": "MIA",
           "pts_home": 2.5
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 32,
-          "def": 17
+          "off": 17,
+          "def": 12
         },
         "away": {
-          "off": 12,
-          "def": 25
+          "off": 31,
+          "def": 27
         }
       },
       "current_season_weight": {
         "home": {
-          "off": 0.54,
-          "def": 0.55
+          "off": 0.57,
+          "def": 0.59
         },
         "away": {
           "off": 0.55,
-          "def": 0.55
+          "def": 0.57
         }
       },
-      "our_pick": "home",
+      "our_pick": "away",
       "pick_status": "pick",
       "neutral_site": false,
-      "rest_days_edge_home": -7,
+      "rest_days_edge_home": 2,
       "oline_continuity": {
         "home": {
-          "returning_starters": 1,
+          "returning_starters": 4,
           "total_starters": 5,
-          "continuity_pct": 0.2
+          "continuity_pct": 0.8
         },
         "away": {
-          "returning_starters": 3,
+          "returning_starters": 4,
           "total_starters": 5,
-          "continuity_pct": 0.6
+          "continuity_pct": 0.8
         }
       },
       "coach_continuity": {
         "home": {
-          "coach_prior": "Jim Harbaugh",
-          "coach_current": "Jim Harbaugh",
+          "coach_prior": "Sean Payton",
+          "coach_current": "Sean Payton",
           "same_coach": true
         },
         "away": {
-          "coach_prior": "Mike Vrabel",
-          "coach_current": "Mike Vrabel",
-          "same_coach": true
+          "coach_prior": "Mike McDaniel",
+          "coach_current": "Jeff Hafley",
+          "same_coach": false
         }
       },
       "qb_injury": {
-        "home": {
-          "gsis_id": "00-0036355",
-          "status": "Out"
-        },
+        "home": null,
         "away": {
-          "gsis_id": "00-0039851",
+          "gsis_id": "00-0038128",
           "status": "Backup starting"
         }
       },
@@ -920,191 +1089,62 @@
         "away": true
       },
       "playoff_race": {
-        "home": "out",
-        "away": "cusp"
+        "home": "middle",
+        "away": "out"
       },
       "revenge_game": null,
-      "former_coach": null,
-      "roof": "dome",
-      "international_site": false,
-      "weather": null,
-      "storyline": "The headline is under center: LAC's starting QB is listed Out, which costs them 2.5 points in the model. The model's NE by 2.3 lands inside the 3-point spread, so LAC +3 gets the lean. NE's starting QB is out of the lineup for a lower-rated replacement \u2014 the model already docks them 2.5 points for it. About 55% of these ratings now come from 2026 games. LAC is breaking in a mostly new offensive line (20% continuity) \u2014 a real wildcard this early in the year. NE comes in with 7 extra days of rest \u2014 context, not something the model scores. LAC is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Played indoors, so weather isn't a factor here.",
-      "storyline_short": "The headline is under center: LAC's starting QB is listed Out, which costs them 2.5 points in the model. The model's NE by 2.3 lands inside the 3-point spread, so LAC +3 gets the lean.",
-      "market": {
-        "spread_home": -3.0,
-        "spread_home_odds": -118,
-        "spread_away_odds": -101,
-        "moneyline_home": 127,
-        "moneyline_away": -150,
-        "total": 34.5,
-        "over_odds": -116,
-        "under_odds": -103,
-        "market_favorite": "away",
-        "edge_vs_market": 0.7
-      }
-    },
-    {
-      "game_id": "2026_12_SEA_SF",
-      "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
-      "weekday": "Sunday",
-      "gametime": "16:25",
-      "primetime": false,
-      "home_team": "SF",
-      "away_team": "SEA",
-      "div_game": true,
-      "model_margin_home": 3.1,
-      "margin_breakdown": [
-        {
-          "kind": "offense",
-          "team": "SF",
-          "opp": "SEA",
-          "pts_home": 2.5
-        },
-        {
-          "kind": "offense",
-          "team": "SEA",
-          "opp": "SF",
-          "pts_home": 0.7
-        },
-        {
-          "kind": "point_diff",
-          "home_pd": 7.1,
-          "away_pd": 5.7,
-          "pts_home": 0.4
-        },
-        {
-          "kind": "home_field",
-          "team": "SF",
-          "pts_home": 2.0
-        },
-        {
-          "kind": "qb_out",
-          "team": "SF",
-          "pts_home": -2.5
-        }
-      ],
-      "unit_ranks": {
-        "home": {
-          "off": 1,
-          "def": 15
-        },
-        "away": {
-          "off": 17,
-          "def": 3
-        }
-      },
-      "current_season_weight": {
-        "home": {
-          "off": 0.55,
-          "def": 0.56
-        },
-        "away": {
-          "off": 0.55,
-          "def": 0.54
-        }
-      },
-      "our_pick": "home",
-      "pick_status": "pick",
-      "neutral_site": false,
-      "rest_days_edge_home": -7,
-      "oline_continuity": {
-        "home": {
-          "returning_starters": 4,
-          "total_starters": 5,
-          "continuity_pct": 0.8
-        },
-        "away": {
-          "returning_starters": 4,
-          "total_starters": 5,
-          "continuity_pct": 0.8
-        }
-      },
-      "coach_continuity": {
-        "home": {
-          "coach_prior": "Kyle Shanahan",
-          "coach_current": "Kyle Shanahan",
-          "same_coach": true
-        },
-        "away": {
-          "coach_prior": "Mike Macdonald",
-          "coach_current": "Mike Macdonald",
-          "same_coach": true
-        }
-      },
-      "qb_injury": {
-        "home": {
-          "gsis_id": "00-0037834",
-          "status": "Out"
-        },
-        "away": null
-      },
-      "qb_change": {
-        "home": false,
-        "away": false
-      },
-      "playoff_race": {
-        "home": "safe",
-        "away": "cusp"
-      },
-      "revenge_game": {
-        "home": false,
-        "away": true,
-        "last_season": 2026
-      },
       "former_coach": null,
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Light Rain",
-        "temperature_f": 66,
-        "wind": "7 to 17 mph"
+        "short_forecast": "Chance Snow Showers",
+        "temperature_f": 39,
+        "wind": "3 to 8 mph"
       },
-      "storyline": "Follow SF's #1 offense into SEA's #3 defense \u2014 that's where the model finds its edge. The model goes against the grain, projecting SF to win straight up by 3.1 as a 1.5-point underdog. SF's own starting QB is listed Out. The model docks them 2.5 points for it and still thinks the line moved too far. About 55% of these ratings now come from 2026 games. SF brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. SEA comes in with 7 extra days of rest \u2014 context, not something the model scores. SEA lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. Forecast for kickoff: Light Rain, 66\u00b0F, wind 7 to 17 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "Follow SF's #1 offense into SEA's #3 defense \u2014 that's where the model finds its edge. The model goes against the grain, projecting SF to win straight up by 3.1 as a 1.5-point underdog.",
+      "storyline": "MIA's #31 offense is the weak link the model keys on, up against DEN's #12 defense. Asking DEN to win by more than 14.5 is a lot when the model has them by 10.8. Lean MIA +14.5. MIA's own starting QB is out of the lineup for a lower-rated replacement. The model docks them 2.5 points for it and still thinks the line moved too far. About 57% of these ratings now come from 2026 games. MIA brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. MIA is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. DEN comes in with 2 extra days of rest \u2014 context, not something the model scores. MIA is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Chance Snow Showers, 39\u00b0F, wind 3 to 8 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "MIA's #31 offense is the weak link the model keys on, up against DEN's #12 defense. Asking DEN to win by more than 14.5 is a lot when the model has them by 10.8. Lean MIA +14.5.",
       "market": {
-        "spread_home": -1.5,
-        "spread_home_odds": -111,
-        "spread_away_odds": -108,
-        "moneyline_home": 103,
-        "moneyline_away": -121,
-        "total": 42.5,
-        "over_odds": -109,
-        "under_odds": -110,
-        "market_favorite": "away",
-        "edge_vs_market": 4.6
+        "spread_home": 14.5,
+        "spread_home_odds": -113,
+        "spread_away_odds": -106,
+        "moneyline_home": -1260,
+        "moneyline_away": 780,
+        "total": 35.5,
+        "over_odds": -117,
+        "under_odds": -103,
+        "market_favorite": "home",
+        "edge_vs_market": -3.7
       }
     },
     {
-      "game_id": "2026_12_WAS_ARI",
+      "game_id": "2026_13_PHI_ARI",
       "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
+      "week": 13,
+      "gameday": "2026-12-06",
       "weekday": "Sunday",
-      "gametime": "16:25",
+      "gametime": "16:05",
       "primetime": false,
       "home_team": "ARI",
-      "away_team": "WAS",
+      "away_team": "PHI",
       "div_game": false,
-      "model_margin_home": -5.1,
+      "model_margin_home": -0.3,
       "margin_breakdown": [
         {
           "kind": "offense",
           "team": "ARI",
-          "opp": "WAS",
-          "pts_home": -0.6
+          "opp": "PHI",
+          "pts_home": -1.1
         },
         {
           "kind": "offense",
-          "team": "WAS",
+          "team": "PHI",
           "opp": "ARI",
-          "pts_home": -2.1
+          "pts_home": 0.1
         },
         {
           "kind": "point_diff",
-          "home_pd": -8.9,
-          "away_pd": -2.9,
+          "home_pd": -9.0,
+          "away_pd": -2.8,
           "pts_home": -1.5
         },
         {
@@ -1113,6 +1153,11 @@
           "pts_home": -0.4
         },
         {
+          "kind": "new_qb",
+          "team": "PHI",
+          "pts_home": 0.7
+        },
+        {
           "kind": "home_field",
           "team": "ARI",
           "pts_home": 2.0
@@ -1120,33 +1165,38 @@
         {
           "kind": "qb_out",
           "team": "ARI",
-          "pts_home": -2.5
+          "pts_home": -2.6
+        },
+        {
+          "kind": "qb_out",
+          "team": "PHI",
+          "pts_home": 2.5
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 24,
+          "off": 27,
           "def": 30
         },
         "away": {
-          "off": 14,
-          "def": 27
+          "off": 29,
+          "def": 25
         }
       },
       "current_season_weight": {
         "home": {
-          "off": 0.58,
-          "def": 0.58
+          "off": 0.6,
+          "def": 0.6
         },
         "away": {
           "off": 0.56,
-          "def": 0.56
+          "def": 0.59
         }
       },
       "our_pick": "home",
       "pick_status": "pick",
       "neutral_site": false,
-      "rest_days_edge_home": 1,
+      "rest_days_edge_home": -3,
       "oline_continuity": {
         "home": {
           "returning_starters": 2,
@@ -1166,21 +1216,24 @@
           "same_coach": false
         },
         "away": {
-          "coach_prior": "Dan Quinn",
-          "coach_current": "Dan Quinn",
+          "coach_prior": "Nick Sirianni",
+          "coach_current": "Nick Sirianni",
           "same_coach": true
         }
       },
       "qb_injury": {
         "home": {
-          "gsis_id": "00-0041561",
-          "status": "Out"
+          "gsis_id": "00-0033119",
+          "status": "Backup starting"
         },
-        "away": null
+        "away": {
+          "gsis_id": "00-0036389",
+          "status": "Backup starting"
+        }
       },
       "qb_change": {
         "home": true,
-        "away": false
+        "away": true
       },
       "playoff_race": {
         "home": "out",
@@ -1191,91 +1244,354 @@
       "roof": null,
       "international_site": false,
       "weather": {
-        "short_forecast": "Partly Sunny",
-        "temperature_f": 79,
-        "wind": "0 to 5 mph"
+        "short_forecast": "Sunny",
+        "temperature_f": 65,
+        "wind": "0 mph"
       },
-      "storyline": "ARI's starting QB is listed Out, and that 2.5-point adjustment is the biggest single piece of the model's number. The model likes WAS too, just not by 6.5 \u2014 it has them by 5.1, so the lean is ARI +6.5. ARI does get 2 points of home field back. About 57% of these ratings now come from 2026 games. ARI is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. ARI is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. ARI comes in with 1 extra day of rest \u2014 context, not something the model scores. ARI is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Partly Sunny, 79\u00b0F, wind 0 to 5 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "ARI's starting QB is listed Out, and that 2.5-point adjustment is the biggest single piece of the model's number. The model likes WAS too, just not by 6.5 \u2014 it has them by 5.1, so the lean is ARI +6.5.",
+      "storyline": "The model can barely separate these two. The model likes PHI too, just not by 4.5 \u2014 it has them by 0.3, so the lean is ARI +4.5. PHI's starting QB is out of the lineup for a lower-rated replacement \u2014 the model already docks them 2.5 points for it. ARI's own starting QB is out of the lineup for a lower-rated replacement. The model docks them 2.5 points for it and still thinks the line moved too far. About 59% of these ratings now come from 2026 games. ARI is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. ARI is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. PHI comes in with 3 extra days of rest \u2014 context, not something the model scores. ARI is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Sunny, 65\u00b0F, wind 0 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "The model can barely separate these two. The model likes PHI too, just not by 4.5 \u2014 it has them by 0.3, so the lean is ARI +4.5.",
       "market": {
-        "spread_home": -6.5,
-        "spread_home_odds": -102,
-        "spread_away_odds": -118,
-        "moneyline_home": 278,
-        "moneyline_away": -345,
-        "total": 41.5,
-        "over_odds": -111,
-        "under_odds": -108,
+        "spread_home": -4.5,
+        "spread_home_odds": -106,
+        "spread_away_odds": -114,
+        "moneyline_home": 187,
+        "moneyline_away": -224,
+        "total": 37.5,
+        "over_odds": -118,
+        "under_odds": -102,
         "market_favorite": "away",
-        "edge_vs_market": 1.4
+        "edge_vs_market": 4.2
       }
     },
     {
-      "game_id": "2026_12_LV_CLE",
+      "game_id": "2026_13_BUF_NE",
       "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-29",
+      "week": 13,
+      "gameday": "2026-12-06",
       "weekday": "Sunday",
-      "gametime": "20:20",
-      "primetime": true,
-      "home_team": "CLE",
-      "away_team": "LV",
-      "div_game": false,
-      "model_margin_home": 7.1,
+      "gametime": "16:25",
+      "primetime": false,
+      "home_team": "NE",
+      "away_team": "BUF",
+      "div_game": true,
+      "model_margin_home": -5.5,
       "margin_breakdown": [
         {
           "kind": "offense",
-          "team": "CLE",
-          "opp": "LV",
-          "pts_home": -0.9
+          "team": "NE",
+          "opp": "BUF",
+          "pts_home": 0.9
         },
         {
           "kind": "offense",
-          "team": "LV",
-          "opp": "CLE",
-          "pts_home": 2.5
+          "team": "BUF",
+          "opp": "NE",
+          "pts_home": -3.4
         },
         {
           "kind": "point_diff",
-          "home_pd": -3.3,
-          "away_pd": -5.6,
-          "pts_home": 0.6
+          "home_pd": 2.7,
+          "away_pd": 7.4,
+          "pts_home": -1.2
         },
         {
           "kind": "new_qb",
-          "team": "CLE",
-          "pts_home": 0.1
-        },
-        {
-          "kind": "new_qb",
-          "team": "LV",
-          "pts_home": 0.4
+          "team": "NE",
+          "pts_home": -1.3
         },
         {
           "kind": "home_field",
-          "team": "CLE",
+          "team": "NE",
           "pts_home": 2.0
         },
         {
           "kind": "qb_out",
-          "team": "LV",
-          "pts_home": 2.4
+          "team": "NE",
+          "pts_home": -2.5
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 28,
-          "def": 11
+          "off": 11,
+          "def": 18
         },
         "away": {
-          "off": 25,
-          "def": 29
+          "off": 4,
+          "def": 9
         }
       },
       "current_season_weight": {
         "home": {
-          "off": 0.55,
+          "off": 0.57,
+          "def": 0.57
+        },
+        "away": {
+          "off": 0.59,
+          "def": 0.58
+        }
+      },
+      "our_pick": "home",
+      "pick_status": "pick",
+      "neutral_site": false,
+      "rest_days_edge_home": -3,
+      "oline_continuity": {
+        "home": {
+          "returning_starters": 3,
+          "total_starters": 5,
+          "continuity_pct": 0.6
+        },
+        "away": {
+          "returning_starters": 4,
+          "total_starters": 5,
+          "continuity_pct": 0.8
+        }
+      },
+      "coach_continuity": {
+        "home": {
+          "coach_prior": "Mike Vrabel",
+          "coach_current": "Mike Vrabel",
+          "same_coach": true
+        },
+        "away": {
+          "coach_prior": "Sean McDermott",
+          "coach_current": "Joe Brady",
+          "same_coach": false
+        }
+      },
+      "qb_injury": {
+        "home": {
+          "gsis_id": "00-0039851",
+          "status": "Backup starting"
+        },
+        "away": null
+      },
+      "qb_change": {
+        "home": true,
+        "away": false
+      },
+      "playoff_race": {
+        "home": "cusp",
+        "away": "safe"
+      },
+      "revenge_game": {
+        "home": false,
+        "away": true,
+        "last_season": 2026
+      },
+      "former_coach": null,
+      "roof": "outdoors",
+      "international_site": false,
+      "weather": {
+        "short_forecast": "Mostly Sunny",
+        "temperature_f": 48,
+        "wind": "5 mph"
+      },
+      "storyline": "It starts with BUF's offense, #4 in the model's ratings, against a NE defense that ranks #18. The model's BUF by 5.5 lands inside the 9.5-point spread, so NE +9.5 gets the lean. NE does get 2 points of home field back. NE's own starting QB is out of the lineup for a lower-rated replacement. The model docks them 2.5 points for it and still thinks the line moved too far. About 58% of these ratings now come from 2026 games. BUF comes in with 3 extra days of rest \u2014 context, not something the model scores. BUF lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. Forecast for kickoff: Mostly Sunny, 48\u00b0F, wind 5 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "It starts with BUF's offense, #4 in the model's ratings, against a NE defense that ranks #18. The model's BUF by 5.5 lands inside the 9.5-point spread, so NE +9.5 gets the lean.",
+      "market": {
+        "spread_home": -9.5,
+        "spread_home_odds": -106,
+        "spread_away_odds": -113,
+        "moneyline_home": 388,
+        "moneyline_away": -507,
+        "total": 42.5,
+        "over_odds": -118,
+        "under_odds": -102,
+        "market_favorite": "away",
+        "edge_vs_market": 4.0
+      }
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "model_version": "v2",
+      "week": 13,
+      "gameday": "2026-12-06",
+      "weekday": "Sunday",
+      "gametime": "16:25",
+      "primetime": false,
+      "home_team": "MIN",
+      "away_team": "CAR",
+      "div_game": false,
+      "model_margin_home": 0.4,
+      "margin_breakdown": [
+        {
+          "kind": "offense",
+          "team": "MIN",
+          "opp": "CAR",
+          "pts_home": -2.3
+        },
+        {
+          "kind": "offense",
+          "team": "CAR",
+          "opp": "MIN",
+          "pts_home": 1.8
+        },
+        {
+          "kind": "point_diff",
+          "home_pd": 2.2,
+          "away_pd": -0.9,
+          "pts_home": 0.8
+        },
+        {
+          "kind": "new_qb",
+          "team": "MIN",
+          "pts_home": 0.7
+        },
+        {
+          "kind": "home_field",
+          "team": "MIN",
+          "pts_home": 2.0
+        },
+        {
+          "kind": "qb_out",
+          "team": "MIN",
+          "pts_home": -2.6
+        }
+      ],
+      "unit_ranks": {
+        "home": {
+          "off": 24,
+          "def": 4
+        },
+        "away": {
+          "off": 13,
+          "def": 20
+        }
+      },
+      "current_season_weight": {
+        "home": {
+          "off": 0.56,
           "def": 0.56
+        },
+        "away": {
+          "off": 0.59,
+          "def": 0.59
+        }
+      },
+      "our_pick": "away",
+      "pick_status": "pick",
+      "neutral_site": false,
+      "rest_days_edge_home": 1,
+      "oline_continuity": {
+        "home": {
+          "returning_starters": 3,
+          "total_starters": 5,
+          "continuity_pct": 0.6
+        },
+        "away": {
+          "returning_starters": 2,
+          "total_starters": 5,
+          "continuity_pct": 0.4
+        }
+      },
+      "coach_continuity": {
+        "home": {
+          "coach_prior": "Kevin O'Connell",
+          "coach_current": "Kevin O'Connell",
+          "same_coach": true
+        },
+        "away": {
+          "coach_prior": "Dave Canales",
+          "coach_current": "Dave Canales",
+          "same_coach": true
+        }
+      },
+      "qb_injury": {
+        "home": {
+          "gsis_id": "00-0035228",
+          "status": "Backup starting"
+        },
+        "away": null
+      },
+      "qb_change": {
+        "home": true,
+        "away": false
+      },
+      "playoff_race": {
+        "home": "middle",
+        "away": "cusp"
+      },
+      "revenge_game": null,
+      "former_coach": null,
+      "roof": "dome",
+      "international_site": false,
+      "weather": null,
+      "storyline": "By the model's ratings, this is about as even as matchups get. Vegas and the model agree MIN should win; the model just expects CAR to keep it closer than 6.5. MIN's starting QB is out of the lineup for a lower-rated replacement \u2014 the model already docks them 2.5 points for it. About 57% of these ratings now come from 2026 games. CAR is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. MIN comes in with 1 extra day of rest \u2014 context, not something the model scores. Played indoors, so weather isn't a factor here.",
+      "storyline_short": "By the model's ratings, this is about as even as matchups get. Vegas and the model agree MIN should win; the model just expects CAR to keep it closer than 6.5.",
+      "market": {
+        "spread_home": 6.5,
+        "spread_home_odds": -110,
+        "spread_away_odds": -110,
+        "moneyline_home": -295,
+        "moneyline_away": 240,
+        "total": 43.5,
+        "over_odds": -111,
+        "under_odds": -108,
+        "market_favorite": "home",
+        "edge_vs_market": -6.1
+      }
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "model_version": "v2",
+      "week": 13,
+      "gameday": "2026-12-06",
+      "weekday": "Sunday",
+      "gametime": "20:20",
+      "primetime": true,
+      "home_team": "PIT",
+      "away_team": "HOU",
+      "div_game": false,
+      "model_margin_home": -2.1,
+      "margin_breakdown": [
+        {
+          "kind": "offense",
+          "team": "PIT",
+          "opp": "HOU",
+          "pts_home": -1.7
+        },
+        {
+          "kind": "offense",
+          "team": "HOU",
+          "opp": "PIT",
+          "pts_home": 0.9
+        },
+        {
+          "kind": "point_diff",
+          "home_pd": 2.0,
+          "away_pd": 3.7,
+          "pts_home": -0.4
+        },
+        {
+          "kind": "new_qb",
+          "team": "PIT",
+          "pts_home": -0.4
+        },
+        {
+          "kind": "home_field",
+          "team": "PIT",
+          "pts_home": 2.0
+        },
+        {
+          "kind": "qb_out",
+          "team": "PIT",
+          "pts_home": -2.5
+        }
+      ],
+      "unit_ranks": {
+        "home": {
+          "off": 20,
+          "def": 6
+        },
+        "away": {
+          "off": 12,
+          "def": 8
+        }
+      },
+      "current_season_weight": {
+        "home": {
+          "off": 0.57,
+          "def": 0.57
         },
         "away": {
           "off": 0.58,
@@ -1285,12 +1601,12 @@
       "our_pick": "home",
       "pick_status": "pick",
       "neutral_site": false,
-      "rest_days_edge_home": 7,
+      "rest_days_edge_home": 2,
       "oline_continuity": {
         "home": {
-          "returning_starters": 0,
+          "returning_starters": 2,
           "total_starters": 5,
-          "continuity_pct": 0.0
+          "continuity_pct": 0.4
         },
         "away": {
           "returning_starters": 2,
@@ -1300,137 +1616,137 @@
       },
       "coach_continuity": {
         "home": {
-          "coach_prior": "Kevin Stefanski",
-          "coach_current": "Todd Monken",
+          "coach_prior": "Mike Tomlin",
+          "coach_current": "Mike McCarthy",
           "same_coach": false
         },
         "away": {
-          "coach_prior": "Pete Carroll",
-          "coach_current": "Klint Kubiak",
-          "same_coach": false
+          "coach_prior": "DeMeco Ryans",
+          "coach_current": "DeMeco Ryans",
+          "same_coach": true
         }
       },
       "qb_injury": {
-        "home": null,
-        "away": {
-          "gsis_id": "00-0029604",
+        "home": {
+          "gsis_id": "00-0023459",
           "status": "Backup starting"
-        }
+        },
+        "away": null
       },
       "qb_change": {
         "home": true,
-        "away": true
+        "away": false
       },
       "playoff_race": {
         "home": "cusp",
-        "away": "middle"
+        "away": "cusp"
       },
       "revenge_game": null,
       "former_coach": null,
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Mostly Cloudy then Light Rain Likely",
-        "temperature_f": 50,
-        "wind": "7 to 10 mph"
+        "short_forecast": "Mostly Cloudy then Chance Light Rain",
+        "temperature_f": 55,
+        "wind": "2 to 8 mph"
       },
-      "storyline": "The model doesn't trust LV's offense (#25) to move the ball, up against CLE's #11 defense \u2014 worth about 2.5 points by its math. Vegas has CLE by 4.5; the model goes a bit past that, to 7.1. Lean CLE \u22124.5. LV's starting QB is out of the lineup for a lower-rated replacement \u2014 the model already docks them 2.5 points for it. About 57% of these ratings now come from 2026 games. CLE is breaking in a mostly new offensive line (0% continuity) \u2014 a real wildcard this early in the year. CLE is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. CLE comes in with 7 extra days of rest \u2014 context, not something the model scores. Forecast for kickoff: Mostly Cloudy then Light Rain Likely, 50\u00b0F, wind 7 to 10 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "The model doesn't trust LV's offense (#25) to move the ball, up against CLE's #11 defense \u2014 worth about 2.5 points by its math. Vegas has CLE by 4.5; the model goes a bit past that, to 7.1. Lean CLE \u22124.5.",
+      "storyline": "The headline is under center: PIT's starting QB is out of the lineup for a lower-rated replacement, which costs them 2.5 points in the model. The model likes HOU too, just not by 2.5 \u2014 it has them by 2.1, so the lean is PIT +2.5. PIT does get 2 points of home field back. About 57% of these ratings now come from 2026 games. PIT is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. PIT is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. PIT comes in with 2 extra days of rest \u2014 context, not something the model scores. Forecast for kickoff: Mostly Cloudy then Chance Light Rain, 55\u00b0F, wind 2 to 8 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "The headline is under center: PIT's starting QB is out of the lineup for a lower-rated replacement, which costs them 2.5 points in the model. The model likes HOU too, just not by 2.5 \u2014 it has them by 2.1, so the lean is PIT +2.5.",
       "market": {
-        "spread_home": 4.5,
-        "spread_home_odds": -105,
-        "spread_away_odds": -114,
-        "moneyline_home": -241,
-        "moneyline_away": 199,
-        "total": 38.5,
-        "over_odds": -114,
-        "under_odds": -106,
-        "market_favorite": "home",
-        "edge_vs_market": 2.6
+        "spread_home": -2.5,
+        "spread_home_odds": 102,
+        "spread_away_odds": -123,
+        "moneyline_home": 126,
+        "moneyline_away": -148,
+        "total": 40.5,
+        "over_odds": -108,
+        "under_odds": -111,
+        "market_favorite": "away",
+        "edge_vs_market": 0.4
       }
     },
     {
-      "game_id": "2026_12_CAR_TB",
+      "game_id": "2026_13_DAL_SEA",
       "model_version": "v2",
-      "week": 12,
-      "gameday": "2026-11-30",
+      "week": 13,
+      "gameday": "2026-12-07",
       "weekday": "Monday",
       "gametime": "20:15",
       "primetime": true,
-      "home_team": "TB",
-      "away_team": "CAR",
-      "div_game": true,
-      "model_margin_home": 3.3,
+      "home_team": "SEA",
+      "away_team": "DAL",
+      "div_game": false,
+      "model_margin_home": 3.9,
       "margin_breakdown": [
         {
           "kind": "offense",
-          "team": "TB",
-          "opp": "CAR",
-          "pts_home": -1.5
+          "team": "SEA",
+          "opp": "DAL",
+          "pts_home": 2.1
         },
         {
           "kind": "offense",
-          "team": "CAR",
-          "opp": "TB",
-          "pts_home": 2.2
+          "team": "DAL",
+          "opp": "SEA",
+          "pts_home": -1.3
         },
         {
           "kind": "point_diff",
-          "home_pd": 0.3,
-          "away_pd": -1.9,
-          "pts_home": 0.6
+          "home_pd": 5.2,
+          "away_pd": 0.6,
+          "pts_home": 1.1
         },
         {
           "kind": "home_field",
-          "team": "TB",
+          "team": "SEA",
           "pts_home": 2.0
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 23,
-          "def": 5
+          "off": 16,
+          "def": 3
         },
         "away": {
-          "off": 15,
-          "def": 19
+          "off": 2,
+          "def": 32
         }
       },
       "current_season_weight": {
         "home": {
-          "off": 0.55,
-          "def": 0.54
+          "off": 0.58,
+          "def": 0.57
         },
         "away": {
-          "off": 0.57,
-          "def": 0.57
+          "off": 0.62,
+          "def": 0.6
         }
       },
-      "our_pick": "home",
+      "our_pick": "away",
       "pick_status": "pick",
       "neutral_site": false,
-      "rest_days_edge_home": 0,
+      "rest_days_edge_home": -3,
       "oline_continuity": {
         "home": {
+          "returning_starters": 4,
+          "total_starters": 5,
+          "continuity_pct": 0.8
+        },
+        "away": {
           "returning_starters": 5,
           "total_starters": 5,
           "continuity_pct": 1.0
-        },
-        "away": {
-          "returning_starters": 2,
-          "total_starters": 5,
-          "continuity_pct": 0.4
         }
       },
       "coach_continuity": {
         "home": {
-          "coach_prior": "Todd Bowles",
-          "coach_current": "Todd Bowles",
+          "coach_prior": "Mike Macdonald",
+          "coach_current": "Mike Macdonald",
           "same_coach": true
         },
         "away": {
-          "coach_prior": "Dave Canales",
-          "coach_current": "Dave Canales",
+          "coach_prior": "Brian Schottenheimer",
+          "coach_current": "Brian Schottenheimer",
           "same_coach": true
         }
       },
@@ -1443,35 +1759,31 @@
         "away": false
       },
       "playoff_race": {
-        "home": "out",
-        "away": "cusp"
+        "home": "cusp",
+        "away": "middle"
       },
-      "revenge_game": {
-        "home": false,
-        "away": true,
-        "last_season": 2026
-      },
+      "revenge_game": null,
       "former_coach": null,
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Rain Showers Likely",
-        "temperature_f": 73,
-        "wind": "6 mph"
+        "short_forecast": "Mostly Cloudy",
+        "temperature_f": 47,
+        "wind": "2 mph"
       },
-      "storyline": "The model trusts TB's defense (#5) to slow CAR's #15 offense \u2014 worth about 2 points by its math. TB is a 3-point favorite, and the model thinks that's not enough \u2014 it has them by 3.3. The catch: TB's own offense ranks just #23, and CAR's #19 defense can keep this close. About 56% of these ratings now come from 2026 games. TB brings back most of last year's offensive line (100% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. CAR lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. TB is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Rain Showers Likely, 73\u00b0F, wind 6 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "The model trusts TB's defense (#5) to slow CAR's #15 offense \u2014 worth about 2 points by its math. TB is a 3-point favorite, and the model thinks that's not enough \u2014 it has them by 3.3.",
+      "storyline": "Look at DAL's #32 defense: that's the hole the model sees SEA's #16 offense getting through. Asking SEA to win by more than 6.5 is a lot when the model has them by 3.9. Lean DAL +6.5. About 59% of these ratings now come from 2026 games. DAL brings back most of last year's offensive line (100% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. DAL comes in with 3 extra days of rest \u2014 context, not something the model scores. Forecast for kickoff: Mostly Cloudy, 47\u00b0F, wind 2 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "Look at DAL's #32 defense: that's the hole the model sees SEA's #16 offense getting through. Asking SEA to win by more than 6.5 is a lot when the model has them by 3.9. Lean DAL +6.5.",
       "market": {
-        "spread_home": 3.0,
-        "spread_home_odds": -107,
-        "spread_away_odds": -112,
-        "moneyline_home": -159,
-        "moneyline_away": 134,
-        "total": 43.5,
-        "over_odds": -110,
-        "under_odds": -109,
+        "spread_home": 6.5,
+        "spread_home_odds": -115,
+        "spread_away_odds": -105,
+        "moneyline_home": -306,
+        "moneyline_away": 248,
+        "total": 51.5,
+        "over_odds": -114,
+        "under_odds": -105,
         "market_favorite": "home",
-        "edge_vs_market": 0.3
+        "edge_vs_market": -2.6
       }
     }
   ]
