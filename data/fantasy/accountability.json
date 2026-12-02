@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T16:00:00.040375+00:00"
+    "generated_at": "2026-12-02T14:25:52.382848+00:00"
   },
   "available": true,
   "season": 2026,
@@ -528,12 +528,12 @@
       },
       "DST": {
         "players_graded": 32,
-        "mean_abs_rank_error": 7.6,
+        "mean_abs_rank_error": 7.8,
         "hit_rate_within_5": 0.469,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.41,
-          "market_rho": 0.377
+          "ours_rho": 0.399,
+          "market_rho": 0.355
         },
         "biggest_steals": [
           {
@@ -549,8 +549,8 @@
             "player_id": "GB_DST",
             "name": "GB D/ST",
             "preseason_rank": 28,
-            "actual_rank": 11,
-            "rank_error": -17,
+            "actual_rank": 10,
+            "rank_error": -18,
             "games": 11,
             "ppg": 6.8
           },
@@ -564,22 +564,22 @@
             "ppg": 9.0
           },
           {
-            "player_id": "NYG_DST",
-            "name": "NYG D/ST",
-            "preseason_rank": 26,
-            "actual_rank": 14,
-            "rank_error": -12,
-            "games": 11,
-            "ppg": 6.3
-          },
-          {
             "player_id": "KC_DST",
             "name": "KC D/ST",
             "preseason_rank": 17,
-            "actual_rank": 6,
-            "rank_error": -11,
+            "actual_rank": 5,
+            "rank_error": -12,
             "games": 11,
             "ppg": 7.4
+          },
+          {
+            "player_id": "NYG_DST",
+            "name": "NYG D/ST",
+            "preseason_rank": 26,
+            "actual_rank": 15,
+            "rank_error": -11,
+            "games": 11,
+            "ppg": 6.3
           }
         ],
         "biggest_busts": [
@@ -846,8 +846,8 @@
         "hit_rate_within_5": 0.37,
         "vs_consensus": {
           "players": 46,
-          "ours_rho": 0.571,
-          "market_rho": 0.672
+          "ours_rho": 0.569,
+          "market_rho": 0.675
         },
         "biggest_steals": [
           {
@@ -863,8 +863,8 @@
             "player_id": "00-0036322",
             "name": "Justin Jefferson",
             "preseason_rank": 46,
-            "actual_rank": 24,
-            "rank_error": -22,
+            "actual_rank": 23,
+            "rank_error": -23,
             "games": 10,
             "ppg": 8.6
           },
@@ -951,7 +951,7 @@
         "vs_consensus": {
           "players": 45,
           "ours_rho": 0.543,
-          "market_rho": 0.764
+          "market_rho": 0.763
         },
         "biggest_steals": [
           {
@@ -1154,12 +1154,12 @@
       },
       "DST": {
         "players_graded": 32,
-        "mean_abs_rank_error": 7.6,
+        "mean_abs_rank_error": 7.8,
         "hit_rate_within_5": 0.469,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.41,
-          "market_rho": 0.377
+          "ours_rho": 0.399,
+          "market_rho": 0.355
         },
         "biggest_steals": [
           {
@@ -1175,8 +1175,8 @@
             "player_id": "GB_DST",
             "name": "GB D/ST",
             "preseason_rank": 28,
-            "actual_rank": 11,
-            "rank_error": -17,
+            "actual_rank": 10,
+            "rank_error": -18,
             "games": 11,
             "ppg": 6.8
           },
@@ -1190,22 +1190,22 @@
             "ppg": 9.0
           },
           {
-            "player_id": "NYG_DST",
-            "name": "NYG D/ST",
-            "preseason_rank": 26,
-            "actual_rank": 14,
-            "rank_error": -12,
-            "games": 11,
-            "ppg": 6.3
-          },
-          {
             "player_id": "KC_DST",
             "name": "KC D/ST",
             "preseason_rank": 17,
-            "actual_rank": 6,
-            "rank_error": -11,
+            "actual_rank": 5,
+            "rank_error": -12,
             "games": 11,
             "ppg": 7.4
+          },
+          {
+            "player_id": "NYG_DST",
+            "name": "NYG D/ST",
+            "preseason_rank": 26,
+            "actual_rank": 15,
+            "rank_error": -11,
+            "games": 11,
+            "ppg": 6.3
           }
         ],
         "biggest_busts": [
