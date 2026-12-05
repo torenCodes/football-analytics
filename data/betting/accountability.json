@@ -1,17 +1,17 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T19:58:03.611096+00:00"
+    "generated_at": "2026-12-05T01:17:31.613643+00:00"
   },
   "weeks_graded": 13,
   "ats": {
-    "graded": 169,
+    "graded": 170,
     "correct": 85,
-    "accuracy": 0.503
+    "accuracy": 0.5
   },
   "outright": {
-    "graded": 177,
+    "graded": 178,
     "correct": 109,
-    "accuracy": 0.616
+    "accuracy": 0.612
   },
   "by_model": {
     "v0": {
@@ -82,16 +82,16 @@
         13
       ],
       "ats": {
-        "graded": 0,
+        "graded": 1,
         "correct": 0,
-        "accuracy": null
+        "accuracy": 0.0
       },
       "outright": {
-        "graded": 0,
+        "graded": 1,
         "correct": 0,
-        "accuracy": null
+        "accuracy": 0.0
       },
-      "games": 0,
+      "games": 1,
       "model_corr": null,
       "vegas_corr": null
     }
@@ -276,6 +276,21 @@
       "vegas_mae": 9.29,
       "model_winners": 0.616,
       "vegas_winners": 0.68
+    },
+    {
+      "week": 13,
+      "games": 180,
+      "ats": {
+        "graded": 170,
+        "correct": 85,
+        "accuracy": 0.5
+      },
+      "model_corr": 0.312,
+      "vegas_corr": 0.496,
+      "model_mae": 10.13,
+      "vegas_mae": 9.26,
+      "model_winners": 0.612,
+      "vegas_winners": 0.682
     }
   ],
   "weeks": [
@@ -2826,16 +2841,16 @@
       "season": 2026,
       "week": 13,
       "model_version": "v2.1",
-      "locked_at": "2026-12-03T19:58:03.604281+00:00",
+      "locked_at": "2026-12-05T01:17:31.604291+00:00",
       "ats": {
-        "graded": 0,
+        "graded": 1,
         "correct": 0,
-        "accuracy": null
+        "accuracy": 0.0
       },
       "outright": {
-        "graded": 0,
+        "graded": 1,
         "correct": 0,
-        "accuracy": null
+        "accuracy": 0.0
       },
       "games": [
         {
@@ -2846,10 +2861,10 @@
           "spread_home": -2.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -7,
+          "push": false,
+          "correct": false,
+          "winner_correct": false
         },
         {
           "game_id": "2026_13_CIN_CLE",
@@ -2869,7 +2884,7 @@
           "home_team": "ATL",
           "away_team": "DET",
           "model_margin_home": -4.6,
-          "spread_home": -5.5,
+          "spread_home": -6.5,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
@@ -2960,7 +2975,7 @@
           "home_team": "ARI",
           "away_team": "PHI",
           "model_margin_home": -0.3,
-          "spread_home": -4.5,
+          "spread_home": -3.5,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
@@ -2999,7 +3014,7 @@
           "home_team": "PIT",
           "away_team": "HOU",
           "model_margin_home": -3.1,
-          "spread_home": -2.5,
+          "spread_home": -1.5,
           "our_pick": "away",
           "no_lean": false,
           "result": null,

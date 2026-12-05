@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at": "2026-12-03T19:58:05.487903+00:00"
+  "generated_at": "2026-12-05T01:17:34.358204+00:00"
  },
  "season": 2026,
  "available": true,
- "through_week": 12,
+ "through_week": 13,
  "period": "late",
  "teams": {
   "ARI": {
@@ -47,7 +47,7 @@
    "defense_epa": 0.034,
    "ranks": {
     "pass": 31,
-    "rush": 5,
+    "rush": 4,
     "success": 17,
     "explosive": 6,
     "def_pass": 19,
@@ -127,8 +127,8 @@
     "explosive": 8,
     "def_pass": 18,
     "def_rush": 27,
-    "hits": 32,
-    "sacks": 27,
+    "hits": 31,
+    "sacks": 26,
     "takeaways": 10
    }
   },
@@ -136,7 +136,7 @@
    "record": "9-2",
    "story": "9-2, +6.3 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #11, built on big plays (#7) and staying on schedule (#8); defense #10, built on sacks (#2) and pass defense (#8).",
    "margin": 6.3,
-   "margin_rank": 7,
+   "margin_rank": 6,
    "forecast": 4.6,
    "forecast_rank": 9,
    "verdict": "for_real",
@@ -179,7 +179,7 @@
     "def_rush": 20,
     "hits": 24,
     "sacks": 13,
-    "takeaways": 19
+    "takeaways": 18
    }
   },
   "CLE": {
@@ -209,21 +209,21 @@
   },
   "DAL": {
    "record": "5-7",
-   "story": "5-7, +2.0 a game, and the numbers land about there. So far this season: offense #3, built on passing (#3) and running (#4); defense #32. Offenses top 10 both passing and running have stayed top 10 63% of the time, against 51% for other top-10 offenses.",
+   "story": "5-7, +2.0 a game, but the numbers rank them #7 going forward, not #13. Teams with this kind of gap have climbed about 5 spots from here. So far this season: offense #3, built on passing (#3) and running (#3); defense #32. Offenses top 10 both passing and running have stayed top 10 63% of the time, against 51% for other top-10 offenses.",
    "margin": 2.0,
    "margin_rank": 13,
    "forecast": 5.0,
-   "forecast_rank": 8,
-   "verdict": "middle",
-   "verdict_label": "About what it looks like",
+   "forecast_rank": 7,
+   "verdict": "better_than_record",
+   "verdict_label": "Better than the record",
    "offense_rank": 3,
    "defense_rank": 32,
    "offense_epa": 0.143,
    "defense_epa": 0.125,
    "ranks": {
     "pass": 3,
-    "rush": 4,
-    "success": 5,
+    "rush": 3,
+    "success": 4,
     "explosive": 17,
     "def_pass": 30,
     "def_rush": 32,
@@ -254,14 +254,14 @@
     "def_rush": 12,
     "hits": 2,
     "sacks": 11,
-    "takeaways": 17
+    "takeaways": 16
    }
   },
   "DET": {
    "record": "8-3",
    "story": "8-3, +5.8 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #4, built on running (#2) and staying on schedule (#2); defense #28. Winning with offense has been the sturdier path: winners with a bottom-half defense have held near #10 the rest of the way, while winners with a bottom-half offense slid to about #14.",
    "margin": 5.8,
-   "margin_rank": 8,
+   "margin_rank": 7,
    "forecast": 5.9,
    "forecast_rank": 6,
    "verdict": "for_real",
@@ -274,7 +274,7 @@
     "pass": 4,
     "rush": 2,
     "success": 2,
-    "explosive": 12,
+    "explosive": 11,
     "def_pass": 26,
     "def_rush": 24,
     "hits": 7,
@@ -284,7 +284,7 @@
   },
   "GB": {
    "record": "6-5",
-   "story": "6-5, \u22120.7 a game, and the numbers land about there. So far this season: offense #14, built on big plays (#1); defense #11, built on takeaways (#3) and pass defense (#9).",
+   "story": "6-5, \u22120.7 a game, and the numbers land about there. So far this season: offense #14, built on big plays (#1) and passing (#10); defense #11, built on takeaways (#3) and pass defense (#9).",
    "margin": -0.7,
    "margin_rank": 19,
    "forecast": 1.0,
@@ -296,7 +296,7 @@
    "offense_epa": 0.01,
    "defense_epa": -0.014,
    "ranks": {
-    "pass": 11,
+    "pass": 10,
     "rush": 32,
     "success": 28,
     "explosive": 1,
@@ -309,7 +309,7 @@
   },
   "HOU": {
    "record": "5-6",
-   "story": "5-6, +3.6 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #9, built on passing (#7) and big plays (#10); defense #15, built on sacks (#3) and QB hits (#8).",
+   "story": "5-6, +3.6 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #9, built on passing (#7) and big plays (#9); defense #15, built on sacks (#3) and QB hits (#8).",
    "margin": 3.6,
    "margin_rank": 10,
    "forecast": 2.1,
@@ -324,7 +324,7 @@
     "pass": 7,
     "rush": 25,
     "success": 18,
-    "explosive": 10,
+    "explosive": 9,
     "def_pass": 14,
     "def_rush": 14,
     "hits": 8,
@@ -359,7 +359,7 @@
   },
   "JAX": {
    "record": "8-3",
-   "story": "8-3, +12.5 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #7, built on big plays (#2) and passing (#5); defense #4, built on run defense (#1) and takeaways (#5). Top-5 defenses at this point have stayed top 10 44% of the time.",
+   "story": "8-3, +12.5 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #7, built on big plays (#2) and passing (#5); defense #3, built on run defense (#1) and pass defense (#5). Top-5 defenses at this point have stayed top 10 44% of the time.",
    "margin": 12.5,
    "margin_rank": 1,
    "forecast": 7.4,
@@ -367,7 +367,7 @@
    "verdict": "for_real",
    "verdict_label": "For real",
    "offense_rank": 7,
-   "defense_rank": 4,
+   "defense_rank": 3,
    "offense_epa": 0.1,
    "defense_epa": -0.073,
    "ranks": {
@@ -375,7 +375,7 @@
     "rush": 13,
     "success": 9,
     "explosive": 2,
-    "def_pass": 6,
+    "def_pass": 5,
     "def_rush": 1,
     "hits": 22,
     "sacks": 30,
@@ -383,52 +383,52 @@
    }
   },
   "KC": {
-   "record": "8-3",
-   "story": "8-3, +9.5 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #5, built on running (#3) and passing (#6); defense #3, built on pass defense (#2) and run defense (#5). Offenses top 10 both passing and running have stayed top 10 63% of the time, against 51% for other top-10 offenses.",
-   "margin": 9.5,
+   "record": "9-3",
+   "story": "9-3, +9.3 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #5, built on passing (#6) and staying on schedule (#6); defense #2, built on pass defense (#2) and run defense (#6). Offenses top 10 both passing and running have stayed top 10 63% of the time, against 51% for other top-10 offenses.",
+   "margin": 9.3,
    "margin_rank": 4,
-   "forecast": 6.3,
+   "forecast": 6.1,
    "forecast_rank": 5,
    "verdict": "for_real",
    "verdict_label": "For real",
    "offense_rank": 5,
-   "defense_rank": 3,
-   "offense_epa": 0.115,
+   "defense_rank": 2,
+   "offense_epa": 0.112,
    "defense_epa": -0.078,
    "ranks": {
     "pass": 6,
-    "rush": 3,
+    "rush": 7,
     "success": 6,
-    "explosive": 9,
+    "explosive": 13,
     "def_pass": 2,
-    "def_rush": 5,
-    "hits": 28,
-    "sacks": 25,
-    "takeaways": 15
+    "def_rush": 6,
+    "hits": 27,
+    "sacks": 21,
+    "takeaways": 19
    }
   },
   "LA": {
-   "record": "7-4",
-   "story": "7-4, +6.7 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #8, built on staying on schedule (#4) and running (#6); defense #2, built on run defense (#2) and pass defense (#3). Offenses top 10 both passing and running have stayed top 10 63% of the time, against 51% for other top-10 offenses.",
-   "margin": 6.7,
-   "margin_rank": 6,
-   "forecast": 5.3,
-   "forecast_rank": 7,
+   "record": "7-5",
+   "story": "7-5, +5.6 a game, and the underlying numbers agree. Teams in this spot have averaged +4.8 a game from here, and 58% stayed top 10. So far this season: offense #8, built on running (#5) and staying on schedule (#5); defense #5, built on run defense (#2) and pass defense (#6). Top-5 defenses at this point have stayed top 10 44% of the time.",
+   "margin": 5.6,
+   "margin_rank": 8,
+   "forecast": 4.7,
+   "forecast_rank": 8,
    "verdict": "for_real",
    "verdict_label": "For real",
    "offense_rank": 8,
-   "defense_rank": 2,
-   "offense_epa": 0.075,
-   "defense_epa": -0.079,
+   "defense_rank": 5,
+   "offense_epa": 0.065,
+   "defense_epa": -0.063,
    "ranks": {
-    "pass": 10,
-    "rush": 6,
-    "success": 4,
-    "explosive": 23,
-    "def_pass": 3,
+    "pass": 11,
+    "rush": 5,
+    "success": 5,
+    "explosive": 25,
+    "def_pass": 6,
     "def_rush": 2,
-    "hits": 30,
-    "sacks": 21,
+    "hits": 32,
+    "sacks": 27,
     "takeaways": 7
    }
   },
@@ -503,8 +503,8 @@
     "def_pass": 27,
     "def_rush": 15,
     "hits": 15,
-    "sacks": 26,
-    "takeaways": 18
+    "sacks": 25,
+    "takeaways": 17
    }
   },
   "MIN": {
@@ -524,7 +524,7 @@
     "pass": 28,
     "rush": 23,
     "success": 25,
-    "explosive": 25,
+    "explosive": 24,
     "def_pass": 1,
     "def_rush": 8,
     "hits": 1,
@@ -554,7 +554,7 @@
     "def_rush": 11,
     "hits": 12,
     "sacks": 9,
-    "takeaways": 16
+    "takeaways": 15
    }
   },
   "NO": {
@@ -584,7 +584,7 @@
   },
   "NYG": {
    "record": "7-3-1",
-   "story": "7-3-1, +1.5 a game, and the numbers land about there. So far this season: offense #13; defense #14, built on run defense (#9).",
+   "story": "7-3-1, +1.5 a game, and the numbers land about there. So far this season: offense #13, built on big plays (#10); defense #14, built on run defense (#9).",
    "margin": 1.5,
    "margin_rank": 14,
    "forecast": 1.6,
@@ -599,10 +599,10 @@
     "pass": 14,
     "rush": 22,
     "success": 20,
-    "explosive": 11,
+    "explosive": 10,
     "def_pass": 15,
     "def_rush": 9,
-    "hits": 27,
+    "hits": 28,
     "sacks": 32,
     "takeaways": 14
    }
@@ -684,7 +684,7 @@
   },
   "SEA": {
    "record": "6-5",
-   "story": "6-5, +4.1 a game, and the numbers land about there. So far this season: offense #21; defense #5, built on QB hits (#4) and pass defense (#4). Winning teams carried by defense tend to fade: with a bottom-half offense they've slid from about #7 to #14 the rest of the way, while winners with a bottom-half defense held near #10.",
+   "story": "6-5, +4.1 a game, and the numbers land about there. So far this season: offense #21; defense #4, built on pass defense (#3) and QB hits (#4). Winning teams carried by defense tend to fade: with a bottom-half offense they've slid from about #7 to #14 the rest of the way, while winners with a bottom-half defense held near #10.",
    "margin": 4.1,
    "margin_rank": 9,
    "forecast": 1.5,
@@ -692,7 +692,7 @@
    "verdict": "middle",
    "verdict_label": "About what it looks like",
    "offense_rank": 21,
-   "defense_rank": 5,
+   "defense_rank": 4,
    "offense_epa": -0.017,
    "defense_epa": -0.063,
    "ranks": {
@@ -700,8 +700,8 @@
     "rush": 28,
     "success": 16,
     "explosive": 21,
-    "def_pass": 4,
-    "def_rush": 6,
+    "def_pass": 3,
+    "def_rush": 5,
     "hits": 4,
     "sacks": 12,
     "takeaways": 20
@@ -722,7 +722,7 @@
    "defense_epa": -0.021,
    "ranks": {
     "pass": 1,
-    "rush": 7,
+    "rush": 6,
     "success": 1,
     "explosive": 3,
     "def_pass": 13,
@@ -734,7 +734,7 @@
   },
   "TB": {
    "record": "3-8",
-   "story": "3-8, \u22120.4 a game, and the numbers land about there. So far this season: offense #25; defense #7, built on takeaways (#1) and pass defense (#5).",
+   "story": "3-8, \u22120.4 a game, and the numbers land about there. So far this season: offense #25; defense #7, built on takeaways (#1) and pass defense (#4).",
    "margin": -0.4,
    "margin_rank": 18,
    "forecast": -1.0,
@@ -749,8 +749,8 @@
     "pass": 29,
     "rush": 9,
     "success": 23,
-    "explosive": 24,
-    "def_pass": 5,
+    "explosive": 23,
+    "def_pass": 4,
     "def_rush": 17,
     "hits": 25,
     "sacks": 29,
@@ -777,7 +777,7 @@
     "explosive": 27,
     "def_pass": 31,
     "def_rush": 16,
-    "hits": 31,
+    "hits": 30,
     "sacks": 23,
     "takeaways": 22
    }
@@ -799,7 +799,7 @@
     "pass": 19,
     "rush": 20,
     "success": 19,
-    "explosive": 13,
+    "explosive": 12,
     "def_pass": 17,
     "def_rush": 10,
     "hits": 17,
