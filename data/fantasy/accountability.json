@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T00:53:13.252139+00:00"
+    "generated_at": "2026-12-05T08:58:12.404800+00:00"
   },
   "available": true,
   "season": 2026,
@@ -528,11 +528,11 @@
       },
       "DST": {
         "players_graded": 32,
-        "mean_abs_rank_error": 7.8,
-        "hit_rate_within_5": 0.438,
+        "mean_abs_rank_error": 7.7,
+        "hit_rate_within_5": 0.469,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.404,
+          "ours_rho": 0.408,
           "market_rho": 0.36
         },
         "biggest_steals": [
@@ -564,15 +564,6 @@
             "ppg": 9.0
           },
           {
-            "player_id": "NYG_DST",
-            "name": "NYG D/ST",
-            "preseason_rank": 26,
-            "actual_rank": 14,
-            "rank_error": -12,
-            "games": 11,
-            "ppg": 6.3
-          },
-          {
             "player_id": "KC_DST",
             "name": "KC D/ST",
             "preseason_rank": 17,
@@ -580,6 +571,15 @@
             "rank_error": -11,
             "games": 12,
             "ppg": 7.3
+          },
+          {
+            "player_id": "NYG_DST",
+            "name": "NYG D/ST",
+            "preseason_rank": 26,
+            "actual_rank": 15,
+            "rank_error": -11,
+            "games": 11,
+            "ppg": 6.3
           }
         ],
         "biggest_busts": [
@@ -846,8 +846,8 @@
         "hit_rate_within_5": 0.37,
         "vs_consensus": {
           "players": 46,
-          "ours_rho": 0.569,
-          "market_rho": 0.671
+          "ours_rho": 0.567,
+          "market_rho": 0.675
         },
         "biggest_steals": [
           {
@@ -863,8 +863,8 @@
             "player_id": "00-0036322",
             "name": "Justin Jefferson",
             "preseason_rank": 46,
-            "actual_rank": 24,
-            "rank_error": -22,
+            "actual_rank": 23,
+            "rank_error": -23,
             "games": 10,
             "ppg": 8.6
           },
@@ -951,7 +951,7 @@
         "vs_consensus": {
           "players": 45,
           "ours_rho": 0.546,
-          "market_rho": 0.766
+          "market_rho": 0.765
         },
         "biggest_steals": [
           {
@@ -1154,11 +1154,11 @@
       },
       "DST": {
         "players_graded": 32,
-        "mean_abs_rank_error": 7.8,
-        "hit_rate_within_5": 0.438,
+        "mean_abs_rank_error": 7.7,
+        "hit_rate_within_5": 0.469,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.404,
+          "ours_rho": 0.408,
           "market_rho": 0.36
         },
         "biggest_steals": [
@@ -1190,15 +1190,6 @@
             "ppg": 9.0
           },
           {
-            "player_id": "NYG_DST",
-            "name": "NYG D/ST",
-            "preseason_rank": 26,
-            "actual_rank": 14,
-            "rank_error": -12,
-            "games": 11,
-            "ppg": 6.3
-          },
-          {
             "player_id": "KC_DST",
             "name": "KC D/ST",
             "preseason_rank": 17,
@@ -1206,6 +1197,15 @@
             "rank_error": -11,
             "games": 12,
             "ppg": 7.3
+          },
+          {
+            "player_id": "NYG_DST",
+            "name": "NYG D/ST",
+            "preseason_rank": 26,
+            "actual_rank": 15,
+            "rank_error": -11,
+            "games": 11,
+            "ppg": 6.3
           }
         ],
         "biggest_busts": [
