@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T19:26:56.188640+00:00"
+    "generated_at": "2026-12-05T00:53:13.252139+00:00"
   },
   "available": true,
   "season": 2026,
@@ -8,12 +8,12 @@
     "ppr": {
       "QB": {
         "players_graded": 36,
-        "mean_abs_rank_error": 9.5,
-        "hit_rate_within_5": 0.278,
+        "mean_abs_rank_error": 9.6,
+        "hit_rate_within_5": 0.306,
         "vs_consensus": {
           "players": 36,
-          "ours_rho": 0.575,
-          "market_rho": 0.667
+          "ours_rho": 0.568,
+          "market_rho": 0.665
         },
         "biggest_steals": [
           {
@@ -56,8 +56,8 @@
             "player_id": "00-0036264",
             "name": "Jordan Love",
             "preseason_rank": 21,
-            "actual_rank": 7,
-            "rank_error": -14,
+            "actual_rank": 6,
+            "rank_error": -15,
             "games": 11,
             "ppg": 18.8
           }
@@ -85,10 +85,10 @@
             "player_id": "00-0026498",
             "name": "Matthew Stafford",
             "preseason_rank": 4,
-            "actual_rank": 21,
-            "rank_error": 17,
-            "games": 11,
-            "ppg": 15.1
+            "actual_rank": 22,
+            "rank_error": 18,
+            "games": 12,
+            "ppg": 14.7
           },
           {
             "player_id": "00-0032950",
@@ -113,11 +113,11 @@
       "RB": {
         "players_graded": 44,
         "mean_abs_rank_error": 13.1,
-        "hit_rate_within_5": 0.318,
+        "hit_rate_within_5": 0.341,
         "vs_consensus": {
           "players": 44,
-          "ours_rho": 0.556,
-          "market_rho": 0.716
+          "ours_rho": 0.555,
+          "market_rho": 0.717
         },
         "biggest_steals": [
           {
@@ -135,8 +135,8 @@
             "preseason_rank": 28,
             "actual_rank": 2,
             "rank_error": -26,
-            "games": 8,
-            "ppg": 24.6
+            "games": 9,
+            "ppg": 23.9
           },
           {
             "player_id": "00-0039361",
@@ -162,7 +162,7 @@
             "preseason_rank": 32,
             "actual_rank": 19,
             "rank_error": -13,
-            "games": 11,
+            "games": 12,
             "ppg": 13.1
           }
         ],
@@ -216,12 +216,12 @@
       },
       "WR": {
         "players_graded": 46,
-        "mean_abs_rank_error": 17.8,
+        "mean_abs_rank_error": 17.9,
         "hit_rate_within_5": 0.37,
         "vs_consensus": {
           "players": 46,
-          "ours_rho": 0.569,
-          "market_rho": 0.663
+          "ours_rho": 0.565,
+          "market_rho": 0.662
         },
         "biggest_steals": [
           {
@@ -246,8 +246,8 @@
             "player_id": "00-0034827",
             "name": "DJ Moore",
             "preseason_rank": 48,
-            "actual_rank": 31,
-            "rank_error": -17,
+            "actual_rank": 30,
+            "rank_error": -18,
             "games": 9,
             "ppg": 11.7
           },
@@ -320,12 +320,12 @@
       },
       "TE": {
         "players_graded": 45,
-        "mean_abs_rank_error": 13.9,
-        "hit_rate_within_5": 0.244,
+        "mean_abs_rank_error": 13.8,
+        "hit_rate_within_5": 0.267,
         "vs_consensus": {
           "players": 45,
-          "ours_rho": 0.533,
-          "market_rho": 0.776
+          "ours_rho": 0.542,
+          "market_rho": 0.779
         },
         "biggest_steals": [
           {
@@ -403,15 +403,6 @@
             "ppg": 1.0
           },
           {
-            "player_id": "00-0036244",
-            "name": "Colby Parkinson",
-            "preseason_rank": 10,
-            "actual_rank": 45,
-            "rank_error": 35,
-            "games": 9,
-            "ppg": 4.5
-          },
-          {
             "player_id": "00-0039847",
             "name": "Theo Johnson",
             "preseason_rank": 29,
@@ -419,17 +410,26 @@
             "rank_error": 32,
             "games": 6,
             "ppg": 3.3
+          },
+          {
+            "player_id": "00-0036244",
+            "name": "Colby Parkinson",
+            "preseason_rank": 10,
+            "actual_rank": 41,
+            "rank_error": 31,
+            "games": 10,
+            "ppg": 4.8
           }
         ]
       },
       "K": {
         "players_graded": 31,
-        "mean_abs_rank_error": 11.4,
-        "hit_rate_within_5": 0.258,
+        "mean_abs_rank_error": 11.3,
+        "hit_rate_within_5": 0.29,
         "vs_consensus": {
           "players": 30,
-          "ours_rho": 0.118,
-          "market_rho": 0.154
+          "ours_rho": 0.123,
+          "market_rho": 0.199
         },
         "biggest_steals": [
           {
@@ -445,8 +445,8 @@
             "player_id": "00-0038428",
             "name": "Andre Szmyt",
             "preseason_rank": 36,
-            "actual_rank": 16,
-            "rank_error": -20,
+            "actual_rank": 15,
+            "rank_error": -21,
             "games": 11,
             "ppg": 8.8
           },
@@ -463,8 +463,8 @@
             "player_id": "00-0040279",
             "name": "Ryan Fitzgerald",
             "preseason_rank": 34,
-            "actual_rank": 18,
-            "rank_error": -16,
+            "actual_rank": 17,
+            "rank_error": -17,
             "games": 11,
             "ppg": 8.4
           },
@@ -532,8 +532,8 @@
         "hit_rate_within_5": 0.438,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.396,
-          "market_rho": 0.354
+          "ours_rho": 0.404,
+          "market_rho": 0.36
         },
         "biggest_steals": [
           {
@@ -549,8 +549,8 @@
             "player_id": "GB_DST",
             "name": "GB D/ST",
             "preseason_rank": 28,
-            "actual_rank": 11,
-            "rank_error": -17,
+            "actual_rank": 10,
+            "rank_error": -18,
             "games": 11,
             "ppg": 6.8
           },
@@ -564,22 +564,22 @@
             "ppg": 9.0
           },
           {
-            "player_id": "KC_DST",
-            "name": "KC D/ST",
-            "preseason_rank": 17,
-            "actual_rank": 5,
-            "rank_error": -12,
-            "games": 11,
-            "ppg": 7.4
-          },
-          {
             "player_id": "NYG_DST",
             "name": "NYG D/ST",
             "preseason_rank": 26,
-            "actual_rank": 15,
-            "rank_error": -11,
+            "actual_rank": 14,
+            "rank_error": -12,
             "games": 11,
             "ppg": 6.3
+          },
+          {
+            "player_id": "KC_DST",
+            "name": "KC D/ST",
+            "preseason_rank": 17,
+            "actual_rank": 6,
+            "rank_error": -11,
+            "games": 12,
+            "ppg": 7.3
           }
         ],
         "biggest_busts": [
@@ -634,12 +634,12 @@
     "standard": {
       "QB": {
         "players_graded": 36,
-        "mean_abs_rank_error": 9.5,
-        "hit_rate_within_5": 0.278,
+        "mean_abs_rank_error": 9.6,
+        "hit_rate_within_5": 0.306,
         "vs_consensus": {
           "players": 36,
-          "ours_rho": 0.574,
-          "market_rho": 0.667
+          "ours_rho": 0.567,
+          "market_rho": 0.665
         },
         "biggest_steals": [
           {
@@ -682,8 +682,8 @@
             "player_id": "00-0036264",
             "name": "Jordan Love",
             "preseason_rank": 21,
-            "actual_rank": 7,
-            "rank_error": -14,
+            "actual_rank": 6,
+            "rank_error": -15,
             "games": 11,
             "ppg": 18.8
           }
@@ -711,10 +711,10 @@
             "player_id": "00-0026498",
             "name": "Matthew Stafford",
             "preseason_rank": 4,
-            "actual_rank": 21,
-            "rank_error": 17,
-            "games": 11,
-            "ppg": 15.1
+            "actual_rank": 22,
+            "rank_error": 18,
+            "games": 12,
+            "ppg": 14.7
           },
           {
             "player_id": "00-0032950",
@@ -738,12 +738,12 @@
       },
       "RB": {
         "players_graded": 44,
-        "mean_abs_rank_error": 12.9,
-        "hit_rate_within_5": 0.25,
+        "mean_abs_rank_error": 13.0,
+        "hit_rate_within_5": 0.227,
         "vs_consensus": {
           "players": 44,
-          "ours_rho": 0.463,
-          "market_rho": 0.671
+          "ours_rho": 0.457,
+          "market_rho": 0.666
         },
         "biggest_steals": [
           {
@@ -770,15 +770,15 @@
             "preseason_rank": 30,
             "actual_rank": 2,
             "rank_error": -28,
-            "games": 8,
-            "ppg": 21.3
+            "games": 9,
+            "ppg": 20.7
           },
           {
             "player_id": "00-0040236",
             "name": "Kyle Monangai",
             "preseason_rank": 36,
-            "actual_rank": 16,
-            "rank_error": -20,
+            "actual_rank": 15,
+            "rank_error": -21,
             "games": 6,
             "ppg": 11.8
           },
@@ -842,12 +842,12 @@
       },
       "WR": {
         "players_graded": 46,
-        "mean_abs_rank_error": 21.7,
+        "mean_abs_rank_error": 21.8,
         "hit_rate_within_5": 0.37,
         "vs_consensus": {
           "players": 46,
-          "ours_rho": 0.571,
-          "market_rho": 0.672
+          "ours_rho": 0.569,
+          "market_rho": 0.671
         },
         "biggest_steals": [
           {
@@ -872,8 +872,8 @@
             "player_id": "00-0036358",
             "name": "CeeDee Lamb",
             "preseason_rank": 18,
-            "actual_rank": 3,
-            "rank_error": -15,
+            "actual_rank": 2,
+            "rank_error": -16,
             "games": 12,
             "ppg": 14.8
           },
@@ -950,8 +950,8 @@
         "hit_rate_within_5": 0.2,
         "vs_consensus": {
           "players": 45,
-          "ours_rho": 0.543,
-          "market_rho": 0.764
+          "ours_rho": 0.546,
+          "market_rho": 0.766
         },
         "biggest_steals": [
           {
@@ -987,8 +987,8 @@
             "preseason_rank": 22,
             "actual_rank": 5,
             "rank_error": -17,
-            "games": 11,
-            "ppg": 8.7
+            "games": 12,
+            "ppg": 8.3
           },
           {
             "player_id": "00-0034829",
@@ -1014,9 +1014,9 @@
             "player_id": "00-0036244",
             "name": "Colby Parkinson",
             "preseason_rank": 8,
-            "actual_rank": 60,
-            "rank_error": 52,
-            "games": 9,
+            "actual_rank": 59,
+            "rank_error": 51,
+            "games": 10,
             "ppg": 2.1
           },
           {
@@ -1041,8 +1041,8 @@
             "player_id": "00-0037004",
             "name": "Hunter Long",
             "preseason_rank": 42,
-            "actual_rank": 85,
-            "rank_error": 43,
+            "actual_rank": 84,
+            "rank_error": 42,
             "games": 7,
             "ppg": 0.5
           }
@@ -1050,12 +1050,12 @@
       },
       "K": {
         "players_graded": 31,
-        "mean_abs_rank_error": 11.4,
-        "hit_rate_within_5": 0.258,
+        "mean_abs_rank_error": 11.3,
+        "hit_rate_within_5": 0.29,
         "vs_consensus": {
           "players": 30,
-          "ours_rho": 0.118,
-          "market_rho": 0.154
+          "ours_rho": 0.123,
+          "market_rho": 0.199
         },
         "biggest_steals": [
           {
@@ -1071,8 +1071,8 @@
             "player_id": "00-0038428",
             "name": "Andre Szmyt",
             "preseason_rank": 36,
-            "actual_rank": 16,
-            "rank_error": -20,
+            "actual_rank": 15,
+            "rank_error": -21,
             "games": 11,
             "ppg": 8.8
           },
@@ -1089,8 +1089,8 @@
             "player_id": "00-0040279",
             "name": "Ryan Fitzgerald",
             "preseason_rank": 34,
-            "actual_rank": 18,
-            "rank_error": -16,
+            "actual_rank": 17,
+            "rank_error": -17,
             "games": 11,
             "ppg": 8.4
           },
@@ -1158,8 +1158,8 @@
         "hit_rate_within_5": 0.438,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.396,
-          "market_rho": 0.354
+          "ours_rho": 0.404,
+          "market_rho": 0.36
         },
         "biggest_steals": [
           {
@@ -1175,8 +1175,8 @@
             "player_id": "GB_DST",
             "name": "GB D/ST",
             "preseason_rank": 28,
-            "actual_rank": 11,
-            "rank_error": -17,
+            "actual_rank": 10,
+            "rank_error": -18,
             "games": 11,
             "ppg": 6.8
           },
@@ -1190,22 +1190,22 @@
             "ppg": 9.0
           },
           {
-            "player_id": "KC_DST",
-            "name": "KC D/ST",
-            "preseason_rank": 17,
-            "actual_rank": 5,
-            "rank_error": -12,
-            "games": 11,
-            "ppg": 7.4
-          },
-          {
             "player_id": "NYG_DST",
             "name": "NYG D/ST",
             "preseason_rank": 26,
-            "actual_rank": 15,
-            "rank_error": -11,
+            "actual_rank": 14,
+            "rank_error": -12,
             "games": 11,
             "ppg": 6.3
+          },
+          {
+            "player_id": "KC_DST",
+            "name": "KC D/ST",
+            "preseason_rank": 17,
+            "actual_rank": 6,
+            "rank_error": -11,
+            "games": 12,
+            "ppg": 7.3
           }
         ],
         "biggest_busts": [
