@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-07T00:11:30.463470+00:00"
+  "generated_at": "2026-12-07T08:06:02.395052+00:00"
  },
  "season": 2026,
  "week": 13,
@@ -8,21 +8,6 @@
  "live": true,
  "rule_mph": 10,
  "spots": [
-  {
-   "game_id": "2026_13_HOU_PIT",
-   "week": 13,
-   "gameday": "2026-12-06",
-   "gametime": "20:20",
-   "weekday": "Sunday",
-   "kickoff_utc": "2026-12-07T01:20:00+00:00",
-   "away_team": "HOU",
-   "home_team": "PIT",
-   "forecast_mph": 15.6,
-   "gust_mph": 39.8,
-   "total": 36.5,
-   "spot": true,
-   "locked_at": "2026-12-07T00:11:30.463470+00:00"
-  },
   {
    "game_id": "2026_13_DAL_SEA",
    "week": 13,
@@ -32,20 +17,30 @@
    "kickoff_utc": "2026-12-08T01:15:00+00:00",
    "away_team": "DAL",
    "home_team": "SEA",
-   "forecast_mph": 11.8,
-   "gust_mph": 30.9,
+   "forecast_mph": 12.8,
+   "gust_mph": 33.6,
    "total": 51.5,
    "spot": true,
-   "locked_at": "2026-12-07T00:11:30.463470+00:00"
+   "locked_at": "2026-12-07T08:06:02.395052+00:00"
   }
  ],
  "outdoor_games": 9,
  "record": {
-  "under": 9,
+  "under": 10,
   "over": 3,
   "push": 0
  },
  "past": [
+  {
+   "game_id": "2026_13_HOU_PIT",
+   "week": 13,
+   "away_team": "HOU",
+   "home_team": "PIT",
+   "forecast_mph": 15.6,
+   "total": 36.5,
+   "final": 23,
+   "result": "under"
+  },
   {
    "game_id": "2026_13_CIN_CLE",
    "week": 13,
