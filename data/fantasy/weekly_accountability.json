@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-08T03:27:14.195275+00:00"
+  "generated_at": "2026-12-08T10:51:39.691923+00:00"
  },
  "available": true,
  "season": 2026,
@@ -1335,8 +1335,53 @@
    "week": 13,
    "start_score_version": "v2",
    "by_format": {
-    "ppr": {},
-    "standard": {}
+    "ppr": {
+     "RB": {
+      "players": 12,
+      "start_score": 0.82,
+      "recent_ppg": 0.72,
+      "start_score_rho": 0.49,
+      "recent_ppg_rho": 0.483,
+      "market": 0.66,
+      "market_rho": 0.126
+     },
+     "WR": {
+      "players": 15,
+      "start_score": 0.913,
+      "recent_ppg": 0.928,
+      "start_score_rho": 0.543,
+      "recent_ppg_rho": 0.707,
+      "market": 0.928,
+      "market_rho": 0.704
+     }
+    },
+    "standard": {
+     "RB": {
+      "players": 12,
+      "start_score": 0.824,
+      "recent_ppg": 0.725,
+      "start_score_rho": 0.497,
+      "recent_ppg_rho": 0.497,
+      "market": 0.667,
+      "market_rho": 0.168
+     },
+     "WR": {
+      "players": 15,
+      "start_score": 0.928,
+      "recent_ppg": 0.928,
+      "start_score_rho": 0.55,
+      "recent_ppg_rho": 0.693,
+      "market": 0.942,
+      "market_rho": 0.718
+     }
+    }
+   },
+   "streaming": {
+    "pick": "DAL",
+    "points": -3.0,
+    "fp_pick": "DAL",
+    "fp_points": -3.0,
+    "pool_average": -3.0
    }
   }
  ],
@@ -1352,22 +1397,22 @@
     "weeks": 11
    },
    "RB": {
-    "start_score": 0.67,
-    "recent_ppg": 0.642,
-    "market": 0.751,
-    "start_score_rho": 0.454,
-    "recent_ppg_rho": 0.401,
-    "market_rho": 0.656,
-    "weeks": 11
+    "start_score": 0.682,
+    "recent_ppg": 0.648,
+    "market": 0.743,
+    "start_score_rho": 0.457,
+    "recent_ppg_rho": 0.408,
+    "market_rho": 0.612,
+    "weeks": 12
    },
    "WR": {
-    "start_score": 0.665,
-    "recent_ppg": 0.627,
-    "market": 0.718,
-    "start_score_rho": 0.425,
-    "recent_ppg_rho": 0.337,
-    "market_rho": 0.571,
-    "weeks": 11
+    "start_score": 0.685,
+    "recent_ppg": 0.652,
+    "market": 0.735,
+    "start_score_rho": 0.435,
+    "recent_ppg_rho": 0.367,
+    "market_rho": 0.582,
+    "weeks": 12
    },
    "TE": {
     "start_score": 0.568,
@@ -1408,22 +1453,22 @@
     "weeks": 11
    },
    "RB": {
-    "start_score": 0.656,
-    "recent_ppg": 0.633,
-    "market": 0.753,
-    "start_score_rho": 0.413,
-    "recent_ppg_rho": 0.372,
-    "market_rho": 0.661,
-    "weeks": 11
+    "start_score": 0.67,
+    "recent_ppg": 0.641,
+    "market": 0.746,
+    "start_score_rho": 0.42,
+    "recent_ppg_rho": 0.382,
+    "market_rho": 0.62,
+    "weeks": 12
    },
    "WR": {
-    "start_score": 0.651,
-    "recent_ppg": 0.609,
-    "market": 0.721,
-    "start_score_rho": 0.378,
-    "recent_ppg_rho": 0.283,
-    "market_rho": 0.571,
-    "weeks": 11
+    "start_score": 0.674,
+    "recent_ppg": 0.636,
+    "market": 0.739,
+    "start_score_rho": 0.392,
+    "recent_ppg_rho": 0.317,
+    "market_rho": 0.584,
+    "weeks": 12
    },
    "TE": {
     "start_score": 0.559,
@@ -1597,22 +1642,22 @@
      "weeks": 4
     },
     "RB": {
-     "start_score": 0.725,
-     "recent_ppg": 0.638,
-     "market": 0.78,
-     "start_score_rho": 0.577,
-     "recent_ppg_rho": 0.387,
-     "market_rho": 0.71,
-     "weeks": 4
+     "start_score": 0.744,
+     "recent_ppg": 0.654,
+     "market": 0.756,
+     "start_score_rho": 0.559,
+     "recent_ppg_rho": 0.406,
+     "market_rho": 0.593,
+     "weeks": 5
     },
     "WR": {
-     "start_score": 0.748,
-     "recent_ppg": 0.615,
-     "market": 0.745,
-     "start_score_rho": 0.628,
-     "recent_ppg_rho": 0.298,
-     "market_rho": 0.629,
-     "weeks": 4
+     "start_score": 0.781,
+     "recent_ppg": 0.678,
+     "market": 0.781,
+     "start_score_rho": 0.611,
+     "recent_ppg_rho": 0.38,
+     "market_rho": 0.644,
+     "weeks": 5
     },
     "TE": {
      "start_score": 0.646,
@@ -1653,22 +1698,22 @@
      "weeks": 4
     },
     "RB": {
-     "start_score": 0.695,
-     "recent_ppg": 0.613,
-     "market": 0.766,
-     "start_score_rho": 0.513,
-     "recent_ppg_rho": 0.325,
-     "market_rho": 0.678,
-     "weeks": 4
+     "start_score": 0.721,
+     "recent_ppg": 0.635,
+     "market": 0.746,
+     "start_score_rho": 0.51,
+     "recent_ppg_rho": 0.359,
+     "market_rho": 0.576,
+     "weeks": 5
     },
     "WR": {
-     "start_score": 0.74,
-     "recent_ppg": 0.588,
-     "market": 0.738,
-     "start_score_rho": 0.599,
-     "recent_ppg_rho": 0.226,
-     "market_rho": 0.607,
-     "weeks": 4
+     "start_score": 0.778,
+     "recent_ppg": 0.656,
+     "market": 0.779,
+     "start_score_rho": 0.589,
+     "recent_ppg_rho": 0.319,
+     "market_rho": 0.629,
+     "weeks": 5
     },
     "TE": {
      "start_score": 0.641,

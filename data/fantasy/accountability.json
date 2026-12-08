@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-08T03:27:14.195275+00:00"
+    "generated_at": "2026-12-08T10:51:39.691923+00:00"
   },
   "available": true,
   "season": 2026,
@@ -8,12 +8,638 @@
     "ppr": {
       "QB": {
         "players_graded": 36,
-        "mean_abs_rank_error": 10.0,
+        "mean_abs_rank_error": 9.9,
         "hit_rate_within_5": 0.361,
         "vs_consensus": {
           "players": 36,
-          "ours_rho": 0.552,
-          "market_rho": 0.645
+          "ours_rho": 0.554,
+          "market_rho": 0.647
+        },
+        "biggest_steals": [
+          {
+            "player_id": "00-0029604",
+            "name": "Kirk Cousins",
+            "preseason_rank": 39,
+            "actual_rank": 13,
+            "rank_error": -26,
+            "games": 13,
+            "ppg": 17.4
+          },
+          {
+            "player_id": "00-0040676",
+            "name": "Cam Ward",
+            "preseason_rank": 37,
+            "actual_rank": 16,
+            "rank_error": -21,
+            "games": 12,
+            "ppg": 16.4
+          },
+          {
+            "player_id": "00-0039163",
+            "name": "C.J. Stroud",
+            "preseason_rank": 24,
+            "actual_rank": 5,
+            "rank_error": -19,
+            "games": 12,
+            "ppg": 20.4
+          },
+          {
+            "player_id": "00-0036264",
+            "name": "Jordan Love",
+            "preseason_rank": 21,
+            "actual_rank": 6,
+            "rank_error": -15,
+            "games": 12,
+            "ppg": 19.2
+          },
+          {
+            "player_id": "00-0035993",
+            "name": "Tyler Huntley",
+            "preseason_rank": 49,
+            "actual_rank": 35,
+            "rank_error": -14,
+            "games": 5,
+            "ppg": 11.3
+          }
+        ],
+        "biggest_busts": [
+          {
+            "player_id": "00-0035710",
+            "name": "Daniel Jones",
+            "preseason_rank": 14,
+            "actual_rank": 40,
+            "rank_error": 26,
+            "games": 11,
+            "ppg": 8.8
+          },
+          {
+            "player_id": "00-0026498",
+            "name": "Matthew Stafford",
+            "preseason_rank": 4,
+            "actual_rank": 23,
+            "rank_error": 19,
+            "games": 12,
+            "ppg": 14.7
+          },
+          {
+            "player_id": "00-0032950",
+            "name": "Carson Wentz",
+            "preseason_rank": 25,
+            "actual_rank": 43,
+            "rank_error": 18,
+            "games": 4,
+            "ppg": 6.0
+          },
+          {
+            "player_id": "00-0039732",
+            "name": "Bo Nix",
+            "preseason_rank": 7,
+            "actual_rank": 25,
+            "rank_error": 18,
+            "games": 12,
+            "ppg": 14.2
+          },
+          {
+            "player_id": "00-0036355",
+            "name": "Justin Herbert",
+            "preseason_rank": 20,
+            "actual_rank": 33,
+            "rank_error": 13,
+            "games": 11,
+            "ppg": 11.7
+          }
+        ]
+      },
+      "RB": {
+        "players_graded": 45,
+        "mean_abs_rank_error": 12.1,
+        "hit_rate_within_5": 0.422,
+        "vs_consensus": {
+          "players": 45,
+          "ours_rho": 0.586,
+          "market_rho": 0.691
+        },
+        "biggest_steals": [
+          {
+            "player_id": "00-0036555",
+            "name": "Chuba Hubbard",
+            "preseason_rank": 41,
+            "actual_rank": 4,
+            "rank_error": -37,
+            "games": 12,
+            "ppg": 22.0
+          },
+          {
+            "player_id": "00-0038134",
+            "name": "Kenneth Walker III",
+            "preseason_rank": 28,
+            "actual_rank": 2,
+            "rank_error": -26,
+            "games": 9,
+            "ppg": 23.9
+          },
+          {
+            "player_id": "00-0039361",
+            "name": "Bucky Irving",
+            "preseason_rank": 24,
+            "actual_rank": 6,
+            "rank_error": -18,
+            "games": 12,
+            "ppg": 19.1
+          },
+          {
+            "player_id": "00-0039738",
+            "name": "Blake Corum",
+            "preseason_rank": 32,
+            "actual_rank": 20,
+            "rank_error": -12,
+            "games": 12,
+            "ppg": 13.1
+          },
+          {
+            "player_id": "00-0040122",
+            "name": "Ashton Jeanty",
+            "preseason_rank": 23,
+            "actual_rank": 12,
+            "rank_error": -11,
+            "games": 12,
+            "ppg": 16.0
+          }
+        ],
+        "biggest_busts": [
+          {
+            "player_id": "00-0039384",
+            "name": "Tyrone Tracy Jr.",
+            "preseason_rank": 25,
+            "actual_rank": 65,
+            "rank_error": 40,
+            "games": 7,
+            "ppg": 4.6
+          },
+          {
+            "player_id": "00-0040734",
+            "name": "TreVeyon Henderson",
+            "preseason_rank": 19,
+            "actual_rank": 59,
+            "rank_error": 40,
+            "games": 6,
+            "ppg": 5.6
+          },
+          {
+            "player_id": "00-0036919",
+            "name": "Kenny Gainwell",
+            "preseason_rank": 16,
+            "actual_rank": 48,
+            "rank_error": 32,
+            "games": 11,
+            "ppg": 7.3
+          },
+          {
+            "player_id": "00-0036973",
+            "name": "Travis Etienne",
+            "preseason_rank": 11,
+            "actual_rank": 36,
+            "rank_error": 25,
+            "games": 7,
+            "ppg": 10.0
+          },
+          {
+            "player_id": "00-0036158",
+            "name": "J.K. Dobbins",
+            "preseason_rank": 29,
+            "actual_rank": 53,
+            "rank_error": 24,
+            "games": 10,
+            "ppg": 6.2
+          }
+        ]
+      },
+      "WR": {
+        "players_graded": 46,
+        "mean_abs_rank_error": 19.1,
+        "hit_rate_within_5": 0.348,
+        "vs_consensus": {
+          "players": 46,
+          "ours_rho": 0.549,
+          "market_rho": 0.68
+        },
+        "biggest_steals": [
+          {
+            "player_id": "00-0036912",
+            "name": "DeVonta Smith",
+            "preseason_rank": 37,
+            "actual_rank": 4,
+            "rank_error": -33,
+            "games": 7,
+            "ppg": 19.6
+          },
+          {
+            "player_id": "00-0035719",
+            "name": "Deebo Samuel Sr.",
+            "preseason_rank": 49,
+            "actual_rank": 23,
+            "rank_error": -26,
+            "games": 8,
+            "ppg": 13.9
+          },
+          {
+            "player_id": "00-0036322",
+            "name": "Justin Jefferson",
+            "preseason_rank": 35,
+            "actual_rank": 11,
+            "rank_error": -24,
+            "games": 11,
+            "ppg": 16.5
+          },
+          {
+            "player_id": "00-0034827",
+            "name": "DJ Moore",
+            "preseason_rank": 48,
+            "actual_rank": 33,
+            "rank_error": -15,
+            "games": 10,
+            "ppg": 11.3
+          },
+          {
+            "player_id": "00-0040124",
+            "name": "Tetairoa McMillan",
+            "preseason_rank": 28,
+            "actual_rank": 17,
+            "rank_error": -11,
+            "games": 12,
+            "ppg": 15.5
+          }
+        ],
+        "biggest_busts": [
+          {
+            "player_id": "00-0036259",
+            "name": "Jauan Jennings",
+            "preseason_rank": 21,
+            "actual_rank": 139,
+            "rank_error": 118,
+            "games": 8,
+            "ppg": 2.3
+          },
+          {
+            "player_id": "00-0035676",
+            "name": "A.J. Brown",
+            "preseason_rank": 6,
+            "actual_rank": 88,
+            "rank_error": 82,
+            "games": 4,
+            "ppg": 6.0
+          },
+          {
+            "player_id": "00-0034348",
+            "name": "Courtland Sutton",
+            "preseason_rank": 19,
+            "actual_rank": 89,
+            "rank_error": 70,
+            "games": 11,
+            "ppg": 5.9
+          },
+          {
+            "player_id": "00-0038544",
+            "name": "Quentin Johnston",
+            "preseason_rank": 33,
+            "actual_rank": 94,
+            "rank_error": 61,
+            "games": 11,
+            "ppg": 5.1
+          },
+          {
+            "player_id": "00-0039893",
+            "name": "Brian Thomas Jr.",
+            "preseason_rank": 44,
+            "actual_rank": 103,
+            "rank_error": 59,
+            "games": 11,
+            "ppg": 4.6
+          }
+        ]
+      },
+      "TE": {
+        "players_graded": 45,
+        "mean_abs_rank_error": 13.9,
+        "hit_rate_within_5": 0.222,
+        "vs_consensus": {
+          "players": 45,
+          "ours_rho": 0.539,
+          "market_rho": 0.759
+        },
+        "biggest_steals": [
+          {
+            "player_id": "00-0037838",
+            "name": "Isaiah Likely",
+            "preseason_rank": 42,
+            "actual_rank": 3,
+            "rank_error": -39,
+            "games": 12,
+            "ppg": 15.3
+          },
+          {
+            "player_id": "00-0039066",
+            "name": "Michael Mayer",
+            "preseason_rank": 46,
+            "actual_rank": 14,
+            "rank_error": -32,
+            "games": 12,
+            "ppg": 8.8
+          },
+          {
+            "player_id": "00-0036894",
+            "name": "Pat Freiermuth",
+            "preseason_rank": 35,
+            "actual_rank": 11,
+            "rank_error": -24,
+            "games": 12,
+            "ppg": 9.5
+          },
+          {
+            "player_id": "00-0035229",
+            "name": "T.J. Hockenson",
+            "preseason_rank": 25,
+            "actual_rank": 7,
+            "rank_error": -18,
+            "games": 11,
+            "ppg": 11.5
+          },
+          {
+            "player_id": "00-0034829",
+            "name": "Mike Gesicki",
+            "preseason_rank": 27,
+            "actual_rank": 12,
+            "rank_error": -15,
+            "games": 11,
+            "ppg": 9.0
+          }
+        ],
+        "biggest_busts": [
+          {
+            "player_id": "00-0030061",
+            "name": "Zach Ertz",
+            "preseason_rank": 20,
+            "actual_rank": 81,
+            "rank_error": 61,
+            "games": 4,
+            "ppg": 1.3
+          },
+          {
+            "player_id": "00-0035689",
+            "name": "Dawson Knox",
+            "preseason_rank": 23,
+            "actual_rank": 66,
+            "rank_error": 43,
+            "games": 12,
+            "ppg": 3.1
+          },
+          {
+            "player_id": "00-0037004",
+            "name": "Hunter Long",
+            "preseason_rank": 45,
+            "actual_rank": 85,
+            "rank_error": 40,
+            "games": 8,
+            "ppg": 1.2
+          },
+          {
+            "player_id": "00-0039847",
+            "name": "Theo Johnson",
+            "preseason_rank": 29,
+            "actual_rank": 61,
+            "rank_error": 32,
+            "games": 6,
+            "ppg": 3.3
+          },
+          {
+            "player_id": "00-0036244",
+            "name": "Colby Parkinson",
+            "preseason_rank": 10,
+            "actual_rank": 40,
+            "rank_error": 30,
+            "games": 10,
+            "ppg": 4.8
+          }
+        ]
+      },
+      "K": {
+        "players_graded": 32,
+        "mean_abs_rank_error": 11.3,
+        "hit_rate_within_5": 0.281,
+        "vs_consensus": {
+          "players": 31,
+          "ours_rho": 0.198,
+          "market_rho": 0.342
+        },
+        "biggest_steals": [
+          {
+            "player_id": "00-0035269",
+            "name": "Matt Gay",
+            "preseason_rank": 37,
+            "actual_rank": 8,
+            "rank_error": -29,
+            "games": 12,
+            "ppg": 9.6
+          },
+          {
+            "player_id": "00-0038428",
+            "name": "Andre Szmyt",
+            "preseason_rank": 36,
+            "actual_rank": 14,
+            "rank_error": -22,
+            "games": 12,
+            "ppg": 8.8
+          },
+          {
+            "player_id": "00-0031136",
+            "name": "Chris Boswell",
+            "preseason_rank": 27,
+            "actual_rank": 9,
+            "rank_error": -18,
+            "games": 12,
+            "ppg": 9.3
+          },
+          {
+            "player_id": "00-0035192",
+            "name": "Joey Slye",
+            "preseason_rank": 32,
+            "actual_rank": 20,
+            "rank_error": -12,
+            "games": 12,
+            "ppg": 8.3
+          },
+          {
+            "player_id": "00-0038567",
+            "name": "Chad Ryland",
+            "preseason_rank": 28,
+            "actual_rank": 17,
+            "rank_error": -11,
+            "games": 13,
+            "ppg": 8.7
+          }
+        ],
+        "biggest_busts": [
+          {
+            "player_id": "00-0033862",
+            "name": "Zane Gonzalez",
+            "preseason_rank": 6,
+            "actual_rank": 32,
+            "rank_error": 26,
+            "games": 4,
+            "ppg": 6.5
+          },
+          {
+            "player_id": "00-0039498",
+            "name": "Harrison Mevis",
+            "preseason_rank": 11,
+            "actual_rank": 35,
+            "rank_error": 24,
+            "games": 5,
+            "ppg": 5.8
+          },
+          {
+            "player_id": "00-0031492",
+            "name": "Jason Myers",
+            "preseason_rank": 2,
+            "actual_rank": 23,
+            "rank_error": 21,
+            "games": 12,
+            "ppg": 8.1
+          },
+          {
+            "player_id": "00-0040200",
+            "name": "Andy Borregales",
+            "preseason_rank": 9,
+            "actual_rank": 29,
+            "rank_error": 20,
+            "games": 12,
+            "ppg": 6.8
+          },
+          {
+            "player_id": "00-0034173",
+            "name": "Eddy Pineiro",
+            "preseason_rank": 13,
+            "actual_rank": 31,
+            "rank_error": 18,
+            "games": 12,
+            "ppg": 6.6
+          }
+        ]
+      },
+      "DST": {
+        "players_graded": 32,
+        "mean_abs_rank_error": 7.9,
+        "hit_rate_within_5": 0.438,
+        "vs_consensus": {
+          "players": 31,
+          "ours_rho": 0.447,
+          "market_rho": 0.418
+        },
+        "biggest_steals": [
+          {
+            "player_id": "GB_DST",
+            "name": "GB D/ST",
+            "preseason_rank": 28,
+            "actual_rank": 9,
+            "rank_error": -19,
+            "games": 12,
+            "ppg": 7.2
+          },
+          {
+            "player_id": "SF_DST",
+            "name": "SF D/ST",
+            "preseason_rank": 23,
+            "actual_rank": 7,
+            "rank_error": -16,
+            "games": 12,
+            "ppg": 7.3
+          },
+          {
+            "player_id": "PIT_DST",
+            "name": "PIT D/ST",
+            "preseason_rank": 16,
+            "actual_rank": 2,
+            "rank_error": -14,
+            "games": 12,
+            "ppg": 8.8
+          },
+          {
+            "player_id": "NYJ_DST",
+            "name": "NYJ D/ST",
+            "preseason_rank": 32,
+            "actual_rank": 20,
+            "rank_error": -12,
+            "games": 12,
+            "ppg": 5.3
+          },
+          {
+            "player_id": "TB_DST",
+            "name": "TB D/ST",
+            "preseason_rank": 15,
+            "actual_rank": 5,
+            "rank_error": -10,
+            "games": 12,
+            "ppg": 7.5
+          }
+        ],
+        "biggest_busts": [
+          {
+            "player_id": "PHI_DST",
+            "name": "PHI D/ST",
+            "preseason_rank": 4,
+            "actual_rank": 24,
+            "rank_error": 20,
+            "games": 12,
+            "ppg": 4.2
+          },
+          {
+            "player_id": "ATL_DST",
+            "name": "ATL D/ST",
+            "preseason_rank": 12,
+            "actual_rank": 28,
+            "rank_error": 16,
+            "games": 12,
+            "ppg": 3.5
+          },
+          {
+            "player_id": "LAC_DST",
+            "name": "LAC D/ST",
+            "preseason_rank": 13,
+            "actual_rank": 27,
+            "rank_error": 14,
+            "games": 12,
+            "ppg": 3.8
+          },
+          {
+            "player_id": "NO_DST",
+            "name": "NO D/ST",
+            "preseason_rank": 9,
+            "actual_rank": 23,
+            "rank_error": 14,
+            "games": 12,
+            "ppg": 4.2
+          },
+          {
+            "player_id": "NE_DST",
+            "name": "NE D/ST",
+            "preseason_rank": 11,
+            "actual_rank": 21,
+            "rank_error": 10,
+            "games": 12,
+            "ppg": 5.2
+          }
+        ]
+      }
+    },
+    "standard": {
+      "QB": {
+        "players_graded": 36,
+        "mean_abs_rank_error": 9.9,
+        "hit_rate_within_5": 0.361,
+        "vs_consensus": {
+          "players": 36,
+          "ours_rho": 0.554,
+          "market_rho": 0.647
         },
         "biggest_steals": [
           {
@@ -113,637 +739,11 @@
       "RB": {
         "players_graded": 45,
         "mean_abs_rank_error": 12.5,
-        "hit_rate_within_5": 0.356,
+        "hit_rate_within_5": 0.333,
         "vs_consensus": {
           "players": 45,
-          "ours_rho": 0.575,
-          "market_rho": 0.71
-        },
-        "biggest_steals": [
-          {
-            "player_id": "00-0036555",
-            "name": "Chuba Hubbard",
-            "preseason_rank": 41,
-            "actual_rank": 4,
-            "rank_error": -37,
-            "games": 12,
-            "ppg": 22.0
-          },
-          {
-            "player_id": "00-0038134",
-            "name": "Kenneth Walker III",
-            "preseason_rank": 28,
-            "actual_rank": 2,
-            "rank_error": -26,
-            "games": 9,
-            "ppg": 23.9
-          },
-          {
-            "player_id": "00-0039361",
-            "name": "Bucky Irving",
-            "preseason_rank": 24,
-            "actual_rank": 6,
-            "rank_error": -18,
-            "games": 12,
-            "ppg": 19.1
-          },
-          {
-            "player_id": "00-0039738",
-            "name": "Blake Corum",
-            "preseason_rank": 32,
-            "actual_rank": 20,
-            "rank_error": -12,
-            "games": 12,
-            "ppg": 13.1
-          },
-          {
-            "player_id": "00-0040242",
-            "name": "Jacory Croskey-Merritt",
-            "preseason_rank": 42,
-            "actual_rank": 30,
-            "rank_error": -12,
-            "games": 8,
-            "ppg": 11.0
-          }
-        ],
-        "biggest_busts": [
-          {
-            "player_id": "00-0039384",
-            "name": "Tyrone Tracy Jr.",
-            "preseason_rank": 25,
-            "actual_rank": 65,
-            "rank_error": 40,
-            "games": 7,
-            "ppg": 4.6
-          },
-          {
-            "player_id": "00-0040734",
-            "name": "TreVeyon Henderson",
-            "preseason_rank": 19,
-            "actual_rank": 59,
-            "rank_error": 40,
-            "games": 6,
-            "ppg": 5.6
-          },
-          {
-            "player_id": "00-0036919",
-            "name": "Kenny Gainwell",
-            "preseason_rank": 16,
-            "actual_rank": 48,
-            "rank_error": 32,
-            "games": 11,
-            "ppg": 7.3
-          },
-          {
-            "player_id": "00-0036158",
-            "name": "J.K. Dobbins",
-            "preseason_rank": 29,
-            "actual_rank": 54,
-            "rank_error": 25,
-            "games": 10,
-            "ppg": 6.2
-          },
-          {
-            "player_id": "00-0036973",
-            "name": "Travis Etienne",
-            "preseason_rank": 11,
-            "actual_rank": 35,
-            "rank_error": 24,
-            "games": 7,
-            "ppg": 10.0
-          }
-        ]
-      },
-      "WR": {
-        "players_graded": 46,
-        "mean_abs_rank_error": 19.1,
-        "hit_rate_within_5": 0.348,
-        "vs_consensus": {
-          "players": 46,
-          "ours_rho": 0.551,
-          "market_rho": 0.679
-        },
-        "biggest_steals": [
-          {
-            "player_id": "00-0036912",
-            "name": "DeVonta Smith",
-            "preseason_rank": 37,
-            "actual_rank": 4,
-            "rank_error": -33,
-            "games": 7,
-            "ppg": 19.6
-          },
-          {
-            "player_id": "00-0035719",
-            "name": "Deebo Samuel Sr.",
-            "preseason_rank": 49,
-            "actual_rank": 23,
-            "rank_error": -26,
-            "games": 8,
-            "ppg": 13.9
-          },
-          {
-            "player_id": "00-0036322",
-            "name": "Justin Jefferson",
-            "preseason_rank": 35,
-            "actual_rank": 12,
-            "rank_error": -23,
-            "games": 11,
-            "ppg": 16.5
-          },
-          {
-            "player_id": "00-0034827",
-            "name": "DJ Moore",
-            "preseason_rank": 48,
-            "actual_rank": 33,
-            "rank_error": -15,
-            "games": 10,
-            "ppg": 11.3
-          },
-          {
-            "player_id": "00-0040124",
-            "name": "Tetairoa McMillan",
-            "preseason_rank": 28,
-            "actual_rank": 17,
-            "rank_error": -11,
-            "games": 12,
-            "ppg": 15.5
-          }
-        ],
-        "biggest_busts": [
-          {
-            "player_id": "00-0036259",
-            "name": "Jauan Jennings",
-            "preseason_rank": 21,
-            "actual_rank": 139,
-            "rank_error": 118,
-            "games": 8,
-            "ppg": 2.3
-          },
-          {
-            "player_id": "00-0035676",
-            "name": "A.J. Brown",
-            "preseason_rank": 6,
-            "actual_rank": 88,
-            "rank_error": 82,
-            "games": 4,
-            "ppg": 6.0
-          },
-          {
-            "player_id": "00-0034348",
-            "name": "Courtland Sutton",
-            "preseason_rank": 19,
-            "actual_rank": 89,
-            "rank_error": 70,
-            "games": 11,
-            "ppg": 5.9
-          },
-          {
-            "player_id": "00-0038544",
-            "name": "Quentin Johnston",
-            "preseason_rank": 33,
-            "actual_rank": 94,
-            "rank_error": 61,
-            "games": 11,
-            "ppg": 5.1
-          },
-          {
-            "player_id": "00-0039893",
-            "name": "Brian Thomas Jr.",
-            "preseason_rank": 44,
-            "actual_rank": 103,
-            "rank_error": 59,
-            "games": 11,
-            "ppg": 4.6
-          }
-        ]
-      },
-      "TE": {
-        "players_graded": 45,
-        "mean_abs_rank_error": 14.1,
-        "hit_rate_within_5": 0.222,
-        "vs_consensus": {
-          "players": 45,
-          "ours_rho": 0.533,
-          "market_rho": 0.758
-        },
-        "biggest_steals": [
-          {
-            "player_id": "00-0037838",
-            "name": "Isaiah Likely",
-            "preseason_rank": 42,
-            "actual_rank": 3,
-            "rank_error": -39,
-            "games": 12,
-            "ppg": 15.3
-          },
-          {
-            "player_id": "00-0039066",
-            "name": "Michael Mayer",
-            "preseason_rank": 46,
-            "actual_rank": 14,
-            "rank_error": -32,
-            "games": 12,
-            "ppg": 8.8
-          },
-          {
-            "player_id": "00-0036894",
-            "name": "Pat Freiermuth",
-            "preseason_rank": 35,
-            "actual_rank": 11,
-            "rank_error": -24,
-            "games": 12,
-            "ppg": 9.5
-          },
-          {
-            "player_id": "00-0035229",
-            "name": "T.J. Hockenson",
-            "preseason_rank": 25,
-            "actual_rank": 7,
-            "rank_error": -18,
-            "games": 11,
-            "ppg": 11.5
-          },
-          {
-            "player_id": "00-0034829",
-            "name": "Mike Gesicki",
-            "preseason_rank": 27,
-            "actual_rank": 12,
-            "rank_error": -15,
-            "games": 11,
-            "ppg": 9.0
-          }
-        ],
-        "biggest_busts": [
-          {
-            "player_id": "00-0030061",
-            "name": "Zach Ertz",
-            "preseason_rank": 20,
-            "actual_rank": 81,
-            "rank_error": 61,
-            "games": 4,
-            "ppg": 1.3
-          },
-          {
-            "player_id": "00-0035689",
-            "name": "Dawson Knox",
-            "preseason_rank": 23,
-            "actual_rank": 66,
-            "rank_error": 43,
-            "games": 12,
-            "ppg": 3.1
-          },
-          {
-            "player_id": "00-0037004",
-            "name": "Hunter Long",
-            "preseason_rank": 45,
-            "actual_rank": 85,
-            "rank_error": 40,
-            "games": 8,
-            "ppg": 1.2
-          },
-          {
-            "player_id": "00-0039847",
-            "name": "Theo Johnson",
-            "preseason_rank": 29,
-            "actual_rank": 61,
-            "rank_error": 32,
-            "games": 6,
-            "ppg": 3.3
-          },
-          {
-            "player_id": "00-0036244",
-            "name": "Colby Parkinson",
-            "preseason_rank": 10,
-            "actual_rank": 40,
-            "rank_error": 30,
-            "games": 10,
-            "ppg": 4.8
-          }
-        ]
-      },
-      "K": {
-        "players_graded": 32,
-        "mean_abs_rank_error": 11.2,
-        "hit_rate_within_5": 0.281,
-        "vs_consensus": {
-          "players": 31,
-          "ours_rho": 0.192,
-          "market_rho": 0.338
-        },
-        "biggest_steals": [
-          {
-            "player_id": "00-0035269",
-            "name": "Matt Gay",
-            "preseason_rank": 37,
-            "actual_rank": 8,
-            "rank_error": -29,
-            "games": 12,
-            "ppg": 9.6
-          },
-          {
-            "player_id": "00-0038428",
-            "name": "Andre Szmyt",
-            "preseason_rank": 36,
-            "actual_rank": 14,
-            "rank_error": -22,
-            "games": 12,
-            "ppg": 8.8
-          },
-          {
-            "player_id": "00-0031136",
-            "name": "Chris Boswell",
-            "preseason_rank": 27,
-            "actual_rank": 10,
-            "rank_error": -17,
-            "games": 12,
-            "ppg": 9.3
-          },
-          {
-            "player_id": "00-0035192",
-            "name": "Joey Slye",
-            "preseason_rank": 32,
-            "actual_rank": 19,
-            "rank_error": -13,
-            "games": 12,
-            "ppg": 8.3
-          },
-          {
-            "player_id": "00-0038567",
-            "name": "Chad Ryland",
-            "preseason_rank": 28,
-            "actual_rank": 17,
-            "rank_error": -11,
-            "games": 13,
-            "ppg": 8.7
-          }
-        ],
-        "biggest_busts": [
-          {
-            "player_id": "00-0033862",
-            "name": "Zane Gonzalez",
-            "preseason_rank": 6,
-            "actual_rank": 32,
-            "rank_error": 26,
-            "games": 4,
-            "ppg": 6.5
-          },
-          {
-            "player_id": "00-0039498",
-            "name": "Harrison Mevis",
-            "preseason_rank": 11,
-            "actual_rank": 35,
-            "rank_error": 24,
-            "games": 5,
-            "ppg": 5.8
-          },
-          {
-            "player_id": "00-0031492",
-            "name": "Jason Myers",
-            "preseason_rank": 2,
-            "actual_rank": 26,
-            "rank_error": 24,
-            "games": 11,
-            "ppg": 7.6
-          },
-          {
-            "player_id": "00-0040200",
-            "name": "Andy Borregales",
-            "preseason_rank": 9,
-            "actual_rank": 29,
-            "rank_error": 20,
-            "games": 12,
-            "ppg": 6.8
-          },
-          {
-            "player_id": "00-0034173",
-            "name": "Eddy Pineiro",
-            "preseason_rank": 13,
-            "actual_rank": 31,
-            "rank_error": 18,
-            "games": 12,
-            "ppg": 6.6
-          }
-        ]
-      },
-      "DST": {
-        "players_graded": 32,
-        "mean_abs_rank_error": 8.1,
-        "hit_rate_within_5": 0.406,
-        "vs_consensus": {
-          "players": 31,
-          "ours_rho": 0.426,
-          "market_rho": 0.4
-        },
-        "biggest_steals": [
-          {
-            "player_id": "GB_DST",
-            "name": "GB D/ST",
-            "preseason_rank": 28,
-            "actual_rank": 9,
-            "rank_error": -19,
-            "games": 12,
-            "ppg": 7.2
-          },
-          {
-            "player_id": "SF_DST",
-            "name": "SF D/ST",
-            "preseason_rank": 23,
-            "actual_rank": 6,
-            "rank_error": -17,
-            "games": 12,
-            "ppg": 7.3
-          },
-          {
-            "player_id": "PIT_DST",
-            "name": "PIT D/ST",
-            "preseason_rank": 16,
-            "actual_rank": 2,
-            "rank_error": -14,
-            "games": 12,
-            "ppg": 8.8
-          },
-          {
-            "player_id": "NYJ_DST",
-            "name": "NYJ D/ST",
-            "preseason_rank": 32,
-            "actual_rank": 20,
-            "rank_error": -12,
-            "games": 12,
-            "ppg": 5.3
-          },
-          {
-            "player_id": "TB_DST",
-            "name": "TB D/ST",
-            "preseason_rank": 15,
-            "actual_rank": 4,
-            "rank_error": -11,
-            "games": 12,
-            "ppg": 7.5
-          }
-        ],
-        "biggest_busts": [
-          {
-            "player_id": "PHI_DST",
-            "name": "PHI D/ST",
-            "preseason_rank": 4,
-            "actual_rank": 23,
-            "rank_error": 19,
-            "games": 12,
-            "ppg": 4.2
-          },
-          {
-            "player_id": "ATL_DST",
-            "name": "ATL D/ST",
-            "preseason_rank": 12,
-            "actual_rank": 29,
-            "rank_error": 17,
-            "games": 12,
-            "ppg": 3.5
-          },
-          {
-            "player_id": "NO_DST",
-            "name": "NO D/ST",
-            "preseason_rank": 9,
-            "actual_rank": 24,
-            "rank_error": 15,
-            "games": 12,
-            "ppg": 4.2
-          },
-          {
-            "player_id": "LAC_DST",
-            "name": "LAC D/ST",
-            "preseason_rank": 13,
-            "actual_rank": 27,
-            "rank_error": 14,
-            "games": 12,
-            "ppg": 3.8
-          },
-          {
-            "player_id": "NE_DST",
-            "name": "NE D/ST",
-            "preseason_rank": 11,
-            "actual_rank": 21,
-            "rank_error": 10,
-            "games": 12,
-            "ppg": 5.2
-          }
-        ]
-      }
-    },
-    "standard": {
-      "QB": {
-        "players_graded": 36,
-        "mean_abs_rank_error": 10.0,
-        "hit_rate_within_5": 0.361,
-        "vs_consensus": {
-          "players": 36,
-          "ours_rho": 0.552,
-          "market_rho": 0.645
-        },
-        "biggest_steals": [
-          {
-            "player_id": "00-0029604",
-            "name": "Kirk Cousins",
-            "preseason_rank": 39,
-            "actual_rank": 13,
-            "rank_error": -26,
-            "games": 13,
-            "ppg": 17.4
-          },
-          {
-            "player_id": "00-0040676",
-            "name": "Cam Ward",
-            "preseason_rank": 37,
-            "actual_rank": 16,
-            "rank_error": -21,
-            "games": 12,
-            "ppg": 16.4
-          },
-          {
-            "player_id": "00-0039163",
-            "name": "C.J. Stroud",
-            "preseason_rank": 24,
-            "actual_rank": 5,
-            "rank_error": -19,
-            "games": 12,
-            "ppg": 20.4
-          },
-          {
-            "player_id": "00-0036264",
-            "name": "Jordan Love",
-            "preseason_rank": 21,
-            "actual_rank": 6,
-            "rank_error": -15,
-            "games": 12,
-            "ppg": 19.2
-          },
-          {
-            "player_id": "00-0035993",
-            "name": "Tyler Huntley",
-            "preseason_rank": 49,
-            "actual_rank": 35,
-            "rank_error": -14,
-            "games": 5,
-            "ppg": 11.3
-          }
-        ],
-        "biggest_busts": [
-          {
-            "player_id": "00-0035710",
-            "name": "Daniel Jones",
-            "preseason_rank": 14,
-            "actual_rank": 40,
-            "rank_error": 26,
-            "games": 11,
-            "ppg": 8.8
-          },
-          {
-            "player_id": "00-0026498",
-            "name": "Matthew Stafford",
-            "preseason_rank": 4,
-            "actual_rank": 23,
-            "rank_error": 19,
-            "games": 12,
-            "ppg": 14.7
-          },
-          {
-            "player_id": "00-0032950",
-            "name": "Carson Wentz",
-            "preseason_rank": 25,
-            "actual_rank": 43,
-            "rank_error": 18,
-            "games": 4,
-            "ppg": 6.0
-          },
-          {
-            "player_id": "00-0039732",
-            "name": "Bo Nix",
-            "preseason_rank": 7,
-            "actual_rank": 25,
-            "rank_error": 18,
-            "games": 12,
-            "ppg": 14.2
-          },
-          {
-            "player_id": "00-0036355",
-            "name": "Justin Herbert",
-            "preseason_rank": 20,
-            "actual_rank": 33,
-            "rank_error": 13,
-            "games": 11,
-            "ppg": 11.7
-          }
-        ]
-      },
-      "RB": {
-        "players_graded": 45,
-        "mean_abs_rank_error": 13.0,
-        "hit_rate_within_5": 0.311,
-        "vs_consensus": {
-          "players": 45,
-          "ours_rho": 0.482,
-          "market_rho": 0.672
+          "ours_rho": 0.492,
+          "market_rho": 0.641
         },
         "biggest_steals": [
           {
@@ -797,8 +797,8 @@
             "player_id": "00-0040734",
             "name": "TreVeyon Henderson",
             "preseason_rank": 16,
-            "actual_rank": 54,
-            "rank_error": 38,
+            "actual_rank": 53,
+            "rank_error": 37,
             "games": 6,
             "ppg": 4.8
           },
@@ -815,8 +815,8 @@
             "player_id": "00-0038597",
             "name": "Chase Brown",
             "preseason_rank": 4,
-            "actual_rank": 35,
-            "rank_error": 31,
+            "actual_rank": 36,
+            "rank_error": 32,
             "games": 12,
             "ppg": 8.0
           },
@@ -824,8 +824,8 @@
             "player_id": "00-0036973",
             "name": "Travis Etienne",
             "preseason_rank": 9,
-            "actual_rank": 39,
-            "rank_error": 30,
+            "actual_rank": 40,
+            "rank_error": 31,
             "games": 7,
             "ppg": 7.2
           },
@@ -842,11 +842,11 @@
       },
       "WR": {
         "players_graded": 46,
-        "mean_abs_rank_error": 23.5,
+        "mean_abs_rank_error": 23.6,
         "hit_rate_within_5": 0.326,
         "vs_consensus": {
           "players": 46,
-          "ours_rho": 0.558,
+          "ours_rho": 0.552,
           "market_rho": 0.695
         },
         "biggest_steals": [
@@ -863,8 +863,8 @@
             "player_id": "00-0036322",
             "name": "Justin Jefferson",
             "preseason_rank": 46,
-            "actual_rank": 16,
-            "rank_error": -30,
+            "actual_rank": 15,
+            "rank_error": -31,
             "games": 11,
             "ppg": 10.3
           },
@@ -872,10 +872,10 @@
             "player_id": "00-0036358",
             "name": "CeeDee Lamb",
             "preseason_rank": 18,
-            "actual_rank": 3,
-            "rank_error": -15,
-            "games": 12,
-            "ppg": 14.8
+            "actual_rank": 2,
+            "rank_error": -16,
+            "games": 13,
+            "ppg": 14.9
           },
           {
             "player_id": "00-0038124",
@@ -937,8 +937,8 @@
             "player_id": "00-0033921",
             "name": "Chris Godwin Jr.",
             "preseason_rank": 39,
-            "actual_rank": 107,
-            "rank_error": 68,
+            "actual_rank": 106,
+            "rank_error": 67,
             "games": 12,
             "ppg": 3.0
           }
@@ -946,12 +946,12 @@
       },
       "TE": {
         "players_graded": 45,
-        "mean_abs_rank_error": 16.3,
+        "mean_abs_rank_error": 16.2,
         "hit_rate_within_5": 0.244,
         "vs_consensus": {
           "players": 45,
-          "ours_rho": 0.552,
-          "market_rho": 0.756
+          "ours_rho": 0.55,
+          "market_rho": 0.749
         },
         "biggest_steals": [
           {
@@ -1050,12 +1050,12 @@
       },
       "K": {
         "players_graded": 32,
-        "mean_abs_rank_error": 11.2,
+        "mean_abs_rank_error": 11.3,
         "hit_rate_within_5": 0.281,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.192,
-          "market_rho": 0.338
+          "ours_rho": 0.198,
+          "market_rho": 0.342
         },
         "biggest_steals": [
           {
@@ -1080,8 +1080,8 @@
             "player_id": "00-0031136",
             "name": "Chris Boswell",
             "preseason_rank": 27,
-            "actual_rank": 10,
-            "rank_error": -17,
+            "actual_rank": 9,
+            "rank_error": -18,
             "games": 12,
             "ppg": 9.3
           },
@@ -1089,8 +1089,8 @@
             "player_id": "00-0035192",
             "name": "Joey Slye",
             "preseason_rank": 32,
-            "actual_rank": 19,
-            "rank_error": -13,
+            "actual_rank": 20,
+            "rank_error": -12,
             "games": 12,
             "ppg": 8.3
           },
@@ -1127,10 +1127,10 @@
             "player_id": "00-0031492",
             "name": "Jason Myers",
             "preseason_rank": 2,
-            "actual_rank": 26,
-            "rank_error": 24,
-            "games": 11,
-            "ppg": 7.6
+            "actual_rank": 23,
+            "rank_error": 21,
+            "games": 12,
+            "ppg": 8.1
           },
           {
             "player_id": "00-0040200",
@@ -1154,12 +1154,12 @@
       },
       "DST": {
         "players_graded": 32,
-        "mean_abs_rank_error": 8.1,
-        "hit_rate_within_5": 0.406,
+        "mean_abs_rank_error": 7.9,
+        "hit_rate_within_5": 0.438,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.426,
-          "market_rho": 0.4
+          "ours_rho": 0.447,
+          "market_rho": 0.418
         },
         "biggest_steals": [
           {
@@ -1175,8 +1175,8 @@
             "player_id": "SF_DST",
             "name": "SF D/ST",
             "preseason_rank": 23,
-            "actual_rank": 6,
-            "rank_error": -17,
+            "actual_rank": 7,
+            "rank_error": -16,
             "games": 12,
             "ppg": 7.3
           },
@@ -1202,8 +1202,8 @@
             "player_id": "TB_DST",
             "name": "TB D/ST",
             "preseason_rank": 15,
-            "actual_rank": 4,
-            "rank_error": -11,
+            "actual_rank": 5,
+            "rank_error": -10,
             "games": 12,
             "ppg": 7.5
           }
@@ -1213,8 +1213,8 @@
             "player_id": "PHI_DST",
             "name": "PHI D/ST",
             "preseason_rank": 4,
-            "actual_rank": 23,
-            "rank_error": 19,
+            "actual_rank": 24,
+            "rank_error": 20,
             "games": 12,
             "ppg": 4.2
           },
@@ -1222,19 +1222,10 @@
             "player_id": "ATL_DST",
             "name": "ATL D/ST",
             "preseason_rank": 12,
-            "actual_rank": 29,
-            "rank_error": 17,
+            "actual_rank": 28,
+            "rank_error": 16,
             "games": 12,
             "ppg": 3.5
-          },
-          {
-            "player_id": "NO_DST",
-            "name": "NO D/ST",
-            "preseason_rank": 9,
-            "actual_rank": 24,
-            "rank_error": 15,
-            "games": 12,
-            "ppg": 4.2
           },
           {
             "player_id": "LAC_DST",
@@ -1244,6 +1235,15 @@
             "rank_error": 14,
             "games": 12,
             "ppg": 3.8
+          },
+          {
+            "player_id": "NO_DST",
+            "name": "NO D/ST",
+            "preseason_rank": 9,
+            "actual_rank": 23,
+            "rank_error": 14,
+            "games": 12,
+            "ppg": 4.2
           },
           {
             "player_id": "NE_DST",
