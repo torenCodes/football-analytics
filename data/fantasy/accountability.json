@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-08T10:51:39.691923+00:00"
+    "generated_at": "2026-12-08T22:20:59.145160+00:00"
   },
   "available": true,
   "season": 2026,
@@ -415,8 +415,8 @@
             "player_id": "00-0036244",
             "name": "Colby Parkinson",
             "preseason_rank": 10,
-            "actual_rank": 40,
-            "rank_error": 30,
+            "actual_rank": 41,
+            "rank_error": 31,
             "games": 10,
             "ppg": 4.8
           }
@@ -445,8 +445,8 @@
             "player_id": "00-0038428",
             "name": "Andre Szmyt",
             "preseason_rank": 36,
-            "actual_rank": 14,
-            "rank_error": -22,
+            "actual_rank": 15,
+            "rank_error": -21,
             "games": 12,
             "ppg": 8.8
           },
@@ -528,12 +528,12 @@
       },
       "DST": {
         "players_graded": 32,
-        "mean_abs_rank_error": 7.9,
+        "mean_abs_rank_error": 8.0,
         "hit_rate_within_5": 0.438,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.447,
-          "market_rho": 0.418
+          "ours_rho": 0.434,
+          "market_rho": 0.41
         },
         "biggest_steals": [
           {
@@ -549,8 +549,8 @@
             "player_id": "SF_DST",
             "name": "SF D/ST",
             "preseason_rank": 23,
-            "actual_rank": 7,
-            "rank_error": -16,
+            "actual_rank": 8,
+            "rank_error": -15,
             "games": 12,
             "ppg": 7.3
           },
@@ -573,13 +573,13 @@
             "ppg": 5.3
           },
           {
-            "player_id": "TB_DST",
-            "name": "TB D/ST",
-            "preseason_rank": 15,
-            "actual_rank": 5,
-            "rank_error": -10,
+            "player_id": "KC_DST",
+            "name": "KC D/ST",
+            "preseason_rank": 17,
+            "actual_rank": 6,
+            "rank_error": -11,
             "games": 12,
-            "ppg": 7.5
+            "ppg": 7.3
           }
         ],
         "biggest_busts": [
@@ -587,8 +587,8 @@
             "player_id": "PHI_DST",
             "name": "PHI D/ST",
             "preseason_rank": 4,
-            "actual_rank": 24,
-            "rank_error": 20,
+            "actual_rank": 23,
+            "rank_error": 19,
             "games": 12,
             "ppg": 4.2
           },
@@ -596,10 +596,19 @@
             "player_id": "ATL_DST",
             "name": "ATL D/ST",
             "preseason_rank": 12,
-            "actual_rank": 28,
-            "rank_error": 16,
+            "actual_rank": 29,
+            "rank_error": 17,
             "games": 12,
             "ppg": 3.5
+          },
+          {
+            "player_id": "NO_DST",
+            "name": "NO D/ST",
+            "preseason_rank": 9,
+            "actual_rank": 24,
+            "rank_error": 15,
+            "games": 12,
+            "ppg": 4.2
           },
           {
             "player_id": "LAC_DST",
@@ -611,22 +620,13 @@
             "ppg": 3.8
           },
           {
-            "player_id": "NO_DST",
-            "name": "NO D/ST",
-            "preseason_rank": 9,
-            "actual_rank": 23,
-            "rank_error": 14,
+            "player_id": "HOU_DST",
+            "name": "HOU D/ST",
+            "preseason_rank": 5,
+            "actual_rank": 16,
+            "rank_error": 11,
             "games": 12,
-            "ppg": 4.2
-          },
-          {
-            "player_id": "NE_DST",
-            "name": "NE D/ST",
-            "preseason_rank": 11,
-            "actual_rank": 21,
-            "rank_error": 10,
-            "games": 12,
-            "ppg": 5.2
+            "ppg": 6.1
           }
         ]
       }
@@ -1071,8 +1071,8 @@
             "player_id": "00-0038428",
             "name": "Andre Szmyt",
             "preseason_rank": 36,
-            "actual_rank": 14,
-            "rank_error": -22,
+            "actual_rank": 15,
+            "rank_error": -21,
             "games": 12,
             "ppg": 8.8
           },
@@ -1154,12 +1154,12 @@
       },
       "DST": {
         "players_graded": 32,
-        "mean_abs_rank_error": 7.9,
+        "mean_abs_rank_error": 8.0,
         "hit_rate_within_5": 0.438,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.447,
-          "market_rho": 0.418
+          "ours_rho": 0.434,
+          "market_rho": 0.41
         },
         "biggest_steals": [
           {
@@ -1175,8 +1175,8 @@
             "player_id": "SF_DST",
             "name": "SF D/ST",
             "preseason_rank": 23,
-            "actual_rank": 7,
-            "rank_error": -16,
+            "actual_rank": 8,
+            "rank_error": -15,
             "games": 12,
             "ppg": 7.3
           },
@@ -1199,13 +1199,13 @@
             "ppg": 5.3
           },
           {
-            "player_id": "TB_DST",
-            "name": "TB D/ST",
-            "preseason_rank": 15,
-            "actual_rank": 5,
-            "rank_error": -10,
+            "player_id": "KC_DST",
+            "name": "KC D/ST",
+            "preseason_rank": 17,
+            "actual_rank": 6,
+            "rank_error": -11,
             "games": 12,
-            "ppg": 7.5
+            "ppg": 7.3
           }
         ],
         "biggest_busts": [
@@ -1213,8 +1213,8 @@
             "player_id": "PHI_DST",
             "name": "PHI D/ST",
             "preseason_rank": 4,
-            "actual_rank": 24,
-            "rank_error": 20,
+            "actual_rank": 23,
+            "rank_error": 19,
             "games": 12,
             "ppg": 4.2
           },
@@ -1222,10 +1222,19 @@
             "player_id": "ATL_DST",
             "name": "ATL D/ST",
             "preseason_rank": 12,
-            "actual_rank": 28,
-            "rank_error": 16,
+            "actual_rank": 29,
+            "rank_error": 17,
             "games": 12,
             "ppg": 3.5
+          },
+          {
+            "player_id": "NO_DST",
+            "name": "NO D/ST",
+            "preseason_rank": 9,
+            "actual_rank": 24,
+            "rank_error": 15,
+            "games": 12,
+            "ppg": 4.2
           },
           {
             "player_id": "LAC_DST",
@@ -1237,22 +1246,13 @@
             "ppg": 3.8
           },
           {
-            "player_id": "NO_DST",
-            "name": "NO D/ST",
-            "preseason_rank": 9,
-            "actual_rank": 23,
-            "rank_error": 14,
+            "player_id": "HOU_DST",
+            "name": "HOU D/ST",
+            "preseason_rank": 5,
+            "actual_rank": 16,
+            "rank_error": 11,
             "games": 12,
-            "ppg": 4.2
-          },
-          {
-            "player_id": "NE_DST",
-            "name": "NE D/ST",
-            "preseason_rank": 11,
-            "actual_rank": 21,
-            "rank_error": 10,
-            "games": 12,
-            "ppg": 5.2
+            "ppg": 6.1
           }
         ]
       }

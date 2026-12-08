@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-08T10:51:39.691923+00:00"
+  "generated_at": "2026-12-08T22:20:59.145160+00:00"
  },
  "season": 2026,
  "week": 14,
@@ -78,11 +78,11 @@
     "name": "Jared Goff",
     "team": "DET",
     "opponent": "TEN",
-    "score": 21.03,
+    "score": 20.8,
     "status": null,
     "inputs": {
      "form": 16.54,
-     "team_total": 9.0,
+     "team_total": 8.5,
      "matchup": 4.07,
      "carries": 3.67
     }
@@ -104,11 +104,11 @@
     "name": "Brock Purdy",
     "team": "SF",
     "opponent": "LA",
-    "score": 19.23,
+    "score": 19.11,
     "status": null,
     "inputs": {
      "form": 22.61,
-     "team_total": 3.75,
+     "team_total": 3.5,
      "matchup": -2.72,
      "carries": 3.5
     }
@@ -130,13 +130,26 @@
     "name": "Patrick Mahomes",
     "team": "KC",
     "opponent": "CIN",
-    "score": 18.16,
+    "score": 18.05,
     "status": null,
     "inputs": {
      "form": 19.85,
-     "team_total": 2.75,
+     "team_total": 2.5,
      "matchup": 1.32,
      "carries": 2.33
+    }
+   },
+   {
+    "name": "Cam Ward",
+    "team": "TEN",
+    "opponent": "DET",
+    "score": 17.83,
+    "status": null,
+    "inputs": {
+     "form": 17.83,
+     "team_total": 1.0,
+     "matchup": 3.95,
+     "carries": 4.5
     }
    },
    {
@@ -153,27 +166,13 @@
     }
    },
    {
-    "name": "Cam Ward",
-    "team": "TEN",
-    "opponent": "DET",
-    "score": 17.6,
-    "status": null,
-    "inputs": {
-     "form": 17.83,
-     "team_total": 0.5,
-     "matchup": 3.95,
-     "carries": 4.5
-    }
-   },
-   {
     "name": "Joe Burrow",
     "team": "CIN",
     "opponent": "KC",
-    "score": 17.19,
+    "score": 17.3,
     "status": null,
     "inputs": {
      "form": 23.35,
-     "team_total": -0.25,
      "matchup": -5.12,
      "carries": 3.0
     }
@@ -192,19 +191,6 @@
     }
    },
    {
-    "name": "Trevor Lawrence",
-    "team": "JAX",
-    "opponent": "PIT",
-    "score": 16.79,
-    "status": null,
-    "inputs": {
-     "form": 17.83,
-     "team_total": 1.0,
-     "matchup": -3.65,
-     "carries": 3.0
-    }
-   },
-   {
     "name": "Bo Nix",
     "team": "DEN",
     "opponent": "NYJ",
@@ -218,28 +204,29 @@
     }
    },
    {
-    "name": "Fernando Mendoza",
-    "team": "LV",
-    "opponent": "LAC",
-    "score": 16.6,
+    "name": "Trevor Lawrence",
+    "team": "JAX",
+    "opponent": "PIT",
+    "score": 16.56,
     "status": null,
     "inputs": {
-     "form": 12.74,
-     "team_total": 1.0,
-     "matchup": -0.21,
-     "carries": 4.75
+     "form": 17.83,
+     "team_total": 0.5,
+     "matchup": -3.65,
+     "carries": 3.0
     }
    },
    {
-    "name": "Kirk Cousins",
-    "team": "MIN",
-    "opponent": "NE",
-    "score": 16.45,
+    "name": "Fernando Mendoza",
+    "team": "LV",
+    "opponent": "LAC",
+    "score": 16.49,
     "status": null,
     "inputs": {
-     "form": 15.74,
-     "matchup": 0.63,
-     "carries": 3.67
+     "form": 12.74,
+     "team_total": 0.75,
+     "matchup": -0.21,
+     "carries": 4.75
     }
    },
    {
@@ -253,6 +240,19 @@
      "team_total": 1.0,
      "matchup": -1.56,
      "carries": 0.5
+    }
+   },
+   {
+    "name": "Kirk Cousins",
+    "team": "MIN",
+    "opponent": "NE",
+    "score": 16.22,
+    "status": null,
+    "inputs": {
+     "form": 15.74,
+     "team_total": -0.5,
+     "matchup": 0.63,
+     "carries": 3.67
     }
    },
    {
@@ -272,11 +272,11 @@
     "name": "Sam Darnold",
     "team": "SEA",
     "opponent": "NYG",
-    "score": 16.09,
+    "score": 15.97,
     "status": null,
     "inputs": {
      "form": 12.71,
-     "team_total": 1.5,
+     "team_total": 1.25,
      "matchup": 2.78,
      "carries": 1.67
     }
@@ -324,11 +324,11 @@
     "name": "Justin Herbert",
     "team": "LAC",
     "opponent": "LV",
-    "score": 15.19,
+    "score": 15.31,
     "status": null,
     "inputs": {
      "form": 12.69,
-     "team_total": -2.5,
+     "team_total": -2.25,
      "matchup": 3.09,
      "carries": 4.67
     }
@@ -347,29 +347,29 @@
     }
    },
    {
-    "name": "Shedeur Sanders",
-    "team": "CLE",
-    "opponent": "ATL",
-    "score": 14.51,
-    "status": null,
-    "inputs": {
-     "form": 9.48,
-     "team_total": -2.0,
-     "matchup": 1.25,
-     "carries": 4.2
-    }
-   },
-   {
     "name": "Matthew Stafford",
     "team": "LA",
     "opponent": "SF",
-    "score": 14.45,
+    "score": 14.57,
     "status": null,
     "inputs": {
      "form": 14.32,
-     "team_total": -2.25,
+     "team_total": -2.0,
      "matchup": -0.1,
      "carries": 1.67
+    }
+   },
+   {
+    "name": "Shedeur Sanders",
+    "team": "CLE",
+    "opponent": "ATL",
+    "score": 14.28,
+    "status": null,
+    "inputs": {
+     "form": 9.48,
+     "team_total": -2.5,
+     "matchup": 1.25,
+     "carries": 4.2
     }
    },
    {
@@ -402,11 +402,11 @@
     "name": "J.J. McCarthy",
     "team": "NYG",
     "opponent": "SEA",
-    "score": 12.6,
+    "score": 12.72,
     "status": null,
     "inputs": {
      "form": 12.21,
-     "team_total": -6.0,
+     "team_total": -5.75,
      "matchup": -5.15,
      "carries": 3.83
     }
@@ -415,11 +415,11 @@
     "name": "Michael Penix Jr.",
     "team": "ATL",
     "opponent": "CLE",
-    "score": 12.34,
+    "score": 12.11,
     "status": null,
     "inputs": {
      "form": 10.96,
-     "team_total": -6.5,
+     "team_total": -7.0,
      "matchup": -2.19,
      "carries": 3.83
     }
@@ -428,11 +428,11 @@
     "name": "Tommy DeVito",
     "team": "NE",
     "opponent": "MIN",
-    "score": 11.82,
+    "score": 12.05,
     "status": null,
     "inputs": {
      "form": 9.16,
-     "team_total": -5.5,
+     "team_total": -5.0,
      "matchup": -5.48,
      "carries": 2.6
     }
@@ -441,11 +441,11 @@
     "name": "Mason Rudolph",
     "team": "PIT",
     "opponent": "JAX",
-    "score": 10.99,
+    "score": 10.76,
     "status": null,
     "inputs": {
      "form": 4.46,
-     "team_total": -5.5,
+     "team_total": -6.0,
      "matchup": -0.98,
      "carries": 1.8
     }
@@ -481,11 +481,11 @@
     "name": "Joshua Dobbs",
     "team": "DET",
     "opponent": "TEN",
-    "score": 4.83,
+    "score": 4.59,
     "status": "Backup",
     "inputs": {
      "form": 0.38,
-     "team_total": 9.0,
+     "team_total": 8.5,
      "matchup": 4.07,
      "carries": 3.0,
      "not_starter": 1.0
@@ -509,10 +509,11 @@
     "name": "Kyler Murray",
     "team": "MIN",
     "opponent": "NE",
-    "score": 3.46,
+    "score": 3.23,
     "status": "Backup",
     "inputs": {
      "form": 13.09,
+     "team_total": -0.5,
      "matchup": 0.63,
      "carries": 4.83,
      "not_starter": 1.0
@@ -522,11 +523,11 @@
     "name": "Mac Jones",
     "team": "SF",
     "opponent": "LA",
-    "score": 3.3,
+    "score": 3.18,
     "status": "Backup",
     "inputs": {
      "form": 6.8,
-     "team_total": 3.75,
+     "team_total": 3.5,
      "matchup": -2.72,
      "carries": 3.5,
      "not_starter": 1.0
@@ -536,11 +537,11 @@
     "name": "Justin Fields",
     "team": "KC",
     "opponent": "CIN",
-    "score": 2.4,
+    "score": 2.29,
     "status": "Backup",
     "inputs": {
      "form": 5.97,
-     "team_total": 2.75,
+     "team_total": 2.5,
      "matchup": 1.32,
      "carries": 1.67,
      "not_starter": 1.0
@@ -561,6 +562,20 @@
     }
    },
    {
+    "name": "Drake Maye",
+    "team": "NE",
+    "opponent": "MIN",
+    "score": 1.96,
+    "status": "Backup",
+    "inputs": {
+     "form": 20.6,
+     "team_total": -5.0,
+     "matchup": -5.48,
+     "carries": 4.17,
+     "not_starter": 1.0
+    }
+   },
+   {
     "name": "Marcus Mariota",
     "team": "WAS",
     "opponent": "HOU",
@@ -571,19 +586,6 @@
      "team_total": -1.5,
      "matchup": 0.06,
      "carries": 3.0,
-     "not_starter": 1.0
-    }
-   },
-   {
-    "name": "Carson Wentz",
-    "team": "MIN",
-    "opponent": "NE",
-    "score": 1.79,
-    "status": "Backup",
-    "inputs": {
-     "form": 8.68,
-     "matchup": 0.63,
-     "carries": 2.25,
      "not_starter": 1.0
     }
    },
@@ -607,11 +609,11 @@
     "name": "Jahmyr Gibbs",
     "team": "DET",
     "opponent": "TEN",
-    "score": 23.66,
+    "score": 23.54,
     "status": null,
     "inputs": {
      "form": 28.68,
-     "team_total": 9.0,
+     "team_total": 8.5,
      "matchup": 0.69,
      "targets": 4.67,
      "carries": 21.0
@@ -635,11 +637,11 @@
     "name": "Christian McCaffrey",
     "team": "SF",
     "opponent": "LA",
-    "score": 18.52,
+    "score": 18.46,
     "status": null,
     "inputs": {
      "form": 23.83,
-     "team_total": 3.75,
+     "team_total": 3.5,
      "matchup": -4.29,
      "targets": 5.17,
      "carries": 13.0
@@ -649,11 +651,11 @@
     "name": "Kenneth Walker III",
     "team": "KC",
     "opponent": "CIN",
-    "score": 17.88,
+    "score": 17.82,
     "status": null,
     "inputs": {
      "form": 21.13,
-     "team_total": 2.75,
+     "team_total": 2.5,
      "matchup": -1.58,
      "targets": 3.5,
      "carries": 19.0
@@ -677,11 +679,11 @@
     "name": "Tony Pollard",
     "team": "TEN",
     "opponent": "DET",
-    "score": 16.85,
+    "score": 16.97,
     "status": null,
     "inputs": {
      "form": 16.89,
-     "team_total": 0.5,
+     "team_total": 1.0,
      "matchup": -0.64,
      "targets": 4.17,
      "carries": 22.17
@@ -719,11 +721,11 @@
     "name": "Bijan Robinson",
     "team": "ATL",
     "opponent": "CLE",
-    "score": 15.99,
+    "score": 15.86,
     "status": null,
     "inputs": {
      "form": 19.57,
-     "team_total": -6.5,
+     "team_total": -7.0,
      "matchup": -2.24,
      "targets": 5.17,
      "carries": 19.33
@@ -747,11 +749,11 @@
     "name": "Emmett Johnson",
     "team": "KC",
     "opponent": "CIN",
-    "score": 14.2,
+    "score": 14.14,
     "status": null,
     "inputs": {
      "form": 16.05,
-     "team_total": 2.75,
+     "team_total": 2.5,
      "matchup": -1.58,
      "targets": 3.83,
      "carries": 11.67
@@ -775,11 +777,11 @@
     "name": "Ashton Jeanty",
     "team": "LV",
     "opponent": "LAC",
-    "score": 13.92,
+    "score": 13.86,
     "status": null,
     "inputs": {
      "form": 15.4,
-     "team_total": 1.0,
+     "team_total": 0.75,
      "matchup": 3.14,
      "targets": 5.67,
      "carries": 8.5
@@ -803,11 +805,11 @@
     "name": "Bhayshul Tuten",
     "team": "JAX",
     "opponent": "PIT",
-    "score": 13.77,
+    "score": 13.65,
     "status": null,
     "inputs": {
      "form": 14.68,
-     "team_total": 1.0,
+     "team_total": 0.5,
      "matchup": -0.88,
      "targets": 2.67,
      "carries": 16.33
@@ -831,11 +833,10 @@
     "name": "Chase Brown",
     "team": "CIN",
     "opponent": "KC",
-    "score": 12.82,
+    "score": 12.88,
     "status": null,
     "inputs": {
      "form": 13.38,
-     "team_total": -0.25,
      "matchup": -3.55,
      "targets": 6.0,
      "carries": 8.83
@@ -845,11 +846,11 @@
     "name": "Blake Corum",
     "team": "LA",
     "opponent": "SF",
-    "score": 12.77,
+    "score": 12.83,
     "status": null,
     "inputs": {
      "form": 14.11,
-     "team_total": -2.25,
+     "team_total": -2.0,
      "matchup": -2.96,
      "targets": 2.17,
      "carries": 17.83
@@ -859,11 +860,11 @@
     "name": "Zach Charbonnet",
     "team": "SEA",
     "opponent": "NYG",
-    "score": 12.47,
+    "score": 12.4,
     "status": null,
     "inputs": {
      "form": 12.01,
-     "team_total": 1.5,
+     "team_total": 1.25,
      "matchup": -1.46,
      "targets": 2.2,
      "carries": 16.0
@@ -887,11 +888,11 @@
     "name": "Rhamondre Stevenson",
     "team": "NE",
     "opponent": "MIN",
-    "score": 12.08,
+    "score": 12.2,
     "status": null,
     "inputs": {
      "form": 15.74,
-     "team_total": -5.5,
+     "team_total": -5.0,
      "matchup": -3.26,
      "targets": 3.83,
      "carries": 12.0
@@ -912,17 +913,17 @@
     }
    },
    {
-    "name": "Emanuel Wilson",
-    "team": "SEA",
-    "opponent": "NYG",
-    "score": 11.73,
+    "name": "Kyren Williams",
+    "team": "LA",
+    "opponent": "SF",
+    "score": 11.75,
     "status": null,
     "inputs": {
-     "form": 10.51,
-     "team_total": 1.5,
-     "matchup": -1.46,
-     "targets": 1.5,
-     "carries": 17.0
+     "form": 13.35,
+     "team_total": -2.0,
+     "matchup": -2.96,
+     "targets": 3.17,
+     "carries": 12.5
     }
    },
    {
@@ -940,59 +941,45 @@
     }
    },
    {
-    "name": "Kyren Williams",
-    "team": "LA",
-    "opponent": "SF",
-    "score": 11.69,
+    "name": "Emanuel Wilson",
+    "team": "SEA",
+    "opponent": "NYG",
+    "score": 11.67,
     "status": null,
     "inputs": {
-     "form": 13.35,
-     "team_total": -2.25,
-     "matchup": -2.96,
-     "targets": 3.17,
-     "carries": 12.5
-    }
-   },
-   {
-    "name": "Jaylen Warren",
-    "team": "PIT",
-    "opponent": "JAX",
-    "score": 11.36,
-    "status": null,
-    "inputs": {
-     "form": 13.03,
-     "team_total": -5.5,
-     "matchup": -5.17,
-     "targets": 3.33,
-     "carries": 14.83
+     "form": 10.51,
+     "team_total": 1.25,
+     "matchup": -1.46,
+     "targets": 1.5,
+     "carries": 17.0
     }
    },
    {
     "name": "Cam Skattebo",
     "team": "NYG",
     "opponent": "SEA",
-    "score": 11.19,
+    "score": 11.25,
     "status": null,
     "inputs": {
      "form": 12.99,
-     "team_total": -6.0,
+     "team_total": -5.75,
      "matchup": -3.06,
      "targets": 2.83,
      "carries": 15.5
     }
    },
    {
-    "name": "Quinshon Judkins",
-    "team": "CLE",
-    "opponent": "ATL",
-    "score": 11.01,
+    "name": "Jaylen Warren",
+    "team": "PIT",
+    "opponent": "JAX",
+    "score": 11.24,
     "status": null,
     "inputs": {
-     "form": 11.76,
-     "team_total": -2.0,
-     "matchup": 4.13,
-     "targets": 2.33,
-     "carries": 12.83
+     "form": 13.03,
+     "team_total": -6.0,
+     "matchup": -5.17,
+     "targets": 3.33,
+     "carries": 14.83
     }
    },
    {
@@ -1024,14 +1011,28 @@
     }
    },
    {
+    "name": "Quinshon Judkins",
+    "team": "CLE",
+    "opponent": "ATL",
+    "score": 10.89,
+    "status": null,
+    "inputs": {
+     "form": 11.76,
+     "team_total": -2.5,
+     "matchup": 4.13,
+     "targets": 2.33,
+     "carries": 12.83
+    }
+   },
+   {
     "name": "Omarion Hampton",
     "team": "LAC",
     "opponent": "LV",
-    "score": 10.78,
+    "score": 10.85,
     "status": null,
     "inputs": {
      "form": 10.99,
-     "team_total": -2.5,
+     "team_total": -2.25,
      "matchup": 3.27,
      "targets": 1.33,
      "carries": 16.0
@@ -1125,10 +1126,11 @@
     "name": "Aaron Jones",
     "team": "MIN",
     "opponent": "NE",
-    "score": 9.53,
+    "score": 9.41,
     "status": null,
     "inputs": {
      "form": 10.87,
+     "team_total": -0.5,
      "matchup": -0.01,
      "targets": 1.83,
      "carries": 8.17
@@ -1152,11 +1154,11 @@
     "name": "Dylan Sampson",
     "team": "CLE",
     "opponent": "ATL",
-    "score": 8.84,
+    "score": 8.72,
     "status": null,
     "inputs": {
      "form": 7.95,
-     "team_total": -2.0,
+     "team_total": -2.5,
      "matchup": 4.13,
      "targets": 5.0,
      "carries": 4.33
@@ -1168,11 +1170,10 @@
     "name": "Ja'Marr Chase",
     "team": "CIN",
     "opponent": "KC",
-    "score": 17.86,
+    "score": 17.9,
     "status": null,
     "inputs": {
      "form": 20.89,
-     "team_total": -0.25,
      "matchup": -9.86,
      "targets": 13.17
     }
@@ -1181,11 +1182,11 @@
     "name": "Jaxon Smith-Njigba",
     "team": "SEA",
     "opponent": "NYG",
-    "score": 17.76,
+    "score": 17.71,
     "status": null,
     "inputs": {
      "form": 22.87,
-     "team_total": 1.5,
+     "team_total": 1.25,
      "matchup": -0.34,
      "targets": 9.0
     }
@@ -1194,11 +1195,11 @@
     "name": "Amon-Ra St. Brown",
     "team": "DET",
     "opponent": "TEN",
-    "score": 16.89,
+    "score": 16.81,
     "status": null,
     "inputs": {
      "form": 18.39,
-     "team_total": 9.0,
+     "team_total": 8.5,
      "matchup": 9.79,
      "targets": 8.0
     }
@@ -1220,10 +1221,11 @@
     "name": "Justin Jefferson",
     "team": "MIN",
     "opponent": "NE",
-    "score": 16.08,
+    "score": 15.99,
     "status": null,
     "inputs": {
      "form": 16.53,
+     "team_total": -0.5,
      "matchup": 5.33,
      "targets": 12.33
     }
@@ -1245,11 +1247,11 @@
     "name": "Parker Washington",
     "team": "JAX",
     "opponent": "PIT",
-    "score": 14.24,
+    "score": 14.15,
     "status": null,
     "inputs": {
      "form": 15.59,
-     "team_total": 1.0,
+     "team_total": 0.5,
      "matchup": -1.55,
      "targets": 9.17
     }
@@ -1294,6 +1296,18 @@
     }
    },
    {
+    "name": "Tee Higgins",
+    "team": "CIN",
+    "opponent": "KC",
+    "score": 13.57,
+    "status": null,
+    "inputs": {
+     "form": 17.82,
+     "matchup": -9.86,
+     "targets": 6.17
+    }
+   },
+   {
     "name": "Chris Olave",
     "team": "NO",
     "opponent": "CAR",
@@ -1307,16 +1321,16 @@
     }
    },
    {
-    "name": "Tee Higgins",
-    "team": "CIN",
-    "opponent": "KC",
-    "score": 13.52,
+    "name": "Carnell Tate",
+    "team": "TEN",
+    "opponent": "DET",
+    "score": 13.33,
     "status": null,
     "inputs": {
-     "form": 17.82,
-     "team_total": -0.25,
-     "matchup": -9.86,
-     "targets": 6.17
+     "form": 15.29,
+     "team_total": 1.0,
+     "matchup": 1.79,
+     "targets": 7.0
     }
    },
    {
@@ -1330,19 +1344,6 @@
      "team_total": 0.5,
      "matchup": -0.92,
      "targets": 7.83
-    }
-   },
-   {
-    "name": "Carnell Tate",
-    "team": "TEN",
-    "opponent": "DET",
-    "score": 13.24,
-    "status": null,
-    "inputs": {
-     "form": 15.29,
-     "team_total": 0.5,
-     "matchup": 1.79,
-     "targets": 7.0
     }
    },
    {
@@ -1362,11 +1363,11 @@
     "name": "Mike Evans",
     "team": "SF",
     "opponent": "LA",
-    "score": 12.99,
+    "score": 12.94,
     "status": null,
     "inputs": {
      "form": 13.81,
-     "team_total": 3.75,
+     "team_total": 3.5,
      "matchup": -4.59,
      "targets": 7.33
     }
@@ -1385,29 +1386,29 @@
     }
    },
    {
-    "name": "Jameson Williams",
-    "team": "DET",
-    "opponent": "TEN",
-    "score": 12.67,
-    "status": null,
-    "inputs": {
-     "form": 12.09,
-     "team_total": 9.0,
-     "matchup": 9.79,
-     "targets": 5.0
-    }
-   },
-   {
     "name": "Drake London",
     "team": "ATL",
     "opponent": "CLE",
-    "score": 12.67,
+    "score": 12.59,
     "status": null,
     "inputs": {
      "form": 15.17,
-     "team_total": -6.5,
+     "team_total": -7.0,
      "matchup": -1.88,
      "targets": 9.0
+    }
+   },
+   {
+    "name": "Jameson Williams",
+    "team": "DET",
+    "opponent": "TEN",
+    "score": 12.58,
+    "status": null,
+    "inputs": {
+     "form": 12.09,
+     "team_total": 8.5,
+     "matchup": 9.79,
+     "targets": 5.0
     }
    },
    {
@@ -1427,25 +1428,12 @@
     "name": "Rashee Rice",
     "team": "KC",
     "opponent": "CIN",
-    "score": 12.05,
+    "score": 12.01,
     "status": null,
     "inputs": {
      "form": 12.62,
-     "team_total": 2.75,
+     "team_total": 2.5,
      "matchup": -0.87,
-     "targets": 6.5
-    }
-   },
-   {
-    "name": "DJ Moore",
-    "team": "BUF",
-    "opponent": "GB",
-    "score": 11.84,
-    "status": null,
-    "inputs": {
-     "form": 11.72,
-     "team_total": 3.5,
-     "matchup": 1.25,
      "targets": 6.5
     }
    },
@@ -1463,14 +1451,27 @@
     }
    },
    {
+    "name": "DJ Moore",
+    "team": "BUF",
+    "opponent": "GB",
+    "score": 11.84,
+    "status": null,
+    "inputs": {
+     "form": 11.72,
+     "team_total": 3.5,
+     "matchup": 1.25,
+     "targets": 6.5
+    }
+   },
+   {
     "name": "Deebo Samuel Sr.",
     "team": "SF",
     "opponent": "LA",
-    "score": 11.54,
+    "score": 11.5,
     "status": null,
     "inputs": {
      "form": 13.66,
-     "team_total": 3.75,
+     "team_total": 3.5,
      "matchup": -4.59,
      "targets": 4.0
     }
@@ -1479,11 +1480,11 @@
     "name": "KC Concepcion",
     "team": "CLE",
     "opponent": "ATL",
-    "score": 11.42,
+    "score": 11.33,
     "status": null,
     "inputs": {
      "form": 12.79,
-     "team_total": -2.0,
+     "team_total": -2.5,
      "matchup": 1.54,
      "targets": 6.5
     }
@@ -1492,11 +1493,11 @@
     "name": "Jakobi Meyers",
     "team": "JAX",
     "opponent": "PIT",
-    "score": 11.34,
+    "score": 11.25,
     "status": null,
     "inputs": {
      "form": 10.5,
-     "team_total": 1.0,
+     "team_total": 0.5,
      "matchup": -1.55,
      "targets": 8.0
     }
@@ -1544,11 +1545,11 @@
     "name": "Malik Nabers",
     "team": "NYG",
     "opponent": "SEA",
-    "score": 11.13,
+    "score": 11.17,
     "status": null,
     "inputs": {
      "form": 13.16,
-     "team_total": -6.0,
+     "team_total": -5.75,
      "matchup": -8.63,
      "targets": 8.0
     }
@@ -1557,11 +1558,11 @@
     "name": "Keenan Allen",
     "team": "SF",
     "opponent": "LA",
-    "score": 10.92,
+    "score": 10.87,
     "status": null,
     "inputs": {
      "form": 10.61,
-     "team_total": 3.75,
+     "team_total": 3.5,
      "matchup": -4.59,
      "targets": 6.0
     }
@@ -1583,11 +1584,11 @@
     "name": "Josh Downs",
     "team": "KC",
     "opponent": "CIN",
-    "score": 10.34,
+    "score": 10.3,
     "status": null,
     "inputs": {
      "form": 9.59,
-     "team_total": 2.75,
+     "team_total": 2.5,
      "matchup": -0.87,
      "targets": 5.83
     }
@@ -1632,6 +1633,19 @@
     }
    },
    {
+    "name": "Ladd McConkey",
+    "team": "LAC",
+    "opponent": "LV",
+    "score": 9.78,
+    "status": null,
+    "inputs": {
+     "form": 10.41,
+     "team_total": -2.25,
+     "matchup": 1.9,
+     "targets": 5.33
+    }
+   },
+   {
     "name": "Jaylen Waddle",
     "team": "DEN",
     "opponent": "NYJ",
@@ -1645,41 +1659,29 @@
     }
    },
    {
-    "name": "Ladd McConkey",
-    "team": "LAC",
-    "opponent": "LV",
-    "score": 9.73,
-    "status": null,
-    "inputs": {
-     "form": 10.41,
-     "team_total": -2.5,
-     "matchup": 1.9,
-     "targets": 5.33
-    }
-   },
-   {
     "name": "Tre Tucker",
     "team": "LV",
     "opponent": "LAC",
-    "score": 9.72,
+    "score": 9.67,
     "status": null,
     "inputs": {
      "form": 8.78,
-     "team_total": 1.0,
+     "team_total": 0.75,
      "matchup": 0.73,
      "targets": 5.83
     }
    },
    {
-    "name": "Jordan Addison",
-    "team": "MIN",
-    "opponent": "NE",
-    "score": 9.6,
+    "name": "Devaughn Vele",
+    "team": "NO",
+    "opponent": "CAR",
+    "score": 9.57,
     "status": null,
     "inputs": {
-     "form": 8.66,
-     "matchup": 5.33,
-     "targets": 5.67
+     "form": 10.15,
+     "team_total": -2.5,
+     "matchup": 2.68,
+     "targets": 5.17
     }
    }
   ],
@@ -1688,11 +1690,11 @@
     "name": "Brock Bowers",
     "team": "LV",
     "opponent": "LAC",
-    "score": 13.85,
+    "score": 13.8,
     "status": null,
     "inputs": {
      "form": 17.2,
-     "team_total": 1.0,
+     "team_total": 0.75,
      "matchup": -1.24,
      "targets": 7.83
     }
@@ -1701,11 +1703,11 @@
     "name": "George Kittle",
     "team": "SF",
     "opponent": "LA",
-    "score": 12.34,
+    "score": 12.29,
     "status": null,
     "inputs": {
      "form": 14.38,
-     "team_total": 3.75,
+     "team_total": 3.5,
      "matchup": -2.93,
      "targets": 7.0
     }
@@ -1714,11 +1716,11 @@
     "name": "Harold Fannin Jr.",
     "team": "CLE",
     "opponent": "ATL",
-    "score": 11.57,
+    "score": 11.49,
     "status": null,
     "inputs": {
      "form": 12.88,
-     "team_total": -2.0,
+     "team_total": -2.5,
      "matchup": -0.26,
      "targets": 8.0
     }
@@ -1740,11 +1742,11 @@
     "name": "Travis Kelce",
     "team": "KC",
     "opponent": "CIN",
-    "score": 11.03,
+    "score": 10.99,
     "status": null,
     "inputs": {
      "form": 12.37,
-     "team_total": 2.75,
+     "team_total": 2.5,
      "matchup": 0.59,
      "targets": 6.0
     }
@@ -1753,38 +1755,39 @@
     "name": "Sam LaPorta",
     "team": "DET",
     "opponent": "TEN",
-    "score": 10.22,
+    "score": 10.13,
     "status": null,
     "inputs": {
      "form": 9.38,
-     "team_total": 9.0,
+     "team_total": 8.5,
      "matchup": -0.61,
      "targets": 5.33
-    }
-   },
-   {
-    "name": "T.J. Hockenson",
-    "team": "MIN",
-    "opponent": "NE",
-    "score": 9.5,
-    "status": null,
-    "inputs": {
-     "form": 11.46,
-     "matchup": -3.11,
-     "targets": 5.67
     }
    },
    {
     "name": "Isaiah Likely",
     "team": "NYG",
     "opponent": "SEA",
-    "score": 9.38,
+    "score": 9.42,
     "status": null,
     "inputs": {
      "form": 12.61,
-     "team_total": -6.0,
+     "team_total": -5.75,
      "matchup": -2.22,
      "targets": 6.17
+    }
+   },
+   {
+    "name": "T.J. Hockenson",
+    "team": "MIN",
+    "opponent": "NE",
+    "score": 9.41,
+    "status": null,
+    "inputs": {
+     "form": 11.46,
+     "team_total": -0.5,
+     "matchup": -3.11,
+     "targets": 5.67
     }
    },
    {
@@ -1856,11 +1859,11 @@
     "name": "AJ Barner",
     "team": "SEA",
     "opponent": "NYG",
-    "score": 7.8,
+    "score": 7.76,
     "status": null,
     "inputs": {
      "form": 8.38,
-     "team_total": 1.5,
+     "team_total": 1.25,
      "matchup": 0.1,
      "targets": 4.17
     }
@@ -1892,40 +1895,40 @@
     }
    },
    {
-    "name": "Brenton Strange",
-    "team": "JAX",
-    "opponent": "PIT",
-    "score": 7.2,
-    "status": null,
-    "inputs": {
-     "form": 8.4,
-     "team_total": 1.0,
-     "matchup": -1.74,
-     "targets": 3.67
-    }
-   },
-   {
     "name": "Michael Mayer",
     "team": "LV",
     "opponent": "LAC",
-    "score": 7.18,
+    "score": 7.13,
     "status": null,
     "inputs": {
      "form": 7.76,
-     "team_total": 1.0,
+     "team_total": 0.75,
      "matchup": -1.24,
      "targets": 4.0
+    }
+   },
+   {
+    "name": "Brenton Strange",
+    "team": "JAX",
+    "opponent": "PIT",
+    "score": 7.12,
+    "status": null,
+    "inputs": {
+     "form": 8.4,
+     "team_total": 0.5,
+     "matchup": -1.74,
+     "targets": 3.67
     }
    },
    {
     "name": "Gunnar Helm",
     "team": "TEN",
     "opponent": "DET",
-    "score": 6.94,
+    "score": 7.03,
     "status": null,
     "inputs": {
      "form": 5.37,
-     "team_total": 0.5,
+     "team_total": 1.0,
      "matchup": 6.04,
      "targets": 4.17
     }
@@ -1941,19 +1944,6 @@
      "team_total": 0.5,
      "matchup": 1.51,
      "targets": 4.0
-    }
-   },
-   {
-    "name": "Kyle Pitts",
-    "team": "ATL",
-    "opponent": "CLE",
-    "score": 6.88,
-    "status": null,
-    "inputs": {
-     "form": 7.88,
-     "team_total": -6.5,
-     "matchup": 0.84,
-     "targets": 5.17
     }
    },
    {
@@ -1973,13 +1963,25 @@
     "name": "Mike Gesicki",
     "team": "CIN",
     "opponent": "KC",
-    "score": 6.75,
+    "score": 6.8,
     "status": null,
     "inputs": {
      "form": 7.51,
-     "team_total": -0.25,
      "matchup": 2.47,
      "targets": 3.17
+    }
+   },
+   {
+    "name": "Kyle Pitts",
+    "team": "ATL",
+    "opponent": "CLE",
+    "score": 6.79,
+    "status": null,
+    "inputs": {
+     "form": 7.88,
+     "team_total": -7.0,
+     "matchup": 0.84,
+     "targets": 5.17
     }
    },
    {
@@ -2012,11 +2014,11 @@
     "name": "Hunter Henry",
     "team": "NE",
     "opponent": "MIN",
-    "score": 6.32,
+    "score": 6.41,
     "status": null,
     "inputs": {
      "form": 8.87,
-     "team_total": -5.5,
+     "team_total": -5.0,
      "matchup": -2.21,
      "targets": 3.83
     }
@@ -2038,11 +2040,11 @@
     "name": "David Njoku",
     "team": "LAC",
     "opponent": "LV",
-    "score": 6.08,
+    "score": 6.12,
     "status": null,
     "inputs": {
      "form": 5.9,
-     "team_total": -2.5,
+     "team_total": -2.25,
      "matchup": 2.99,
      "targets": 3.8
     }
@@ -2051,11 +2053,11 @@
     "name": "Colby Parkinson",
     "team": "LA",
     "opponent": "SF",
-    "score": 6.08,
+    "score": 6.12,
     "status": null,
     "inputs": {
      "form": 6.38,
-     "team_total": -2.25,
+     "team_total": -2.0,
      "matchup": -0.36,
      "targets": 4.0
     }
@@ -2074,29 +2076,29 @@
     }
    },
    {
-    "name": "Pat Freiermuth",
-    "team": "PIT",
-    "opponent": "JAX",
-    "score": 5.9,
-    "status": null,
-    "inputs": {
-     "form": 8.7,
-     "team_total": -5.5,
-     "matchup": -3.45,
-     "targets": 3.5
-    }
-   },
-   {
     "name": "Max Klare",
     "team": "LA",
     "opponent": "SF",
-    "score": 5.84,
+    "score": 5.89,
     "status": null,
     "inputs": {
      "form": 8.6,
-     "team_total": -2.25,
+     "team_total": -2.0,
      "matchup": -0.36,
      "targets": 2.0
+    }
+   },
+   {
+    "name": "Pat Freiermuth",
+    "team": "PIT",
+    "opponent": "JAX",
+    "score": 5.81,
+    "status": null,
+    "inputs": {
+     "form": 8.7,
+     "team_total": -6.0,
+     "matchup": -3.45,
+     "targets": 3.5
     }
    },
    {
@@ -2116,13 +2118,26 @@
     "name": "Eli Raridon",
     "team": "NE",
     "opponent": "MIN",
-    "score": 5.54,
+    "score": 5.63,
     "status": null,
     "inputs": {
      "form": 7.62,
-     "team_total": -5.5,
+     "team_total": -5.0,
      "matchup": -2.21,
      "targets": 3.5
+    }
+   },
+   {
+    "name": "Tyler Higbee",
+    "team": "LA",
+    "opponent": "SF",
+    "score": 5.5,
+    "status": null,
+    "inputs": {
+     "form": 5.93,
+     "team_total": -2.0,
+     "matchup": -0.36,
+     "targets": 3.33
     }
    },
    {
@@ -2139,27 +2154,14 @@
     }
    },
    {
-    "name": "Tyler Higbee",
-    "team": "LA",
-    "opponent": "SF",
-    "score": 5.46,
-    "status": null,
-    "inputs": {
-     "form": 5.93,
-     "team_total": -2.25,
-     "matchup": -0.36,
-     "targets": 3.33
-    }
-   },
-   {
     "name": "Noah Gray",
     "team": "KC",
     "opponent": "CIN",
-    "score": 5.42,
+    "score": 5.38,
     "status": null,
     "inputs": {
      "form": 4.36,
-     "team_total": 2.75,
+     "team_total": 2.5,
      "matchup": 0.59,
      "targets": 2.83
     }
@@ -2178,6 +2180,19 @@
     }
    },
    {
+    "name": "Daniel Bellinger",
+    "team": "TEN",
+    "opponent": "DET",
+    "score": 5.27,
+    "status": null,
+    "inputs": {
+     "form": 3.54,
+     "team_total": 1.0,
+     "matchup": 6.04,
+     "targets": 2.67
+    }
+   },
+   {
     "name": "Josh Cuevas",
     "team": "BAL",
     "opponent": "TB",
@@ -2189,19 +2204,6 @@
      "matchup": 1.51,
      "targets": 2.67
     }
-   },
-   {
-    "name": "Daniel Bellinger",
-    "team": "TEN",
-    "opponent": "DET",
-    "score": 5.18,
-    "status": null,
-    "inputs": {
-     "form": 3.54,
-     "team_total": 0.5,
-     "matchup": 6.04,
-     "targets": 2.67
-    }
    }
   ],
   "K": [
@@ -2209,11 +2211,11 @@
     "name": "Jake Bates",
     "team": "DET",
     "opponent": "TEN",
-    "score": 9.11,
+    "score": 9.04,
     "status": null,
     "inputs": {
      "form": 8.77,
-     "team_total": 9.0,
+     "team_total": 8.5,
      "matchup": 2.61
     }
    },
@@ -2233,11 +2235,11 @@
     "name": "Cam Little",
     "team": "JAX",
     "opponent": "PIT",
-    "score": 8.23,
+    "score": 8.17,
     "status": null,
     "inputs": {
      "form": 11.13,
-     "team_total": 1.0,
+     "team_total": 0.5,
      "matchup": 1.28
     }
    },
@@ -2281,11 +2283,11 @@
     "name": "Justin Tucker",
     "team": "KC",
     "opponent": "CIN",
-    "score": 7.86,
+    "score": 7.82,
     "status": null,
     "inputs": {
      "form": 9.0,
-     "team_total": 2.75,
+     "team_total": 2.5,
      "matchup": 0.03
     }
    },
@@ -2293,11 +2295,11 @@
     "name": "Eddy Pineiro",
     "team": "SF",
     "opponent": "LA",
-    "score": 7.81,
+    "score": 7.77,
     "status": null,
     "inputs": {
      "form": 7.03,
-     "team_total": 3.75,
+     "team_total": 3.5,
      "matchup": 1.03
     }
    },
@@ -2305,11 +2307,11 @@
     "name": "Matt Gay",
     "team": "LV",
     "opponent": "LAC",
-    "score": 7.75,
+    "score": 7.72,
     "status": null,
     "inputs": {
      "form": 8.83,
-     "team_total": 1.0,
+     "team_total": 0.75,
      "matchup": 0.95
     }
    },
@@ -2362,18 +2364,6 @@
     }
    },
    {
-    "name": "Harrison Butker",
-    "team": "KC",
-    "opponent": "CIN",
-    "score": 7.43,
-    "status": null,
-    "inputs": {
-     "form": 6.67,
-     "team_total": 2.75,
-     "matchup": 0.03
-    }
-   },
-   {
     "name": "Jake Elliott",
     "team": "PHI",
     "opponent": "IND",
@@ -2383,6 +2373,18 @@
      "form": 7.34,
      "team_total": -0.25,
      "matchup": 1.53
+    }
+   },
+   {
+    "name": "Harrison Butker",
+    "team": "KC",
+    "opponent": "CIN",
+    "score": 7.4,
+    "status": null,
+    "inputs": {
+     "form": 6.67,
+     "team_total": 2.5,
+     "matchup": 0.03
     }
    },
    {
@@ -2398,17 +2400,6 @@
     }
    },
    {
-    "name": "Will Reichard",
-    "team": "MIN",
-    "opponent": "NE",
-    "score": 7.33,
-    "status": null,
-    "inputs": {
-     "form": 8.61,
-     "matchup": -0.47
-    }
-   },
-   {
     "name": "Riley Patterson",
     "team": "BAL",
     "opponent": "TB",
@@ -2421,27 +2412,26 @@
     }
    },
    {
-    "name": "Jason Myers",
-    "team": "SEA",
-    "opponent": "NYG",
-    "score": 7.31,
-    "status": null,
-    "inputs": {
-     "form": 7.83,
-     "team_total": 1.5,
-     "matchup": -0.89
-    }
-   },
-   {
     "name": "Evan McPherson",
     "team": "CIN",
     "opponent": "KC",
-    "score": 7.27,
+    "score": 7.3,
     "status": null,
     "inputs": {
      "form": 8.37,
-     "team_total": -0.25,
      "matchup": -0.39
+    }
+   },
+   {
+    "name": "Jason Myers",
+    "team": "SEA",
+    "opponent": "NYG",
+    "score": 7.28,
+    "status": null,
+    "inputs": {
+     "form": 7.83,
+     "team_total": 1.25,
+     "matchup": -0.89
     }
    },
    {
@@ -2454,6 +2444,18 @@
      "form": 10.92,
      "team_total": -2.75,
      "matchup": -1.14
+    }
+   },
+   {
+    "name": "Will Reichard",
+    "team": "MIN",
+    "opponent": "NE",
+    "score": 7.26,
+    "status": null,
+    "inputs": {
+     "form": 8.61,
+     "team_total": -0.5,
+     "matchup": -0.47
     }
    },
    {
@@ -2472,11 +2474,11 @@
     "name": "Brandon McManus",
     "team": "LA",
     "opponent": "SF",
-    "score": 7.04,
+    "score": 7.07,
     "status": null,
     "inputs": {
      "form": 8.18,
-     "team_total": -2.25,
+     "team_total": -2.0,
      "matchup": 0.03
     }
    },
@@ -2484,11 +2486,11 @@
     "name": "Cameron Dicker",
     "team": "LAC",
     "opponent": "LV",
-    "score": 7.01,
+    "score": 7.04,
     "status": null,
     "inputs": {
      "form": 9.33,
-     "team_total": -2.5,
+     "team_total": -2.25,
      "matchup": -1.14
     }
    },
@@ -2496,24 +2498,12 @@
     "name": "Joey Slye",
     "team": "TEN",
     "opponent": "DET",
-    "score": 6.96,
+    "score": 7.03,
     "status": null,
     "inputs": {
      "form": 9.15,
-     "team_total": 0.5,
+     "team_total": 1.0,
      "matchup": -3.47
-    }
-   },
-   {
-    "name": "Andre Szmyt",
-    "team": "CLE",
-    "opponent": "ATL",
-    "score": 6.95,
-    "status": null,
-    "inputs": {
-     "form": 8.56,
-     "team_total": -2.0,
-     "matchup": -1.05
     }
    },
    {
@@ -2529,14 +2519,26 @@
     }
    },
    {
+    "name": "Andre Szmyt",
+    "team": "CLE",
+    "opponent": "ATL",
+    "score": 6.88,
+    "status": null,
+    "inputs": {
+     "form": 8.56,
+     "team_total": -2.5,
+     "matchup": -1.05
+    }
+   },
+   {
     "name": "Chris Boswell",
     "team": "PIT",
     "opponent": "JAX",
-    "score": 6.68,
+    "score": 6.61,
     "status": null,
     "inputs": {
      "form": 9.09,
-     "team_total": -5.5,
+     "team_total": -6.0,
      "matchup": -0.47
     }
    },
@@ -2544,11 +2546,11 @@
     "name": "Dominic Zvada",
     "team": "NYG",
     "opponent": "SEA",
-    "score": 6.25,
+    "score": 6.29,
     "status": null,
     "inputs": {
      "form": 8.58,
-     "team_total": -6.0,
+     "team_total": -5.75,
      "matchup": -1.97
     }
    },
@@ -2556,11 +2558,11 @@
     "name": "Nick Folk",
     "team": "ATL",
     "opponent": "CLE",
-    "score": 6.18,
+    "score": 6.12,
     "status": null,
     "inputs": {
      "form": 6.48,
-     "team_total": -6.5,
+     "team_total": -7.0,
      "matchup": 0.2
     }
    },
@@ -2568,11 +2570,11 @@
     "name": "Jake Moody",
     "team": "ATL",
     "opponent": "CLE",
-    "score": 6.15,
+    "score": 6.08,
     "status": null,
     "inputs": {
      "form": 6.26,
-     "team_total": -6.5,
+     "team_total": -7.0,
      "matchup": 0.2
     }
    },
@@ -2580,11 +2582,11 @@
     "name": "Andy Borregales",
     "team": "NE",
     "opponent": "MIN",
-    "score": 5.92,
+    "score": 5.99,
     "status": null,
     "inputs": {
      "form": 7.04,
-     "team_total": -5.5,
+     "team_total": -5.0,
      "matchup": -2.64
     }
    },
@@ -2592,11 +2594,11 @@
     "name": "Joshua Karty",
     "team": "LA",
     "opponent": "SF",
-    "score": 5.9,
+    "score": 5.93,
     "status": null,
     "inputs": {
      "form": 1.96,
-     "team_total": -2.25,
+     "team_total": -2.0,
      "matchup": 0.03
     }
    },
@@ -2641,11 +2643,11 @@
     "name": "Blake Grupe",
     "team": "LA",
     "opponent": "SF",
-    "score": -0.1,
+    "score": -0.07,
     "status": "Reserve",
     "inputs": {
      "form": 6.38,
-     "team_total": -2.25,
+     "team_total": -2.0,
      "matchup": 0.03,
      "reserve": 1.0
     }
@@ -2666,16 +2668,16 @@
     "name": "CLE D/ST",
     "team": "CLE",
     "opponent": "ATL",
-    "score": 8.9,
+    "score": 9.11,
     "status": null,
     "inputs": {
-     "team_total": 6.5
+     "team_total": 7.0
     }
    },
    {
-    "name": "SEA D/ST",
-    "team": "SEA",
-    "opponent": "NYG",
+    "name": "JAX D/ST",
+    "team": "JAX",
+    "opponent": "PIT",
     "score": 8.69,
     "status": null,
     "inputs": {
@@ -2683,23 +2685,23 @@
     }
    },
    {
-    "name": "JAX D/ST",
-    "team": "JAX",
-    "opponent": "PIT",
-    "score": 8.48,
+    "name": "SEA D/ST",
+    "team": "SEA",
+    "opponent": "NYG",
+    "score": 8.59,
     "status": null,
     "inputs": {
-     "team_total": 5.5
+     "team_total": 5.75
     }
    },
    {
     "name": "MIN D/ST",
     "team": "MIN",
     "opponent": "NE",
-    "score": 8.48,
+    "score": 8.28,
     "status": null,
     "inputs": {
-     "team_total": 5.5
+     "team_total": 5.0
     }
    },
    {
@@ -2723,16 +2725,6 @@
     }
    },
    {
-    "name": "LV D/ST",
-    "team": "LV",
-    "opponent": "LAC",
-    "score": 7.23,
-    "status": null,
-    "inputs": {
-     "team_total": 2.5
-    }
-   },
-   {
     "name": "CAR D/ST",
     "team": "CAR",
     "opponent": "NO",
@@ -2743,9 +2735,19 @@
     }
    },
    {
-    "name": "SF D/ST",
-    "team": "SF",
-    "opponent": "LA",
+    "name": "ATL D/ST",
+    "team": "ATL",
+    "opponent": "CLE",
+    "score": 7.23,
+    "status": null,
+    "inputs": {
+     "team_total": 2.5
+    }
+   },
+   {
+    "name": "LV D/ST",
+    "team": "LV",
+    "opponent": "LAC",
     "score": 7.13,
     "status": null,
     "inputs": {
@@ -2753,9 +2755,9 @@
     }
    },
    {
-    "name": "ATL D/ST",
-    "team": "ATL",
-    "opponent": "CLE",
+    "name": "SF D/ST",
+    "team": "SF",
+    "opponent": "LA",
     "score": 7.02,
     "status": null,
     "inputs": {
@@ -2783,13 +2785,13 @@
     }
    },
    {
-    "name": "KC D/ST",
-    "team": "KC",
-    "opponent": "CIN",
-    "score": 6.29,
+    "name": "NE D/ST",
+    "team": "NE",
+    "opponent": "MIN",
+    "score": 6.39,
     "status": null,
     "inputs": {
-     "team_total": 0.25
+     "team_total": 0.5
     }
    },
    {
@@ -2803,9 +2805,9 @@
     }
    },
    {
-    "name": "NE D/ST",
-    "team": "NE",
-    "opponent": "MIN",
+    "name": "KC D/ST",
+    "team": "KC",
+    "opponent": "CIN",
     "score": 6.19,
     "status": null,
     "inputs": {}
@@ -2821,6 +2823,16 @@
     }
    },
    {
+    "name": "PIT D/ST",
+    "team": "PIT",
+    "opponent": "JAX",
+    "score": 5.98,
+    "status": null,
+    "inputs": {
+     "team_total": -0.5
+    }
+   },
+   {
     "name": "TB D/ST",
     "team": "TB",
     "opponent": "BAL",
@@ -2831,33 +2843,13 @@
     }
    },
    {
-    "name": "DET D/ST",
-    "team": "DET",
-    "opponent": "TEN",
-    "score": 5.98,
-    "status": null,
-    "inputs": {
-     "team_total": -0.5
-    }
-   },
-   {
-    "name": "WAS D/ST",
-    "team": "WAS",
-    "opponent": "HOU",
-    "score": 5.77,
-    "status": null,
-    "inputs": {
-     "team_total": -1.0
-    }
-   },
-   {
     "name": "LAC D/ST",
     "team": "LAC",
     "opponent": "LV",
-    "score": 5.77,
+    "score": 5.87,
     "status": null,
     "inputs": {
-     "team_total": -1.0
+     "team_total": -0.75
     }
    },
    {
@@ -2871,9 +2863,19 @@
     }
    },
    {
-    "name": "PIT D/ST",
-    "team": "PIT",
-    "opponent": "JAX",
+    "name": "WAS D/ST",
+    "team": "WAS",
+    "opponent": "HOU",
+    "score": 5.77,
+    "status": null,
+    "inputs": {
+     "team_total": -1.0
+    }
+   },
+   {
+    "name": "DET D/ST",
+    "team": "DET",
+    "opponent": "TEN",
     "score": 5.77,
     "status": null,
     "inputs": {
@@ -2884,20 +2886,20 @@
     "name": "NYG D/ST",
     "team": "NYG",
     "opponent": "SEA",
-    "score": 5.56,
+    "score": 5.66,
     "status": null,
     "inputs": {
-     "team_total": -1.5
+     "team_total": -1.25
     }
    },
    {
     "name": "CIN D/ST",
     "team": "CIN",
     "opponent": "KC",
-    "score": 5.04,
+    "score": 5.14,
     "status": null,
     "inputs": {
-     "team_total": -2.75
+     "team_total": -2.5
     }
    },
    {
@@ -2924,10 +2926,10 @@
     "name": "LA D/ST",
     "team": "LA",
     "opponent": "SF",
-    "score": 4.62,
+    "score": 4.72,
     "status": null,
     "inputs": {
-     "team_total": -3.75
+     "team_total": -3.5
     }
    },
    {
@@ -2944,10 +2946,10 @@
     "name": "TEN D/ST",
     "team": "TEN",
     "opponent": "DET",
-    "score": 2.42,
+    "score": 2.63,
     "status": null,
     "inputs": {
-     "team_total": -9.0
+     "team_total": -8.5
     }
    }
   ]
