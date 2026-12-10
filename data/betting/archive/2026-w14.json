@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "week": 14,
-  "locked_at": "2026-12-09T07:54:01.635880+00:00",
+  "locked_at": "2026-12-10T07:54:13.653928+00:00",
   "pick_rule": "ats",
   "model_version": "v2.1",
   "games": [
@@ -161,7 +161,7 @@
       "home_team": "CLE",
       "away_team": "ATL",
       "div_game": false,
-      "model_margin_home": 0.4,
+      "model_margin_home": 4.3,
       "margin_breakdown": [
         {
           "kind": "offense",
@@ -182,6 +182,11 @@
           "pts_home": 0.6
         },
         {
+          "kind": "new_qb",
+          "team": "ATL",
+          "pts_home": 0.4
+        },
+        {
           "kind": "home_field",
           "team": "CLE",
           "pts_home": 2.0
@@ -190,15 +195,20 @@
           "kind": "qb_out",
           "team": "CLE",
           "pts_home": -3.5
+        },
+        {
+          "kind": "qb_out",
+          "team": "ATL",
+          "pts_home": 3.5
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 28,
+          "off": 27,
           "def": 8
         },
         "away": {
-          "off": 27,
+          "off": 29,
           "def": 17
         }
       },
@@ -212,7 +222,7 @@
           "def": 0.61
         }
       },
-      "our_pick": "away",
+      "our_pick": "home",
       "pick_status": "pick",
       "neutral_site": false,
       "rest_days_edge_home": 0,
@@ -245,11 +255,14 @@
           "gsis_id": "00-0033537",
           "status": "Backup starting"
         },
-        "away": null
+        "away": {
+          "gsis_id": "00-0039917",
+          "status": "Backup starting"
+        }
       },
       "qb_change": {
         "home": false,
-        "away": false
+        "away": true
       },
       "playoff_race": {
         "home": "cusp",
@@ -266,25 +279,25 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Light Rain Likely",
+        "short_forecast": "Light Rain",
         "temperature_f": 51,
-        "wind": "9 to 15 mph"
+        "wind": "9 to 16 mph"
       },
-      "storyline": "The model sees close to a coin flip here. Asking CLE to win by more than 3.5 is a lot when the model has them by 0.4. Lean ATL +3.5. CLE's starting QB is out of the lineup for a lower-rated replacement \u2014 the model already docks them 3.5 points for it. About 60% of these ratings now come from 2026 games. ATL is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. CLE is also facing Kevin Stefanski, who coached CLE last season \u2014 context, not something the model scores. ATL is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Light Rain Likely, 51\u00b0F, wind 9 to 15 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "The model sees close to a coin flip here. Asking CLE to win by more than 3.5 is a lot when the model has them by 0.4. Lean ATL +3.5.",
+      "storyline": "ATL's starting QB is out of the lineup for a lower-rated replacement, and that 3.5-point adjustment is the biggest single piece of the model's number. The model is even higher on CLE than Vegas is: 4.3 points to the market's 3. CLE's own starting QB is out of the lineup for a lower-rated replacement. The model docks them 3.5 points for it and still thinks the line moved too far. About 60% of these ratings now come from 2026 games. CLE is breaking in a mostly new offensive line (0% continuity) \u2014 a real wildcard this early in the year. CLE is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. CLE is also facing Kevin Stefanski, who coached CLE last season \u2014 context, not something the model scores. ATL is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Light Rain, 51\u00b0F, wind 9 to 16 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "ATL's starting QB is out of the lineup for a lower-rated replacement, and that 3.5-point adjustment is the biggest single piece of the model's number. The model is even higher on CLE than Vegas is: 4.3 points to the market's 3.",
       "market": {
-        "spread_home": 3.5,
-        "spread_home_odds": -125,
-        "spread_away_odds": 104,
-        "moneyline_home": -206,
-        "moneyline_away": 172,
-        "total": 36.5,
-        "over_odds": -102,
-        "under_odds": -117,
+        "spread_home": 3.0,
+        "spread_home_odds": -121,
+        "spread_away_odds": 101,
+        "moneyline_home": -177,
+        "moneyline_away": 149,
+        "total": 35.5,
+        "over_odds": -113,
+        "under_odds": -106,
         "market_favorite": "home",
-        "edge_vs_market": -3.1
+        "edge_vs_market": 1.3
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_CHI_MIA",
@@ -398,25 +411,25 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Partly Sunny then Chance Rain Showers",
-        "temperature_f": 81,
-        "wind": "14 to 17 mph"
+        "short_forecast": "Partly Sunny then Chance Showers And Thunderstorms",
+        "temperature_f": 82,
+        "wind": "14 to 18 mph"
       },
-      "storyline": "MIA's #31 offense is the weak link the model keys on, up against CHI's #9 defense. Vegas and the model agree CHI should win; the model just expects MIA to keep it closer than 16.5. MIA does get 2 points of home field back. MIA has gone 4 straight games without its usual starting QB. By now MIA's 2026 numbers carry that change, so the model no longer adds a QB penalty. About 59% of these ratings now come from 2026 games. MIA brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. MIA is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. MIA is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Partly Sunny then Chance Rain Showers, 81\u00b0F, wind 14 to 17 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "MIA's #31 offense is the weak link the model keys on, up against CHI's #9 defense. Vegas and the model agree CHI should win; the model just expects MIA to keep it closer than 16.5.",
+      "storyline": "MIA's #31 offense is the weak link the model keys on, up against CHI's #9 defense. Asking CHI to win by more than 15.5 is a lot when the model has them by 8.0. Lean MIA +15.5. MIA does get 2 points of home field back. MIA has gone 4 straight games without its usual starting QB. By now MIA's 2026 numbers carry that change, so the model no longer adds a QB penalty. About 59% of these ratings now come from 2026 games. MIA brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. MIA is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. MIA is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Partly Sunny then Chance Showers And Thunderstorms, 82\u00b0F, wind 14 to 18 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "MIA's #31 offense is the weak link the model keys on, up against CHI's #9 defense. Asking CHI to win by more than 15.5 is a lot when the model has them by 8.0. Lean MIA +15.5.",
       "market": {
-        "spread_home": -16.5,
-        "spread_home_odds": -103,
-        "spread_away_odds": -117,
-        "moneyline_home": 1060,
-        "moneyline_away": -2100,
-        "total": 43.5,
-        "over_odds": -102,
-        "under_odds": -118,
+        "spread_home": -15.5,
+        "spread_home_odds": -109,
+        "spread_away_odds": -110,
+        "moneyline_home": 800,
+        "moneyline_away": -1320,
+        "total": 40.5,
+        "over_odds": -113,
+        "under_odds": -106,
         "market_favorite": "away",
-        "edge_vs_market": 8.5
+        "edge_vs_market": 7.5
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_DEN_NYJ",
@@ -525,17 +538,17 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Sunny",
-        "temperature_f": 55,
+        "short_forecast": "Mostly Sunny",
+        "temperature_f": 53,
         "wind": "1 to 7 mph"
       },
-      "storyline": "The scoreboard does most of the talking: DEN carries a +3.0 point differential per game in the model's blend, NYJ a \u22125.2. The model's DEN by 2.6 lands inside the 3-point spread, so NYJ +3 gets the lean. NYJ does get 2 points of home field back. About 60% of these ratings now come from 2026 games. NYJ brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. NYJ comes in with 7 extra days of rest \u2014 context, not something the model scores. NYJ is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Sunny, 55\u00b0F, wind 1 to 7 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "The scoreboard does most of the talking: DEN carries a +3.0 point differential per game in the model's blend, NYJ a \u22125.2. The model's DEN by 2.6 lands inside the 3-point spread, so NYJ +3 gets the lean.",
+      "storyline": "The scoreboard does most of the talking: DEN carries a +3.0 point differential per game in the model's blend, NYJ a \u22125.2. Vegas and the model agree DEN should win; the model just expects NYJ to keep it closer than 3. NYJ does get 2 points of home field back. About 60% of these ratings now come from 2026 games. NYJ brings back most of last year's offensive line (80% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. NYJ comes in with 7 extra days of rest \u2014 context, not something the model scores. NYJ is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Mostly Sunny, 53\u00b0F, wind 1 to 7 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "The scoreboard does most of the talking: DEN carries a +3.0 point differential per game in the model's blend, NYJ a \u22125.2. Vegas and the model agree DEN should win; the model just expects NYJ to keep it closer than 3.",
       "market": {
         "spread_home": -3.0,
         "spread_home_odds": -117,
         "spread_away_odds": -102,
-        "moneyline_home": 130,
+        "moneyline_home": 129,
         "moneyline_away": -153,
         "total": 42.5,
         "over_odds": -116,
@@ -543,7 +556,7 @@
         "market_favorite": "away",
         "edge_vs_market": 0.4
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_HOU_WAS",
@@ -647,25 +660,25 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Sunny",
-        "temperature_f": 58,
+        "short_forecast": "Mostly Sunny",
+        "temperature_f": 56,
         "wind": "5 to 9 mph"
       },
-      "storyline": "Start with the results. HOU sits at +3.4 points a game in the model's blended differential, against \u22122.4 for WAS. The model likes HOU too, just not by 3 \u2014 it has them by 1.6, so the lean is WAS +3. WAS does get 2 points of home field back. About 60% of these ratings now come from 2026 games. Forecast for kickoff: Sunny, 58\u00b0F, wind 5 to 9 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "Start with the results. HOU sits at +3.4 points a game in the model's blended differential, against \u22122.4 for WAS. The model likes HOU too, just not by 3 \u2014 it has them by 1.6, so the lean is WAS +3.",
+      "storyline": "Start with the results. HOU sits at +3.4 points a game in the model's blended differential, against \u22122.4 for WAS. The model's HOU by 1.6 lands inside the 3-point spread, so WAS +3 gets the lean. WAS does get 2 points of home field back. About 60% of these ratings now come from 2026 games. Forecast for kickoff: Mostly Sunny, 56\u00b0F, wind 5 to 9 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "Start with the results. HOU sits at +3.4 points a game in the model's blended differential, against \u22122.4 for WAS. The model's HOU by 1.6 lands inside the 3-point spread, so WAS +3 gets the lean.",
       "market": {
         "spread_home": -3.0,
-        "spread_home_odds": -120,
-        "spread_away_odds": 100,
-        "moneyline_home": 124,
-        "moneyline_away": -146,
+        "spread_home_odds": -109,
+        "spread_away_odds": -110,
+        "moneyline_home": 132,
+        "moneyline_away": -157,
         "total": 44.5,
         "over_odds": -113,
         "under_odds": -106,
         "market_favorite": "away",
         "edge_vs_market": 1.4
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_IND_PHI",
@@ -721,7 +734,7 @@
       ],
       "unit_ranks": {
         "home": {
-          "off": 29,
+          "off": 28,
           "def": 26
         },
         "away": {
@@ -792,25 +805,25 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Sunny",
+        "short_forecast": "Mostly Sunny",
         "temperature_f": 57,
-        "wind": "0 to 5 mph"
+        "wind": "0 to 10 mph"
       },
-      "storyline": "IND's starting QB is out of the lineup for a lower-rated replacement, and that 3.5-point adjustment is the biggest single piece of the model's number. Vegas has PHI by 2.5; the model goes well past that, to 5.8. Lean PHI \u22122.5. PHI has gone 5 straight games without its usual starting QB. By now PHI's 2026 numbers carry that change, so the model no longer adds a QB penalty. About 60% of these ratings now come from 2026 games. IND comes in with 7 extra days of rest \u2014 context, not something the model scores. PHI and IND are three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Sunny, 57\u00b0F, wind 0 to 5 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "IND's starting QB is out of the lineup for a lower-rated replacement, and that 3.5-point adjustment is the biggest single piece of the model's number. Vegas has PHI by 2.5; the model goes well past that, to 5.8. Lean PHI \u22122.5.",
+      "storyline": "The headline is under center: IND's starting QB is out of the lineup for a lower-rated replacement, which costs them 3.5 points in the model. PHI is a 2.5-point favorite, and the model thinks that's not enough \u2014 it has them by 5.8. PHI has gone 5 straight games without its usual starting QB. By now PHI's 2026 numbers carry that change, so the model no longer adds a QB penalty. About 60% of these ratings now come from 2026 games. IND comes in with 7 extra days of rest \u2014 context, not something the model scores. PHI and IND are three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Mostly Sunny, 57\u00b0F, wind 0 to 10 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "The headline is under center: IND's starting QB is out of the lineup for a lower-rated replacement, which costs them 3.5 points in the model. PHI is a 2.5-point favorite, and the model thinks that's not enough \u2014 it has them by 5.8.",
       "market": {
         "spread_home": 2.5,
-        "spread_home_odds": -111,
-        "spread_away_odds": -108,
-        "moneyline_home": -146,
-        "moneyline_away": 123,
+        "spread_home_odds": -107,
+        "spread_away_odds": -112,
+        "moneyline_home": -141,
+        "moneyline_away": 119,
         "total": 41.5,
-        "over_odds": -109,
-        "under_odds": -110,
+        "over_odds": -115,
+        "under_odds": -105,
         "market_favorite": "home",
         "edge_vs_market": 3.3
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_KC_CIN",
@@ -915,24 +928,24 @@
       "international_site": false,
       "weather": {
         "short_forecast": "Light Rain",
-        "temperature_f": 52,
+        "temperature_f": 51,
         "wind": "3 to 9 mph"
       },
-      "storyline": "It starts with KC's offense, #5 in the model's ratings, against a CIN defense that ranks #16. Vegas and the model agree KC should win; the model just expects CIN to keep it closer than 2.5. CIN does get 2 points of home field back. About 60% of these ratings now come from 2026 games. CIN brings back most of last year's offensive line (100% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. KC comes in with 3 extra days of rest \u2014 context, not something the model scores. Forecast for kickoff: Light Rain, 52\u00b0F, wind 3 to 9 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "It starts with KC's offense, #5 in the model's ratings, against a CIN defense that ranks #16. Vegas and the model agree KC should win; the model just expects CIN to keep it closer than 2.5.",
+      "storyline": "It starts with KC's offense, #5 in the model's ratings, against a CIN defense that ranks #16. Asking KC to win by more than 2.5 is a lot when the model has them by 1.5. Lean CIN +2.5. CIN does get 2 points of home field back. About 60% of these ratings now come from 2026 games. CIN brings back most of last year's offensive line (100% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. KC comes in with 3 extra days of rest \u2014 context, not something the model scores. Forecast for kickoff: Light Rain, 51\u00b0F, wind 3 to 9 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "It starts with KC's offense, #5 in the model's ratings, against a CIN defense that ranks #16. Asking KC to win by more than 2.5 is a lot when the model has them by 1.5. Lean CIN +2.5.",
       "market": {
         "spread_home": -2.5,
-        "spread_home_odds": -101,
-        "spread_away_odds": -119,
-        "moneyline_home": 121,
-        "moneyline_away": -143,
-        "total": 47.5,
-        "over_odds": -112,
-        "under_odds": -107,
+        "spread_home_odds": 100,
+        "spread_away_odds": -120,
+        "moneyline_home": 122,
+        "moneyline_away": -144,
+        "total": 46.5,
+        "over_odds": -117,
+        "under_odds": -102,
         "market_favorite": "away",
         "edge_vs_market": 1.0
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_NO_CAR",
@@ -1053,25 +1066,25 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Mostly Sunny then Chance Light Rain",
+        "short_forecast": "Mostly Cloudy then Chance Light Rain",
         "temperature_f": 60,
-        "wind": "0 to 5 mph"
+        "wind": "1 to 6 mph"
       },
-      "storyline": "The headline is under center: NO's starting QB is out of the lineup for a lower-rated replacement, which costs them 3.5 points in the model. CAR is a 5.5-point favorite, and the model thinks that's not enough \u2014 it has them by 8.2. About 61% of these ratings now come from 2026 games. CAR is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. NO lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. NO is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Mostly Sunny then Chance Light Rain, 60\u00b0F, wind 0 to 5 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline": "The headline is under center: NO's starting QB is out of the lineup for a lower-rated replacement, which costs them 3.5 points in the model. CAR is a 5.5-point favorite, and the model thinks that's not enough \u2014 it has them by 8.2. About 61% of these ratings now come from 2026 games. CAR is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. NO lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. NO is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Mostly Cloudy then Chance Light Rain, 60\u00b0F, wind 1 to 6 mph \u2014 something to watch if it turns into a run-heavy day.",
       "storyline_short": "The headline is under center: NO's starting QB is out of the lineup for a lower-rated replacement, which costs them 3.5 points in the model. CAR is a 5.5-point favorite, and the model thinks that's not enough \u2014 it has them by 8.2.",
       "market": {
         "spread_home": 5.5,
-        "spread_home_odds": -111,
-        "spread_away_odds": -108,
+        "spread_home_odds": -108,
+        "spread_away_odds": -111,
         "moneyline_home": -246,
-        "moneyline_away": 203,
+        "moneyline_away": 204,
         "total": 45.5,
-        "over_odds": -120,
-        "under_odds": 100,
+        "over_odds": -113,
+        "under_odds": -106,
         "market_favorite": "home",
         "edge_vs_market": 2.7
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_TB_BAL",
@@ -1185,25 +1198,25 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Sunny",
-        "temperature_f": 57,
+        "short_forecast": "Mostly Sunny",
+        "temperature_f": 55,
         "wind": "2 to 9 mph"
       },
-      "storyline": "By the model's ratings, this is about as even as matchups get. The model likes BAL too, just not by 2.5 \u2014 it has them by 0.5, so the lean is TB +2.5. BAL has gone 4 straight games without its usual starting QB. By now BAL's 2026 numbers carry that change, so the model no longer adds a QB penalty. About 59% of these ratings now come from 2026 games. TB brings back most of last year's offensive line (100% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. BAL comes in with 7 extra days of rest \u2014 context, not something the model scores. BAL and TB are three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Sunny, 57\u00b0F, wind 2 to 9 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline": "By the model's ratings, this is about as even as matchups get. The model likes BAL too, just not by 2.5 \u2014 it has them by 0.5, so the lean is TB +2.5. BAL has gone 4 straight games without its usual starting QB. By now BAL's 2026 numbers carry that change, so the model no longer adds a QB penalty. About 59% of these ratings now come from 2026 games. TB brings back most of last year's offensive line (100% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. BAL comes in with 7 extra days of rest \u2014 context, not something the model scores. BAL and TB are three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Forecast for kickoff: Mostly Sunny, 55\u00b0F, wind 2 to 9 mph \u2014 something to watch if it turns into a run-heavy day.",
       "storyline_short": "By the model's ratings, this is about as even as matchups get. The model likes BAL too, just not by 2.5 \u2014 it has them by 0.5, so the lean is TB +2.5.",
       "market": {
         "spread_home": 2.5,
         "spread_home_odds": -108,
         "spread_away_odds": -111,
-        "moneyline_home": -136,
-        "moneyline_away": 115,
+        "moneyline_home": -139,
+        "moneyline_away": 117,
         "total": 43.5,
         "over_odds": -107,
         "under_odds": -112,
         "market_favorite": "home",
         "edge_vs_market": -2.0
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_TEN_DET",
@@ -1307,21 +1320,21 @@
       "roof": "dome",
       "international_site": false,
       "weather": null,
-      "storyline": "Look at TEN's #31 defense: that's the hole the model sees DET's #4 offense getting through. The model is even higher on DET than Vegas is: 12.0 points to the market's 7.5. About 60% of these ratings now come from 2026 games. DET is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. TEN is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Played indoors, so weather isn't a factor here.",
-      "storyline_short": "Look at TEN's #31 defense: that's the hole the model sees DET's #4 offense getting through. The model is even higher on DET than Vegas is: 12.0 points to the market's 7.5.",
+      "storyline": "Look at TEN's #31 defense: that's the hole the model sees DET's #4 offense getting through. Vegas has DET by 9.5; the model goes a bit past that, to 12.0. Lean DET \u22129.5. About 60% of these ratings now come from 2026 games. DET is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. TEN is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Played indoors, so weather isn't a factor here.",
+      "storyline_short": "Look at TEN's #31 defense: that's the hole the model sees DET's #4 offense getting through. Vegas has DET by 9.5; the model goes a bit past that, to 12.0. Lean DET \u22129.5.",
       "market": {
-        "spread_home": 7.5,
-        "spread_home_odds": -115,
-        "spread_away_odds": -104,
-        "moneyline_home": -422,
-        "moneyline_away": 331,
+        "spread_home": 9.5,
+        "spread_home_odds": -111,
+        "spread_away_odds": -108,
+        "moneyline_home": -542,
+        "moneyline_away": 410,
         "total": 54.5,
         "over_odds": -111,
         "under_odds": -108,
         "market_favorite": "home",
-        "edge_vs_market": 4.5
+        "edge_vs_market": 2.5
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_LAC_LV",
@@ -1439,21 +1452,21 @@
       "roof": "dome",
       "international_site": false,
       "weather": null,
-      "storyline": "On paper these two grade out close \u2014 home field does most of the work for LV. Asking LV to win by more than 3 is a lot when the model has them by 2.4. Lean LAC +3. LV has gone 3 straight games without its usual starting QB. By now LV's 2026 numbers carry that change, so the model no longer adds a QB penalty. About 60% of these ratings now come from 2026 games. LAC is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. LV comes in with 7 extra days of rest \u2014 context, not something the model scores. LAC lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. LAC is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Played indoors, so weather isn't a factor here.",
-      "storyline_short": "On paper these two grade out close \u2014 home field does most of the work for LV. Asking LV to win by more than 3 is a lot when the model has them by 2.4. Lean LAC +3.",
+      "storyline": "On paper these two grade out close \u2014 home field does most of the work for LV. The model likes LV too, just not by 3 \u2014 it has them by 2.4, so the lean is LAC +3. LV has gone 3 straight games without its usual starting QB. By now LV's 2026 numbers carry that change, so the model no longer adds a QB penalty. About 60% of these ratings now come from 2026 games. LAC is breaking in a mostly new offensive line (40% continuity) \u2014 a real wildcard this early in the year. LV comes in with 7 extra days of rest \u2014 context, not something the model scores. LAC lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. LAC is three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it. Played indoors, so weather isn't a factor here.",
+      "storyline_short": "On paper these two grade out close \u2014 home field does most of the work for LV. The model likes LV too, just not by 3 \u2014 it has them by 2.4, so the lean is LAC +3.",
       "market": {
         "spread_home": 3.0,
         "spread_home_odds": -102,
         "spread_away_odds": -117,
-        "moneyline_home": -161,
+        "moneyline_home": -159,
         "moneyline_away": 135,
         "total": 43.5,
-        "over_odds": -110,
-        "under_odds": -110,
+        "over_odds": -104,
+        "under_odds": -115,
         "market_favorite": "home",
         "edge_vs_market": -0.6
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_LA_SF",
@@ -1562,24 +1575,24 @@
       "international_site": false,
       "weather": {
         "short_forecast": "Widespread Frost then Sunny",
-        "temperature_f": 60,
+        "temperature_f": 59,
         "wind": "1 to 5 mph"
       },
-      "storyline": "The matchup doing the most work: SF's #1 offense vs. LA's #4 defense, worth about 2.5 points by the model's math. The model likes SF too, just not by 5.5 \u2014 it has them by 3.0, so the lean is LA +5.5. LA isn't without answers \u2014 its #7 offense should find room against SF's #14 defense. About 60% of these ratings now come from 2026 games. LA brings back most of last year's offensive line (100% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. LA comes in with 3 extra days of rest \u2014 context, not something the model scores. LA lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. Forecast for kickoff: Widespread Frost then Sunny, 60\u00b0F, wind 1 to 5 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "The matchup doing the most work: SF's #1 offense vs. LA's #4 defense, worth about 2.5 points by the model's math. The model likes SF too, just not by 5.5 \u2014 it has them by 3.0, so the lean is LA +5.5.",
+      "storyline": "The matchup doing the most work: SF's #1 offense vs. LA's #4 defense, worth about 2.5 points by the model's math. The model's SF by 3.0 lands inside the 5.5-point spread, so LA +5.5 gets the lean. LA isn't without answers \u2014 its #7 offense should find room against SF's #14 defense. About 60% of these ratings now come from 2026 games. LA brings back most of last year's offensive line (100% continuity) \u2014 context only, since a returning line hasn't predicted a better offense in our backtests. LA comes in with 3 extra days of rest \u2014 context, not something the model scores. LA lost the last meeting between these division rivals \u2014 a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it. Forecast for kickoff: Widespread Frost then Sunny, 59\u00b0F, wind 1 to 5 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "The matchup doing the most work: SF's #1 offense vs. LA's #4 defense, worth about 2.5 points by the model's math. The model's SF by 3.0 lands inside the 5.5-point spread, so LA +5.5 gets the lean.",
       "market": {
         "spread_home": 5.5,
-        "spread_home_odds": -115,
-        "spread_away_odds": -104,
-        "moneyline_home": -268,
-        "moneyline_away": 221,
+        "spread_home_odds": -114,
+        "spread_away_odds": -106,
+        "moneyline_home": -261,
+        "moneyline_away": 215,
         "total": 46.5,
         "over_odds": -115,
         "under_odds": -104,
         "market_favorite": "home",
         "edge_vs_market": -2.5
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_NYG_SEA",
@@ -1692,21 +1705,21 @@
         "temperature_f": 49,
         "wind": "3 to 12 mph"
       },
-      "storyline": "The model trusts SEA's defense (#2) to slow NYG's #18 offense \u2014 worth about 2.5 points by its math. The model's SEA by 6.5 lands inside the 7-point spread, so NYG +7 gets the lean. About 60% of these ratings now come from 2026 games. NYG is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. NYG comes in with 1 extra day of rest \u2014 context, not something the model scores. Forecast for kickoff: Light Rain Likely, 49\u00b0F, wind 3 to 12 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "The model trusts SEA's defense (#2) to slow NYG's #18 offense \u2014 worth about 2.5 points by its math. The model's SEA by 6.5 lands inside the 7-point spread, so NYG +7 gets the lean.",
+      "storyline": "The model trusts SEA's defense (#2) to slow NYG's #18 offense \u2014 worth about 2.5 points by its math. Vegas and the model agree SEA should win; the model just expects NYG to keep it closer than 7.5. About 60% of these ratings now come from 2026 games. NYG is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet. NYG comes in with 1 extra day of rest \u2014 context, not something the model scores. Forecast for kickoff: Light Rain Likely, 49\u00b0F, wind 3 to 12 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "The model trusts SEA's defense (#2) to slow NYG's #18 offense \u2014 worth about 2.5 points by its math. Vegas and the model agree SEA should win; the model just expects NYG to keep it closer than 7.5.",
       "market": {
-        "spread_home": 7.0,
-        "spread_home_odds": -111,
-        "spread_away_odds": -108,
-        "moneyline_home": -327,
-        "moneyline_away": 264,
+        "spread_home": 7.5,
+        "spread_home_odds": -104,
+        "spread_away_odds": -116,
+        "moneyline_home": -363,
+        "moneyline_away": 290,
         "total": 40.5,
         "over_odds": -105,
         "under_odds": -115,
         "market_favorite": "home",
-        "edge_vs_market": -0.5
+        "edge_vs_market": -1.0
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_BUF_GB",
@@ -1810,12 +1823,12 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Mostly Sunny",
-        "temperature_f": 37,
-        "wind": "7 to 12 mph"
+        "short_forecast": "Sunny",
+        "temperature_f": 36,
+        "wind": "8 to 13 mph"
       },
-      "storyline": "BUF brings the #3 offense in the model's ratings and draws a GB defense ranked #11. Asking BUF to win by more than 2.5 is a lot when the model has them by 1.7. Lean GB +2.5. GB does get 2 points of home field back. About 60% of these ratings now come from 2026 games. Forecast for kickoff: Mostly Sunny, 37\u00b0F, wind 7 to 12 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "BUF brings the #3 offense in the model's ratings and draws a GB defense ranked #11. Asking BUF to win by more than 2.5 is a lot when the model has them by 1.7. Lean GB +2.5.",
+      "storyline": "BUF brings the #3 offense in the model's ratings and draws a GB defense ranked #11. The model likes BUF too, just not by 2.5 \u2014 it has them by 1.7, so the lean is GB +2.5. GB does get 2 points of home field back. About 60% of these ratings now come from 2026 games. Forecast for kickoff: Sunny, 36\u00b0F, wind 8 to 13 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "BUF brings the #3 offense in the model's ratings and draws a GB defense ranked #11. The model likes BUF too, just not by 2.5 \u2014 it has them by 1.7, so the lean is GB +2.5.",
       "market": {
         "spread_home": -2.5,
         "spread_home_odds": -105,
@@ -1828,7 +1841,7 @@
         "market_favorite": "away",
         "edge_vs_market": 0.8
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     },
     {
       "game_id": "2026_14_PIT_JAX",
@@ -1946,24 +1959,24 @@
       "international_site": false,
       "weather": {
         "short_forecast": "Showers And Thunderstorms",
-        "temperature_f": 71,
-        "wind": "14 to 17 mph"
+        "temperature_f": 72,
+        "wind": "12 to 20 mph"
       },
-      "storyline": "The headline is under center: PIT's starting QB is out of the lineup for a lower-rated replacement, which costs them 3.5 points in the model. JAX is a 6.5-point favorite, and the model thinks that's not enough \u2014 it has them by 11.2. About 59% of these ratings now come from 2026 games. Forecast for kickoff: Showers And Thunderstorms, 71\u00b0F, wind 14 to 17 mph \u2014 something to watch if it turns into a run-heavy day.",
-      "storyline_short": "The headline is under center: PIT's starting QB is out of the lineup for a lower-rated replacement, which costs them 3.5 points in the model. JAX is a 6.5-point favorite, and the model thinks that's not enough \u2014 it has them by 11.2.",
+      "storyline": "PIT's starting QB is out of the lineup for a lower-rated replacement, and that 3.5-point adjustment is the biggest single piece of the model's number. The model is even higher on JAX than Vegas is: 11.2 points to the market's 6.5. About 59% of these ratings now come from 2026 games. Forecast for kickoff: Showers And Thunderstorms, 72\u00b0F, wind 12 to 20 mph \u2014 something to watch if it turns into a run-heavy day.",
+      "storyline_short": "PIT's starting QB is out of the lineup for a lower-rated replacement, and that 3.5-point adjustment is the biggest single piece of the model's number. The model is even higher on JAX than Vegas is: 11.2 points to the market's 6.5.",
       "market": {
         "spread_home": 6.5,
         "spread_home_odds": -112,
         "spread_away_odds": -107,
-        "moneyline_home": -301,
-        "moneyline_away": 245,
-        "total": 39.5,
-        "over_odds": -107,
-        "under_odds": -112,
+        "moneyline_home": -298,
+        "moneyline_away": 243,
+        "total": 38.5,
+        "over_odds": -109,
+        "under_odds": -110,
         "market_favorite": "home",
         "edge_vs_market": 4.7
       },
-      "locked_at": "2026-12-09T07:54:01.635880+00:00"
+      "locked_at": "2026-12-10T07:54:13.653928+00:00"
     }
   ]
 }
