@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-12T09:27:24.949594+00:00"
+  "generated_at": "2026-12-12T15:33:21.280210+00:00"
  },
  "season": 2026,
  "week": 14,
@@ -91,11 +91,11 @@
     "name": "Caleb Williams",
     "team": "CHI",
     "opponent": "MIA",
-    "score": 19.53,
+    "score": 19.76,
     "status": null,
     "inputs": {
      "form": 18.69,
-     "team_total": 5.5,
+     "team_total": 6.0,
      "matchup": 0.05,
      "carries": 3.67
     }
@@ -415,11 +415,11 @@
     "name": "Kyle McCord",
     "team": "MIA",
     "opponent": "CHI",
-    "score": 9.92,
+    "score": 10.15,
     "status": null,
     "inputs": {
      "form": 9.59,
-     "team_total": -10.0,
+     "team_total": -9.5,
      "matchup": 0.4,
      "carries": 1.5
     }
@@ -428,11 +428,11 @@
     "name": "Case Keenum",
     "team": "CHI",
     "opponent": "MIA",
-    "score": 5.34,
+    "score": 5.57,
     "status": "Backup",
     "inputs": {
      "form": 13.6,
-     "team_total": 5.5,
+     "team_total": 6.0,
      "matchup": 0.05,
      "carries": 2.5,
      "not_starter": 1.0
@@ -456,11 +456,11 @@
     "name": "Tyson Bagent",
     "team": "CHI",
     "opponent": "MIA",
-    "score": 3.2,
+    "score": 3.43,
     "status": "Backup",
     "inputs": {
      "form": 2.95,
-     "team_total": 5.5,
+     "team_total": 6.0,
      "matchup": 0.05,
      "carries": 2.33,
      "not_starter": 1.0
@@ -851,11 +851,11 @@
     "name": "D'Andre Swift",
     "team": "CHI",
     "opponent": "MIA",
-    "score": 12.03,
+    "score": 12.16,
     "status": "Questionable",
     "inputs": {
      "form": 15.88,
-     "team_total": 5.5,
+     "team_total": 6.0,
      "matchup": 2.73,
      "targets": 3.17,
      "carries": 15.83,
@@ -877,6 +877,20 @@
     }
    },
    {
+    "name": "Kyle Monangai",
+    "team": "CHI",
+    "opponent": "MIA",
+    "score": 11.92,
+    "status": null,
+    "inputs": {
+     "form": 10.8,
+     "team_total": 6.0,
+     "matchup": 2.73,
+     "targets": 1.17,
+     "carries": 13.0
+    }
+   },
+   {
     "name": "Emanuel Wilson",
     "team": "SEA",
     "opponent": "NYG",
@@ -888,20 +902,6 @@
      "matchup": -1.43,
      "targets": 1.5,
      "carries": 17.0
-    }
-   },
-   {
-    "name": "Kyle Monangai",
-    "team": "CHI",
-    "opponent": "MIA",
-    "score": 11.79,
-    "status": null,
-    "inputs": {
-     "form": 10.8,
-     "team_total": 5.5,
-     "matchup": 2.73,
-     "targets": 1.17,
-     "carries": 13.0
     }
    },
    {
@@ -922,11 +922,11 @@
     "name": "Dameon Pierce",
     "team": "CHI",
     "opponent": "MIA",
-    "score": 11.22,
+    "score": 11.34,
     "status": null,
     "inputs": {
      "form": 6.29,
-     "team_total": 5.5,
+     "team_total": 6.0,
      "matchup": 2.73,
      "targets": 3.67,
      "carries": 12.33
@@ -1306,11 +1306,11 @@
     "name": "Rome Odunze",
     "team": "CHI",
     "opponent": "MIA",
-    "score": 13.37,
+    "score": 13.46,
     "status": null,
     "inputs": {
      "form": 14.71,
-     "team_total": 5.5,
+     "team_total": 6.0,
      "matchup": -2.89,
      "targets": 6.33
     }
@@ -1384,11 +1384,11 @@
     "name": "Luther Burden III",
     "team": "CHI",
     "opponent": "MIA",
-    "score": 12.46,
+    "score": 12.55,
     "status": null,
     "inputs": {
      "form": 12.65,
-     "team_total": 5.5,
+     "team_total": 6.0,
      "matchup": -2.89,
      "targets": 6.5
     }
@@ -1653,6 +1653,19 @@
     }
    },
    {
+    "name": "Caleb Douglas",
+    "team": "MIA",
+    "opponent": "CHI",
+    "score": 9.18,
+    "status": null,
+    "inputs": {
+     "form": 9.86,
+     "team_total": -9.5,
+     "matchup": -1.41,
+     "targets": 7.83
+    }
+   },
+   {
     "name": "Puka Nacua",
     "team": "LA",
     "opponent": "SF",
@@ -1664,19 +1677,6 @@
      "matchup": 2.11,
      "targets": 14.0,
      "reserve": 1.0
-    }
-   },
-   {
-    "name": "Caleb Douglas",
-    "team": "MIA",
-    "opponent": "CHI",
-    "score": 9.09,
-    "status": null,
-    "inputs": {
-     "form": 9.86,
-     "team_total": -10.0,
-     "matchup": -1.41,
-     "targets": 7.83
     }
    },
    {
@@ -2072,6 +2072,19 @@
     }
    },
    {
+    "name": "Greg Dulcich",
+    "team": "MIA",
+    "opponent": "CHI",
+    "score": 5.24,
+    "status": null,
+    "inputs": {
+     "form": 6.66,
+     "team_total": -9.5,
+     "matchup": -2.16,
+     "targets": 4.83
+    }
+   },
+   {
     "name": "Darren Waller",
     "team": "CAR",
     "opponent": "NO",
@@ -2083,6 +2096,19 @@
      "matchup": 1.38,
      "targets": 4.17,
      "questionable": 1.0
+    }
+   },
+   {
+    "name": "Stephen Carlson",
+    "team": "CHI",
+    "opponent": "MIA",
+    "score": 5.21,
+    "status": null,
+    "inputs": {
+     "form": 2.67,
+     "team_total": 6.0,
+     "matchup": 1.34,
+     "targets": 2.67
     }
    },
    {
@@ -2109,32 +2135,6 @@
      "team_total": 1.75,
      "matchup": 5.88,
      "targets": 1.83
-    }
-   },
-   {
-    "name": "Greg Dulcich",
-    "team": "MIA",
-    "opponent": "CHI",
-    "score": 5.15,
-    "status": null,
-    "inputs": {
-     "form": 6.66,
-     "team_total": -10.0,
-     "matchup": -2.16,
-     "targets": 4.83
-    }
-   },
-   {
-    "name": "Stephen Carlson",
-    "team": "CHI",
-    "opponent": "MIA",
-    "score": 5.12,
-    "status": null,
-    "inputs": {
-     "form": 2.67,
-     "team_total": 5.5,
-     "matchup": 1.34,
-     "targets": 2.67
     }
    },
    {
@@ -2233,11 +2233,11 @@
     "name": "Cairo Santos",
     "team": "CHI",
     "opponent": "MIA",
-    "score": 8.51,
+    "score": 8.58,
     "status": null,
     "inputs": {
      "form": 9.18,
-     "team_total": 5.5,
+     "team_total": 6.0,
      "matchup": 1.44
     }
    },
@@ -2593,11 +2593,11 @@
     "name": "Zane Gonzalez",
     "team": "MIA",
     "opponent": "CHI",
-    "score": 5.48,
+    "score": 5.55,
     "status": null,
     "inputs": {
      "form": 7.85,
-     "team_total": -10.0,
+     "team_total": -9.5,
      "matchup": -2.56
     }
    },
@@ -2618,11 +2618,11 @@
     "name": "Daniel Carlson",
     "team": "MIA",
     "opponent": "CHI",
-    "score": 5.25,
+    "score": 5.32,
     "status": null,
     "inputs": {
      "form": 6.61,
-     "team_total": -10.0,
+     "team_total": -9.5,
      "matchup": -2.56
     }
    },
@@ -2645,10 +2645,10 @@
     "name": "CHI D/ST",
     "team": "CHI",
     "opponent": "MIA",
-    "score": 10.37,
+    "score": 10.16,
     "status": null,
     "inputs": {
-     "team_total": 10.0
+     "team_total": 9.5
     }
    },
    {
@@ -2732,9 +2732,9 @@
     }
    },
    {
-    "name": "SF D/ST",
-    "team": "SF",
-    "opponent": "LA",
+    "name": "BAL D/ST",
+    "team": "BAL",
+    "opponent": "TB",
     "score": 7.02,
     "status": null,
     "inputs": {
@@ -2742,9 +2742,9 @@
     }
    },
    {
-    "name": "BAL D/ST",
-    "team": "BAL",
-    "opponent": "TB",
+    "name": "SF D/ST",
+    "team": "SF",
+    "opponent": "LA",
     "score": 7.02,
     "status": null,
     "inputs": {
@@ -2780,16 +2780,6 @@
     "inputs": {}
    },
    {
-    "name": "IND D/ST",
-    "team": "IND",
-    "opponent": "PHI",
-    "score": 6.08,
-    "status": null,
-    "inputs": {
-     "team_total": -0.25
-    }
-   },
-   {
     "name": "NYJ D/ST",
     "team": "NYJ",
     "opponent": "DEN",
@@ -2800,9 +2790,19 @@
     }
    },
    {
-    "name": "TB D/ST",
-    "team": "TB",
-    "opponent": "BAL",
+    "name": "IND D/ST",
+    "team": "IND",
+    "opponent": "PHI",
+    "score": 6.08,
+    "status": null,
+    "inputs": {
+     "team_total": -0.25
+    }
+   },
+   {
+    "name": "KC D/ST",
+    "team": "KC",
+    "opponent": "CIN",
     "score": 5.98,
     "status": null,
     "inputs": {
@@ -2810,9 +2810,9 @@
     }
    },
    {
-    "name": "KC D/ST",
-    "team": "KC",
-    "opponent": "CIN",
+    "name": "TB D/ST",
+    "team": "TB",
+    "opponent": "BAL",
     "score": 5.98,
     "status": null,
     "inputs": {
@@ -2860,9 +2860,9 @@
     }
    },
    {
-    "name": "NO D/ST",
-    "team": "NO",
-    "opponent": "CAR",
+    "name": "CIN D/ST",
+    "team": "CIN",
+    "opponent": "KC",
     "score": 4.93,
     "status": null,
     "inputs": {
@@ -2870,9 +2870,9 @@
     }
    },
    {
-    "name": "CIN D/ST",
-    "team": "CIN",
-    "opponent": "KC",
+    "name": "NO D/ST",
+    "team": "NO",
+    "opponent": "CAR",
     "score": 4.93,
     "status": null,
     "inputs": {
@@ -2903,10 +2903,10 @@
     "name": "MIA D/ST",
     "team": "MIA",
     "opponent": "CHI",
-    "score": 3.89,
+    "score": 3.68,
     "status": null,
     "inputs": {
-     "team_total": -5.5
+     "team_total": -6.0
     }
    },
    {

@@ -2,7 +2,7 @@
  "season": 2026,
  "week": 14,
  "start_score_version": "v2",
- "locked_at": "2026-12-12T09:27:24.840245+00:00",
+ "locked_at": "2026-12-12T15:33:21.185751+00:00",
  "rankings": {
   "ppr": {
    "QB": [
@@ -25,9 +25,9 @@
      "position": "QB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 19.53,
+     "start_score": 19.76,
      "recent_ppg": 18.65,
-     "matchup_adj": 2.55,
+     "matchup_adj": 2.78,
      "injury_status": null,
      "market_rank": 6.26,
      "rostered_pct": 94.1
@@ -350,9 +350,9 @@
      "position": "QB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 9.92,
+     "start_score": 10.15,
      "recent_ppg": 9.59,
-     "matchup_adj": -4.6,
+     "matchup_adj": -4.37,
      "injury_status": null,
      "market_rank": 31.27,
      "rostered_pct": 2.1
@@ -363,9 +363,9 @@
      "position": "QB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 5.34,
+     "start_score": 5.57,
      "recent_ppg": 13.6,
-     "matchup_adj": 2.55,
+     "matchup_adj": 2.78,
      "injury_status": "Backup",
      "market_rank": 57.5,
      "rostered_pct": 0.2
@@ -389,9 +389,9 @@
      "position": "QB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 3.2,
+     "start_score": 3.43,
      "recent_ppg": 4.05,
-     "matchup_adj": 2.55,
+     "matchup_adj": 2.78,
      "injury_status": "Backup",
      "market_rank": 40.0,
      "rostered_pct": 0.3
@@ -831,9 +831,9 @@
      "position": "QB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -3.43,
+     "start_score": -3.2,
      "recent_ppg": 13.47,
-     "matchup_adj": -4.6,
+     "matchup_adj": -4.37,
      "injury_status": "Questionable",
      "market_rank": 29.57,
      "rostered_pct": 10.7
@@ -1067,9 +1067,9 @@
      "position": "RB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 12.03,
+     "start_score": 12.16,
      "recent_ppg": 16.15,
-     "matchup_adj": 1.45,
+     "matchup_adj": 1.57,
      "injury_status": "Questionable",
      "market_rank": 15.55,
      "rostered_pct": 97.7
@@ -1088,6 +1088,19 @@
      "rostered_pct": 95.7
     },
     {
+     "player_id": "00-0040236",
+     "name": "Kyle Monangai",
+     "position": "RB",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 11.92,
+     "recent_ppg": 11.42,
+     "matchup_adj": 1.57,
+     "injury_status": null,
+     "market_rank": 27.08,
+     "rostered_pct": 78.4
+    },
+    {
      "player_id": "00-0038797",
      "name": "Emanuel Wilson",
      "position": "RB",
@@ -1099,19 +1112,6 @@
      "injury_status": null,
      "market_rank": 46.53,
      "rostered_pct": 23.7
-    },
-    {
-     "player_id": "00-0040236",
-     "name": "Kyle Monangai",
-     "position": "RB",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 11.79,
-     "recent_ppg": 11.42,
-     "matchup_adj": 1.45,
-     "injury_status": null,
-     "market_rank": 27.08,
-     "rostered_pct": 78.4
     },
     {
      "player_id": "00-0037840",
@@ -1132,9 +1132,9 @@
      "position": "RB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 11.22,
+     "start_score": 11.34,
      "recent_ppg": 10.0,
-     "matchup_adj": 1.45,
+     "matchup_adj": 1.57,
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
@@ -1452,6 +1452,19 @@
      "rostered_pct": 13.1
     },
     {
+     "player_id": "00-0036020",
+     "name": "Salvon Ahmed",
+     "position": "RB",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 7.16,
+     "recent_ppg": 4.83,
+     "matchup_adj": 1.57,
+     "injury_status": null,
+     "market_rank": 58.56,
+     "rostered_pct": 0.0
+    },
+    {
      "player_id": "00-0039811",
      "name": "MarShawn Lloyd",
      "position": "RB",
@@ -1465,17 +1478,17 @@
      "rostered_pct": 19.1
     },
     {
-     "player_id": "00-0036020",
-     "name": "Salvon Ahmed",
+     "player_id": "00-0039021",
+     "name": "Roschon Johnson",
      "position": "RB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 7.04,
-     "recent_ppg": 4.83,
-     "matchup_adj": 1.45,
+     "start_score": 7.09,
+     "recent_ppg": 4.38,
+     "matchup_adj": 1.57,
      "injury_status": null,
-     "market_rank": 58.56,
-     "rostered_pct": 0.0
+     "market_rank": 83.22,
+     "rostered_pct": 2.8
     },
     {
      "player_id": "00-0036139",
@@ -1489,19 +1502,6 @@
      "injury_status": null,
      "market_rank": 62.93,
      "rostered_pct": 69.6
-    },
-    {
-     "player_id": "00-0039021",
-     "name": "Roschon Johnson",
-     "position": "RB",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 6.97,
-     "recent_ppg": 4.38,
-     "matchup_adj": 1.45,
-     "injury_status": null,
-     "market_rank": 83.22,
-     "rostered_pct": 2.8
     },
     {
      "player_id": "00-0040878",
@@ -2102,6 +2102,19 @@
      "rostered_pct": 0.0
     },
     {
+     "player_id": "00-0039874",
+     "name": "Jaylen Wright",
+     "position": "RB",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 2.28,
+     "recent_ppg": 1.38,
+     "matchup_adj": -2.32,
+     "injury_status": null,
+     "market_rank": 57.23,
+     "rostered_pct": 4.3
+    },
+    {
      "player_id": "00-0038614",
      "name": "Scott Matlock",
      "position": "RB",
@@ -2126,19 +2139,6 @@
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
-    },
-    {
-     "player_id": "00-0039874",
-     "name": "Jaylen Wright",
-     "position": "RB",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 2.16,
-     "recent_ppg": 1.38,
-     "matchup_adj": -2.44,
-     "injury_status": null,
-     "market_rank": 57.23,
-     "rostered_pct": 4.3
     },
     {
      "player_id": "00-0035567",
@@ -2245,6 +2245,32 @@
      "rostered_pct": 0.1
     },
     {
+     "player_id": "00-0041436",
+     "name": "DJ Herman",
+     "position": "RB",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 1.14,
+     "recent_ppg": 1.72,
+     "matchup_adj": -2.32,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
+     "player_id": "00-0038930",
+     "name": "Carlos Washington",
+     "position": "RB",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 1.08,
+     "recent_ppg": 1.8,
+     "matchup_adj": -2.32,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
      "player_id": "00-0038409",
      "name": "Lew Nichols III",
      "position": "RB",
@@ -2256,19 +2282,6 @@
      "injury_status": null,
      "market_rank": 81.33,
      "rostered_pct": 0.0
-    },
-    {
-     "player_id": "00-0041436",
-     "name": "DJ Herman",
-     "position": "RB",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 1.02,
-     "recent_ppg": 1.72,
-     "matchup_adj": -2.44,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
     },
     {
      "player_id": "00-0041376",
@@ -2284,27 +2297,14 @@
      "rostered_pct": null
     },
     {
-     "player_id": "00-0038930",
-     "name": "Carlos Washington",
-     "position": "RB",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 0.96,
-     "recent_ppg": 1.8,
-     "matchup_adj": -2.44,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
-    },
-    {
      "player_id": "00-0041096",
      "name": "Kaytron Allen",
      "position": "RB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 0.81,
+     "start_score": 0.93,
      "recent_ppg": 1.51,
-     "matchup_adj": -2.44,
+     "matchup_adj": -2.32,
      "injury_status": null,
      "market_rank": 64.79,
      "rostered_pct": 1.3
@@ -2367,9 +2367,9 @@
      "position": "RB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -1.67,
+     "start_score": -1.54,
      "recent_ppg": 8.2,
-     "matchup_adj": -2.44,
+     "matchup_adj": -2.32,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -2419,9 +2419,9 @@
      "position": "RB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -4.27,
+     "start_score": -4.15,
      "recent_ppg": 11.0,
-     "matchup_adj": -2.44,
+     "matchup_adj": -2.32,
      "injury_status": "Doubtful",
      "market_rank": 33.78,
      "rostered_pct": 87.4
@@ -2497,9 +2497,9 @@
      "position": "RB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": -7.56,
+     "start_score": -7.44,
      "recent_ppg": 0.0,
-     "matchup_adj": 1.45,
+     "matchup_adj": 1.57,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -2707,9 +2707,9 @@
      "position": "WR",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 13.37,
+     "start_score": 13.46,
      "recent_ppg": 15.14,
-     "matchup_adj": 0.83,
+     "matchup_adj": 0.91,
      "injury_status": null,
      "market_rank": 18.97,
      "rostered_pct": 91.4
@@ -2785,9 +2785,9 @@
      "position": "WR",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 12.46,
+     "start_score": 12.55,
      "recent_ppg": 13.34,
-     "matchup_adj": 0.83,
+     "matchup_adj": 0.91,
      "injury_status": null,
      "market_rank": 17.53,
      "rostered_pct": 95.3
@@ -3053,6 +3053,19 @@
      "rostered_pct": 38.5
     },
     {
+     "player_id": "00-0041523",
+     "name": "Caleb Douglas",
+     "position": "WR",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 9.18,
+     "recent_ppg": 9.86,
+     "matchup_adj": -1.68,
+     "injury_status": null,
+     "market_rank": 32.29,
+     "rostered_pct": 48.5
+    },
+    {
      "player_id": "00-0039075",
      "name": "Puka Nacua",
      "position": "WR",
@@ -3064,19 +3077,6 @@
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
-    },
-    {
-     "player_id": "00-0041523",
-     "name": "Caleb Douglas",
-     "position": "WR",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 9.09,
-     "recent_ppg": 9.86,
-     "matchup_adj": -1.76,
-     "injury_status": null,
-     "market_rank": 32.29,
-     "rostered_pct": 48.5
     },
     {
      "player_id": "00-0039849",
@@ -3118,19 +3118,6 @@
      "rostered_pct": 87.6
     },
     {
-     "player_id": "00-0041029",
-     "name": "Jordyn Tyson",
-     "position": "WR",
-     "team": "NO",
-     "opponent": "CAR",
-     "start_score": 8.68,
-     "recent_ppg": 7.72,
-     "matchup_adj": -0.32,
-     "injury_status": null,
-     "market_rank": 41.21,
-     "rostered_pct": 71.6
-    },
-    {
      "player_id": "00-0040170",
      "name": "Elic Ayomanor",
      "position": "WR",
@@ -3142,6 +3129,19 @@
      "injury_status": null,
      "market_rank": 42.76,
      "rostered_pct": 23.6
+    },
+    {
+     "player_id": "00-0041029",
+     "name": "Jordyn Tyson",
+     "position": "WR",
+     "team": "NO",
+     "opponent": "CAR",
+     "start_score": 8.68,
+     "recent_ppg": 7.72,
+     "matchup_adj": -0.32,
+     "injury_status": null,
+     "market_rank": 41.21,
+     "rostered_pct": 71.6
     },
     {
      "player_id": "00-0041037",
@@ -3209,6 +3209,19 @@
      "rostered_pct": 18.8
     },
     {
+     "player_id": "00-0032464",
+     "name": "Kalif Raymond",
+     "position": "WR",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 8.06,
+     "recent_ppg": 5.43,
+     "matchup_adj": 0.91,
+     "injury_status": null,
+     "market_rank": 63.86,
+     "rostered_pct": 6.5
+    },
+    {
      "player_id": "00-0040669",
      "name": "Isaac TeSlaa",
      "position": "WR",
@@ -3233,19 +3246,6 @@
      "injury_status": null,
      "market_rank": 48.29,
      "rostered_pct": 17.8
-    },
-    {
-     "player_id": "00-0032464",
-     "name": "Kalif Raymond",
-     "position": "WR",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 7.98,
-     "recent_ppg": 5.43,
-     "matchup_adj": 0.83,
-     "injury_status": null,
-     "market_rank": 63.86,
-     "rostered_pct": 6.5
     },
     {
      "player_id": "00-0032775",
@@ -3560,19 +3560,6 @@
      "rostered_pct": 37.1
     },
     {
-     "player_id": "00-0034837",
-     "name": "Calvin Ridley",
-     "position": "WR",
-     "team": "TEN",
-     "opponent": "DET",
-     "start_score": 6.45,
-     "recent_ppg": 4.62,
-     "matchup_adj": -0.06,
-     "injury_status": null,
-     "market_rank": 83.88,
-     "rostered_pct": 2.5
-    },
-    {
      "player_id": "00-0039893",
      "name": "Brian Thomas Jr.",
      "position": "WR",
@@ -3586,6 +3573,32 @@
      "rostered_pct": 28.4
     },
     {
+     "player_id": "00-0034837",
+     "name": "Calvin Ridley",
+     "position": "WR",
+     "team": "TEN",
+     "opponent": "DET",
+     "start_score": 6.45,
+     "recent_ppg": 4.62,
+     "matchup_adj": -0.06,
+     "injury_status": null,
+     "market_rank": 83.88,
+     "rostered_pct": 2.5
+    },
+    {
+     "player_id": "00-0041051",
+     "name": "Zavion Thomas",
+     "position": "WR",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 6.43,
+     "recent_ppg": 3.82,
+     "matchup_adj": 0.91,
+     "injury_status": null,
+     "market_rank": 89.13,
+     "rostered_pct": 0.8
+    },
+    {
      "player_id": "00-0036252",
      "name": "Michael Pittman",
      "position": "WR",
@@ -3597,19 +3610,6 @@
      "injury_status": null,
      "market_rank": 85.09,
      "rostered_pct": 27.8
-    },
-    {
-     "player_id": "00-0041051",
-     "name": "Zavion Thomas",
-     "position": "WR",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 6.35,
-     "recent_ppg": 3.82,
-     "matchup_adj": 0.83,
-     "injury_status": null,
-     "market_rank": 89.13,
-     "rostered_pct": 0.8
     },
     {
      "player_id": "00-0035662",
@@ -3807,19 +3807,6 @@
      "rostered_pct": 5.8
     },
     {
-     "player_id": "00-0041069",
-     "name": "Colbie Young",
-     "position": "WR",
-     "team": "CIN",
-     "opponent": "KC",
-     "start_score": 5.28,
-     "recent_ppg": 4.14,
-     "matchup_adj": -0.3,
-     "injury_status": null,
-     "market_rank": 118.24,
-     "rostered_pct": 0.1
-    },
-    {
      "player_id": "00-0038839",
      "name": "Mitchell Tinsley",
      "position": "WR",
@@ -3844,6 +3831,19 @@
      "injury_status": null,
      "market_rank": 141.89,
      "rostered_pct": 0.0
+    },
+    {
+     "player_id": "00-0041069",
+     "name": "Colbie Young",
+     "position": "WR",
+     "team": "CIN",
+     "opponent": "KC",
+     "start_score": 5.28,
+     "recent_ppg": 4.14,
+     "matchup_adj": -0.3,
+     "injury_status": null,
+     "market_rank": 118.24,
+     "rostered_pct": 0.1
     },
     {
      "player_id": "00-0040184",
@@ -3937,6 +3937,19 @@
      "rostered_pct": 0.1
     },
     {
+     "player_id": "00-0041525",
+     "name": "Chris Bell",
+     "position": "WR",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 4.95,
+     "recent_ppg": 4.56,
+     "matchup_adj": -1.68,
+     "injury_status": null,
+     "market_rank": 71.89,
+     "rostered_pct": 2.2
+    },
+    {
      "player_id": "00-0040876",
      "name": "Elijah Sarratt",
      "position": "WR",
@@ -3961,19 +3974,6 @@
      "injury_status": null,
      "market_rank": 91.09,
      "rostered_pct": 0.8
-    },
-    {
-     "player_id": "00-0041525",
-     "name": "Chris Bell",
-     "position": "WR",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 4.86,
-     "recent_ppg": 4.56,
-     "matchup_adj": -1.76,
-     "injury_status": null,
-     "market_rank": 71.89,
-     "rostered_pct": 2.2
     },
     {
      "player_id": "00-0039451",
@@ -4067,6 +4067,19 @@
      "rostered_pct": null
     },
     {
+     "player_id": "00-0040277",
+     "name": "Jahdae Walker",
+     "position": "WR",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 4.52,
+     "recent_ppg": 0.44,
+     "matchup_adj": 0.91,
+     "injury_status": null,
+     "market_rank": 129.54,
+     "rostered_pct": 0.1
+    },
+    {
      "player_id": "00-0040298",
      "name": "Andrew Armstrong",
      "position": "WR",
@@ -4091,19 +4104,6 @@
      "injury_status": null,
      "market_rank": 117.0,
      "rostered_pct": 0.0
-    },
-    {
-     "player_id": "00-0040277",
-     "name": "Jahdae Walker",
-     "position": "WR",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 4.44,
-     "recent_ppg": 0.44,
-     "matchup_adj": 0.83,
-     "injury_status": null,
-     "market_rank": 129.54,
-     "rostered_pct": 0.1
     },
     {
      "player_id": "00-0039365",
@@ -4145,19 +4145,6 @@
      "rostered_pct": 0.1
     },
     {
-     "player_id": "00-0041399",
-     "name": "CJ Daniels",
-     "position": "WR",
-     "team": "LA",
-     "opponent": "SF",
-     "start_score": 4.27,
-     "recent_ppg": 1.6,
-     "matchup_adj": -0.26,
-     "injury_status": null,
-     "market_rank": 102.03,
-     "rostered_pct": 1.3
-    },
-    {
      "player_id": "00-0038359",
      "name": "Xavier Smith",
      "position": "WR",
@@ -4169,6 +4156,19 @@
      "injury_status": null,
      "market_rank": 102.96,
      "rostered_pct": 0.1
+    },
+    {
+     "player_id": "00-0041399",
+     "name": "CJ Daniels",
+     "position": "WR",
+     "team": "LA",
+     "opponent": "SF",
+     "start_score": 4.27,
+     "recent_ppg": 1.6,
+     "matchup_adj": -0.26,
+     "injury_status": null,
+     "market_rank": 102.03,
+     "rostered_pct": 1.3
     },
     {
      "player_id": "00-0041176",
@@ -4249,19 +4249,6 @@
      "rostered_pct": null
     },
     {
-     "player_id": "00-0036331",
-     "name": "Devin Duvernay",
-     "position": "WR",
-     "team": "BAL",
-     "opponent": "TB",
-     "start_score": 4.09,
-     "recent_ppg": 1.46,
-     "matchup_adj": 0.05,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
-    },
-    {
      "player_id": "00-0034487",
      "name": "Trent Sherfield",
      "position": "WR",
@@ -4270,6 +4257,19 @@
      "start_score": 4.09,
      "recent_ppg": 0.0,
      "matchup_adj": 0.73,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
+     "player_id": "00-0036331",
+     "name": "Devin Duvernay",
+     "position": "WR",
+     "team": "BAL",
+     "opponent": "TB",
+     "start_score": 4.09,
+     "recent_ppg": 1.46,
+     "matchup_adj": 0.05,
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
@@ -4286,6 +4286,19 @@
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
+    },
+    {
+     "player_id": "00-0041529",
+     "name": "Kevin Coleman Jr.",
+     "position": "WR",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 4.08,
+     "recent_ppg": 3.47,
+     "matchup_adj": -1.68,
+     "injury_status": null,
+     "market_rank": 87.26,
+     "rostered_pct": 0.2
     },
     {
      "player_id": "00-0041132",
@@ -4327,19 +4340,6 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0041529",
-     "name": "Kevin Coleman Jr.",
-     "position": "WR",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 4.0,
-     "recent_ppg": 3.47,
-     "matchup_adj": -1.76,
-     "injury_status": null,
-     "market_rank": 87.26,
-     "rostered_pct": 0.2
-    },
-    {
      "player_id": "00-0040782",
      "name": "Isaiah Bond",
      "position": "WR",
@@ -4364,6 +4364,19 @@
      "injury_status": null,
      "market_rank": 152.67,
      "rostered_pct": 0.0
+    },
+    {
+     "player_id": "00-0037380",
+     "name": "Kaden Davis",
+     "position": "WR",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 3.86,
+     "recent_ppg": 0.0,
+     "matchup_adj": 0.91,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
     },
     {
      "player_id": "00-0040265",
@@ -4403,19 +4416,6 @@
      "injury_status": null,
      "market_rank": 161.0,
      "rostered_pct": 0.0
-    },
-    {
-     "player_id": "00-0037380",
-     "name": "Kaden Davis",
-     "position": "WR",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 3.78,
-     "recent_ppg": 0.0,
-     "matchup_adj": 0.83,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
     },
     {
      "player_id": "00-0041467",
@@ -4475,9 +4475,9 @@
      "position": "WR",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 3.51,
+     "start_score": 3.6,
      "recent_ppg": 3.53,
-     "matchup_adj": -1.76,
+     "matchup_adj": -1.68,
      "injury_status": null,
      "market_rank": 108.0,
      "rostered_pct": 0.3
@@ -4496,19 +4496,6 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0040727",
-     "name": "Tre Harris",
-     "position": "WR",
-     "team": "LAC",
-     "opponent": "LV",
-     "start_score": 3.45,
-     "recent_ppg": 7.2,
-     "matchup_adj": -0.31,
-     "injury_status": "Questionable",
-     "market_rank": 50.05,
-     "rostered_pct": 6.4
-    },
-    {
      "player_id": "00-0038519",
      "name": "Nikko Remigio",
      "position": "WR",
@@ -4520,6 +4507,19 @@
      "injury_status": null,
      "market_rank": 147.8,
      "rostered_pct": 0.1
+    },
+    {
+     "player_id": "00-0040727",
+     "name": "Tre Harris",
+     "position": "WR",
+     "team": "LAC",
+     "opponent": "LV",
+     "start_score": 3.45,
+     "recent_ppg": 7.2,
+     "matchup_adj": -0.31,
+     "injury_status": "Questionable",
+     "market_rank": 50.05,
+     "rostered_pct": 6.4
     },
     {
      "player_id": "00-0040259",
@@ -4574,32 +4574,6 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0040621",
-     "name": "Montorie Foster Jr",
-     "position": "WR",
-     "team": "SEA",
-     "opponent": "NYG",
-     "start_score": 3.28,
-     "recent_ppg": 0.0,
-     "matchup_adj": 0.33,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
-    },
-    {
-     "player_id": "00-0037382",
-     "name": "Brandon Johnson",
-     "position": "WR",
-     "team": "PIT",
-     "opponent": "JAX",
-     "start_score": 3.28,
-     "recent_ppg": 1.9,
-     "matchup_adj": -0.98,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
-    },
-    {
      "player_id": "00-0040967",
      "name": "Jacob De Jesus",
      "position": "WR",
@@ -4624,6 +4598,32 @@
      "injury_status": null,
      "market_rank": 159.33,
      "rostered_pct": 0.1
+    },
+    {
+     "player_id": "00-0040621",
+     "name": "Montorie Foster Jr",
+     "position": "WR",
+     "team": "SEA",
+     "opponent": "NYG",
+     "start_score": 3.28,
+     "recent_ppg": 0.0,
+     "matchup_adj": 0.33,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
+     "player_id": "00-0037382",
+     "name": "Brandon Johnson",
+     "position": "WR",
+     "team": "PIT",
+     "opponent": "JAX",
+     "start_score": 3.28,
+     "recent_ppg": 1.9,
+     "matchup_adj": -0.98,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
     },
     {
      "player_id": "00-0039920",
@@ -4808,19 +4808,6 @@
      "rostered_pct": null
     },
     {
-     "player_id": "00-0040405",
-     "name": "Jamaal Pritchett",
-     "position": "WR",
-     "team": "NYJ",
-     "opponent": "DEN",
-     "start_score": 2.33,
-     "recent_ppg": 0.0,
-     "matchup_adj": -0.62,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
-    },
-    {
      "player_id": "00-0041267",
      "name": "Malik McClain",
      "position": "WR",
@@ -4832,6 +4819,19 @@
      "injury_status": null,
      "market_rank": 140.25,
      "rostered_pct": 0.0
+    },
+    {
+     "player_id": "00-0040405",
+     "name": "Jamaal Pritchett",
+     "position": "WR",
+     "team": "NYJ",
+     "opponent": "DEN",
+     "start_score": 2.33,
+     "recent_ppg": 0.0,
+     "matchup_adj": -0.62,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
     },
     {
      "player_id": "00-0038938",
@@ -4891,9 +4891,9 @@
      "position": "WR",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 1.39,
+     "start_score": 1.48,
      "recent_ppg": 0.0,
-     "matchup_adj": -1.76,
+     "matchup_adj": -1.68,
      "injury_status": null,
      "market_rank": 133.2,
      "rostered_pct": 0.0
@@ -5073,9 +5073,9 @@
      "position": "WR",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -4.63,
+     "start_score": -4.54,
      "recent_ppg": 8.64,
-     "matchup_adj": -1.76,
+     "matchup_adj": -1.68,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -5242,9 +5242,9 @@
      "position": "WR",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -9.11,
+     "start_score": -9.02,
      "recent_ppg": 2.1,
-     "matchup_adj": -1.76,
+     "matchup_adj": -1.68,
      "injury_status": "Out",
      "market_rank": 162.0,
      "rostered_pct": 0.0
@@ -5655,6 +5655,19 @@
      "rostered_pct": 0.3
     },
     {
+     "player_id": "00-0037252",
+     "name": "Greg Dulcich",
+     "position": "TE",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 5.24,
+     "recent_ppg": 6.6,
+     "matchup_adj": -1.92,
+     "injury_status": null,
+     "market_rank": 22.79,
+     "rostered_pct": 4.9
+    },
+    {
      "player_id": "00-0031610",
      "name": "Darren Waller",
      "position": "TE",
@@ -5666,6 +5679,19 @@
      "injury_status": "Questionable",
      "market_rank": 18.21,
      "rostered_pct": 36.2
+    },
+    {
+     "player_id": "00-0035039",
+     "name": "Stephen Carlson",
+     "position": "TE",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 5.21,
+     "recent_ppg": 2.67,
+     "matchup_adj": 1.21,
+     "injury_status": null,
+     "market_rank": 39.5,
+     "rostered_pct": 0.0
     },
     {
      "player_id": "00-0040887",
@@ -5692,32 +5718,6 @@
      "injury_status": null,
      "market_rank": 58.25,
      "rostered_pct": 0.1
-    },
-    {
-     "player_id": "00-0037252",
-     "name": "Greg Dulcich",
-     "position": "TE",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 5.15,
-     "recent_ppg": 6.6,
-     "matchup_adj": -2.01,
-     "injury_status": null,
-     "market_rank": 22.79,
-     "rostered_pct": 4.9
-    },
-    {
-     "player_id": "00-0035039",
-     "name": "Stephen Carlson",
-     "position": "TE",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 5.12,
-     "recent_ppg": 2.67,
-     "matchup_adj": 1.12,
-     "injury_status": null,
-     "market_rank": 39.5,
-     "rostered_pct": 0.0
     },
     {
      "player_id": "00-0038115",
@@ -5868,9 +5868,9 @@
      "position": "TE",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 4.41,
+     "start_score": 4.5,
      "recent_ppg": 2.48,
-     "matchup_adj": 1.12,
+     "matchup_adj": 1.21,
      "injury_status": null,
      "market_rank": 29.29,
      "rostered_pct": 4.1
@@ -5967,19 +5967,6 @@
      "rostered_pct": 0.1
     },
     {
-     "player_id": "00-0036970",
-     "name": "Kyle Pitts",
-     "position": "TE",
-     "team": "ATL",
-     "opponent": "CLE",
-     "start_score": 3.75,
-     "recent_ppg": 7.13,
-     "matchup_adj": -1.0,
-     "injury_status": "Questionable",
-     "market_rank": 12.08,
-     "rostered_pct": 72.5
-    },
-    {
      "player_id": "00-0038046",
      "name": "Charlie Kolar",
      "position": "TE",
@@ -5991,6 +5978,19 @@
      "injury_status": null,
      "market_rank": 47.53,
      "rostered_pct": 0.1
+    },
+    {
+     "player_id": "00-0036970",
+     "name": "Kyle Pitts",
+     "position": "TE",
+     "team": "ATL",
+     "opponent": "CLE",
+     "start_score": 3.75,
+     "recent_ppg": 7.13,
+     "matchup_adj": -1.0,
+     "injury_status": "Questionable",
+     "market_rank": 12.08,
+     "rostered_pct": 72.5
     },
     {
      "player_id": "00-0036422",
@@ -6071,6 +6071,19 @@
      "rostered_pct": 1.1
     },
     {
+     "player_id": "00-0039843",
+     "name": "Qadir Ismail",
+     "position": "TE",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 2.96,
+     "recent_ppg": 0.0,
+     "matchup_adj": 1.21,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
      "player_id": "00-0040598",
      "name": "Mark Redman",
      "position": "TE",
@@ -6082,19 +6095,6 @@
      "injury_status": null,
      "market_rank": 75.0,
      "rostered_pct": 0.0
-    },
-    {
-     "player_id": "00-0039843",
-     "name": "Qadir Ismail",
-     "position": "TE",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 2.88,
-     "recent_ppg": 0.0,
-     "matchup_adj": 1.12,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
     },
     {
      "player_id": "00-0040363",
@@ -6305,6 +6305,19 @@
      "rostered_pct": 0.0
     },
     {
+     "player_id": "00-0040126",
+     "name": "Colston Loveland",
+     "position": "TE",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 1.59,
+     "recent_ppg": 10.2,
+     "matchup_adj": 1.21,
+     "injury_status": "Out",
+     "market_rank": 54.78,
+     "rostered_pct": 88.7
+    },
+    {
      "player_id": "00-0041041",
      "name": "Oscar Delp",
      "position": "TE",
@@ -6316,19 +6329,6 @@
      "injury_status": null,
      "market_rank": 68.92,
      "rostered_pct": 0.1
-    },
-    {
-     "player_id": "00-0040126",
-     "name": "Colston Loveland",
-     "position": "TE",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 1.51,
-     "recent_ppg": 10.2,
-     "matchup_adj": 1.12,
-     "injury_status": "Out",
-     "market_rank": 54.78,
-     "rostered_pct": 88.7
     },
     {
      "player_id": "00-0040058",
@@ -6474,19 +6474,6 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0037311",
-     "name": "Ko Kieft",
-     "position": "TE",
-     "team": "TB",
-     "opponent": "BAL",
-     "start_score": 0.91,
-     "recent_ppg": 0.0,
-     "matchup_adj": -0.23,
-     "injury_status": null,
-     "market_rank": 107.0,
-     "rostered_pct": 0.0
-    },
-    {
      "player_id": "00-0037317",
      "name": "Nick Muse",
      "position": "TE",
@@ -6497,6 +6484,19 @@
      "matchup_adj": -1.0,
      "injury_status": null,
      "market_rank": 95.17,
+     "rostered_pct": 0.0
+    },
+    {
+     "player_id": "00-0037311",
+     "name": "Ko Kieft",
+     "position": "TE",
+     "team": "TB",
+     "opponent": "BAL",
+     "start_score": 0.91,
+     "recent_ppg": 0.0,
+     "matchup_adj": -0.23,
+     "injury_status": null,
+     "market_rank": 107.0,
      "rostered_pct": 0.0
     },
     {
@@ -6526,6 +6526,19 @@
      "rostered_pct": 0.0
     },
     {
+     "player_id": "00-0041524",
+     "name": "Will Kacmarek",
+     "position": "TE",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 0.57,
+     "recent_ppg": 1.17,
+     "matchup_adj": -1.92,
+     "injury_status": null,
+     "market_rank": 63.91,
+     "rostered_pct": 0.1
+    },
+    {
      "player_id": "00-0033757",
      "name": "Robert Tonyan",
      "position": "TE",
@@ -6550,19 +6563,6 @@
      "injury_status": null,
      "market_rank": 106.5,
      "rostered_pct": 0.0
-    },
-    {
-     "player_id": "00-0041524",
-     "name": "Will Kacmarek",
-     "position": "TE",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 0.48,
-     "recent_ppg": 1.17,
-     "matchup_adj": -2.01,
-     "injury_status": null,
-     "market_rank": 63.91,
-     "rostered_pct": 0.1
     },
     {
      "player_id": "00-0038498",
@@ -6661,9 +6661,9 @@
      "position": "TE",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": -3.42,
+     "start_score": -3.33,
      "recent_ppg": 2.86,
-     "matchup_adj": 1.12,
+     "matchup_adj": 1.21,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -6752,9 +6752,9 @@
      "position": "TE",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -9.1,
+     "start_score": -9.01,
      "recent_ppg": 0.0,
-     "matchup_adj": -2.01,
+     "matchup_adj": -1.92,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -6780,9 +6780,9 @@
      "position": "K",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 8.51,
+     "start_score": 8.58,
      "recent_ppg": 9.29,
-     "matchup_adj": 0.99,
+     "matchup_adj": 1.06,
      "injury_status": null,
      "market_rank": 5.6,
      "rostered_pct": 43.4
@@ -7170,9 +7170,9 @@
      "position": "K",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 5.48,
+     "start_score": 5.55,
      "recent_ppg": 6.5,
-     "matchup_adj": -1.79,
+     "matchup_adj": -1.73,
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
@@ -7196,9 +7196,9 @@
      "position": "K",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 5.25,
+     "start_score": 5.32,
      "recent_ppg": 6.77,
-     "matchup_adj": -1.79,
+     "matchup_adj": -1.73,
      "injury_status": null,
      "market_rank": 29.96,
      "rostered_pct": 0.5
@@ -7224,9 +7224,9 @@
      "position": "DST",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 10.37,
+     "start_score": 10.16,
      "recent_ppg": 8.25,
-     "matchup_adj": 4.18,
+     "matchup_adj": 3.97,
      "injury_status": null,
      "market_rank": 1.78,
      "rostered_pct": 64.3
@@ -7336,19 +7336,6 @@
      "rostered_pct": 20.8
     },
     {
-     "player_id": "SF_DST",
-     "name": "SF D/ST",
-     "position": "DST",
-     "team": "SF",
-     "opponent": "LA",
-     "start_score": 7.02,
-     "recent_ppg": 7.92,
-     "matchup_adj": 0.84,
-     "injury_status": null,
-     "market_rank": 13.22,
-     "rostered_pct": 55.4
-    },
-    {
      "player_id": "BAL_DST",
      "name": "BAL D/ST",
      "position": "DST",
@@ -7360,6 +7347,19 @@
      "injury_status": null,
      "market_rank": 14.97,
      "rostered_pct": 45.2
+    },
+    {
+     "player_id": "SF_DST",
+     "name": "SF D/ST",
+     "position": "DST",
+     "team": "SF",
+     "opponent": "LA",
+     "start_score": 7.02,
+     "recent_ppg": 7.92,
+     "matchup_adj": 0.84,
+     "injury_status": null,
+     "market_rank": 13.22,
+     "rostered_pct": 55.4
     },
     {
      "player_id": "HOU_DST",
@@ -7401,19 +7401,6 @@
      "rostered_pct": 72.2
     },
     {
-     "player_id": "IND_DST",
-     "name": "IND D/ST",
-     "position": "DST",
-     "team": "IND",
-     "opponent": "PHI",
-     "start_score": 6.08,
-     "recent_ppg": 3.75,
-     "matchup_adj": -0.1,
-     "injury_status": null,
-     "market_rank": 22.3,
-     "rostered_pct": 25.4
-    },
-    {
      "player_id": "NYJ_DST",
      "name": "NYJ D/ST",
      "position": "DST",
@@ -7427,17 +7414,17 @@
      "rostered_pct": 8.3
     },
     {
-     "player_id": "TB_DST",
-     "name": "TB D/ST",
+     "player_id": "IND_DST",
+     "name": "IND D/ST",
      "position": "DST",
-     "team": "TB",
-     "opponent": "BAL",
-     "start_score": 5.98,
-     "recent_ppg": 8.42,
-     "matchup_adj": -0.21,
+     "team": "IND",
+     "opponent": "PHI",
+     "start_score": 6.08,
+     "recent_ppg": 3.75,
+     "matchup_adj": -0.1,
      "injury_status": null,
-     "market_rank": 8.97,
-     "rostered_pct": 52.4
+     "market_rank": 22.3,
+     "rostered_pct": 25.4
     },
     {
      "player_id": "KC_DST",
@@ -7451,6 +7438,19 @@
      "injury_status": null,
      "market_rank": 19.22,
      "rostered_pct": 44.8
+    },
+    {
+     "player_id": "TB_DST",
+     "name": "TB D/ST",
+     "position": "DST",
+     "team": "TB",
+     "opponent": "BAL",
+     "start_score": 5.98,
+     "recent_ppg": 8.42,
+     "matchup_adj": -0.21,
+     "injury_status": null,
+     "market_rank": 8.97,
+     "rostered_pct": 52.4
     },
     {
      "player_id": "LAC_DST",
@@ -7505,19 +7505,6 @@
      "rostered_pct": 20.7
     },
     {
-     "player_id": "NO_DST",
-     "name": "NO D/ST",
-     "position": "DST",
-     "team": "NO",
-     "opponent": "CAR",
-     "start_score": 4.93,
-     "recent_ppg": 4.17,
-     "matchup_adj": -1.25,
-     "injury_status": null,
-     "market_rank": 27.11,
-     "rostered_pct": 20.5
-    },
-    {
      "player_id": "CIN_DST",
      "name": "CIN D/ST",
      "position": "DST",
@@ -7529,6 +7516,19 @@
      "injury_status": null,
      "market_rank": 24.89,
      "rostered_pct": 31.8
+    },
+    {
+     "player_id": "NO_DST",
+     "name": "NO D/ST",
+     "position": "DST",
+     "team": "NO",
+     "opponent": "CAR",
+     "start_score": 4.93,
+     "recent_ppg": 4.17,
+     "matchup_adj": -1.25,
+     "injury_status": null,
+     "market_rank": 27.11,
+     "rostered_pct": 20.5
     },
     {
      "player_id": "LA_DST",
@@ -7562,9 +7562,9 @@
      "position": "DST",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 3.89,
+     "start_score": 3.68,
      "recent_ppg": 4.25,
-     "matchup_adj": -2.3,
+     "matchup_adj": -2.51,
      "injury_status": null,
      "market_rank": 29.27,
      "rostered_pct": 6.2
@@ -7605,9 +7605,9 @@
      "position": "QB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 19.53,
+     "start_score": 19.76,
      "recent_ppg": 18.65,
-     "matchup_adj": 2.54,
+     "matchup_adj": 2.77,
      "injury_status": null,
      "market_rank": 6.26,
      "rostered_pct": 94.1
@@ -7930,9 +7930,9 @@
      "position": "QB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 9.94,
+     "start_score": 10.17,
      "recent_ppg": 9.59,
-     "matchup_adj": -4.58,
+     "matchup_adj": -4.35,
      "injury_status": null,
      "market_rank": 31.27,
      "rostered_pct": 2.1
@@ -7943,9 +7943,9 @@
      "position": "QB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 5.33,
+     "start_score": 5.56,
      "recent_ppg": 13.6,
-     "matchup_adj": 2.54,
+     "matchup_adj": 2.77,
      "injury_status": "Backup",
      "market_rank": 57.5,
      "rostered_pct": 0.2
@@ -7964,6 +7964,19 @@
      "rostered_pct": 0.1
     },
     {
+     "player_id": "00-0038416",
+     "name": "Tyson Bagent",
+     "position": "QB",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 3.42,
+     "recent_ppg": 4.05,
+     "matchup_adj": 2.77,
+     "injury_status": "Backup",
+     "market_rank": 40.0,
+     "rostered_pct": 0.3
+    },
+    {
      "player_id": "00-0036972",
      "name": "Mac Jones",
      "position": "QB",
@@ -7975,19 +7988,6 @@
      "injury_status": "Backup",
      "market_rank": 35.14,
      "rostered_pct": 2.3
-    },
-    {
-     "player_id": "00-0038416",
-     "name": "Tyson Bagent",
-     "position": "QB",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 3.19,
-     "recent_ppg": 4.05,
-     "matchup_adj": 2.54,
-     "injury_status": "Backup",
-     "market_rank": 40.0,
-     "rostered_pct": 0.3
     },
     {
      "player_id": "00-0036945",
@@ -8411,9 +8411,9 @@
      "position": "QB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -3.4,
+     "start_score": -3.17,
      "recent_ppg": 13.47,
-     "matchup_adj": -4.58,
+     "matchup_adj": -4.35,
      "injury_status": "Questionable",
      "market_rank": 29.57,
      "rostered_pct": 10.7
@@ -8616,17 +8616,17 @@
      "rostered_pct": 86.0
     },
     {
-     "player_id": "00-0040122",
-     "name": "Ashton Jeanty",
+     "player_id": "00-0040236",
+     "name": "Kyle Monangai",
      "position": "RB",
-     "team": "LV",
-     "opponent": "LAC",
+     "team": "CHI",
+     "opponent": "MIA",
      "start_score": 10.51,
-     "recent_ppg": 10.98,
-     "matchup_adj": 0.34,
+     "recent_ppg": 10.51,
+     "matchup_adj": 1.46,
      "injury_status": null,
-     "market_rank": 12.39,
-     "rostered_pct": 98.2
+     "market_rank": 27.08,
+     "rostered_pct": 78.4
     },
     {
      "player_id": "00-0038797",
@@ -8642,17 +8642,17 @@
      "rostered_pct": 23.7
     },
     {
-     "player_id": "00-0040236",
-     "name": "Kyle Monangai",
+     "player_id": "00-0040122",
+     "name": "Ashton Jeanty",
      "position": "RB",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 10.4,
-     "recent_ppg": 10.51,
-     "matchup_adj": 1.35,
+     "team": "LV",
+     "opponent": "LAC",
+     "start_score": 10.51,
+     "recent_ppg": 10.98,
+     "matchup_adj": 0.34,
      "injury_status": null,
-     "market_rank": 27.08,
-     "rostered_pct": 78.4
+     "market_rank": 12.39,
+     "rostered_pct": 98.2
     },
     {
      "player_id": "00-0036275",
@@ -8660,12 +8660,25 @@
      "position": "RB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 10.13,
+     "start_score": 10.24,
      "recent_ppg": 13.52,
-     "matchup_adj": 1.35,
+     "matchup_adj": 1.46,
      "injury_status": "Questionable",
      "market_rank": 15.55,
      "rostered_pct": 97.7
+    },
+    {
+     "player_id": "00-0037258",
+     "name": "Dameon Pierce",
+     "position": "RB",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 9.73,
+     "recent_ppg": 7.67,
+     "matchup_adj": 1.46,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
     },
     {
      "player_id": "00-0038120",
@@ -8679,19 +8692,6 @@
      "injury_status": null,
      "market_rank": 21.5,
      "rostered_pct": 95.7
-    },
-    {
-     "player_id": "00-0037258",
-     "name": "Dameon Pierce",
-     "position": "RB",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 9.61,
-     "recent_ppg": 7.67,
-     "matchup_adj": 1.35,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
     },
     {
      "player_id": "00-0038597",
@@ -8985,9 +8985,9 @@
      "position": "RB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 6.14,
+     "start_score": 6.25,
      "recent_ppg": 4.17,
-     "matchup_adj": 1.35,
+     "matchup_adj": 1.46,
      "injury_status": null,
      "market_rank": 58.56,
      "rostered_pct": 0.0
@@ -9024,9 +9024,9 @@
      "position": "RB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 5.9,
+     "start_score": 6.01,
      "recent_ppg": 3.15,
-     "matchup_adj": 1.35,
+     "matchup_adj": 1.46,
      "injury_status": null,
      "market_rank": 83.22,
      "rostered_pct": 2.8
@@ -9175,17 +9175,17 @@
      "rostered_pct": 1.6
     },
     {
-     "player_id": "00-0032104",
-     "name": "Ameer Abdullah",
+     "player_id": "00-0038705",
+     "name": "Emari Demercado",
      "position": "RB",
-     "team": "JAX",
-     "opponent": "PIT",
+     "team": "HOU",
+     "opponent": "WAS",
      "start_score": 4.28,
-     "recent_ppg": 2.49,
-     "matchup_adj": -0.12,
+     "recent_ppg": 1.38,
+     "matchup_adj": 0.3,
      "injury_status": null,
-     "market_rank": 36.05,
-     "rostered_pct": 5.6
+     "market_rank": 64.56,
+     "rostered_pct": 6.1
     },
     {
      "player_id": "00-0035250",
@@ -9201,17 +9201,17 @@
      "rostered_pct": 29.1
     },
     {
-     "player_id": "00-0038705",
-     "name": "Emari Demercado",
+     "player_id": "00-0032104",
+     "name": "Ameer Abdullah",
      "position": "RB",
-     "team": "HOU",
-     "opponent": "WAS",
+     "team": "JAX",
+     "opponent": "PIT",
      "start_score": 4.28,
-     "recent_ppg": 1.38,
-     "matchup_adj": 0.3,
+     "recent_ppg": 2.49,
+     "matchup_adj": -0.12,
      "injury_status": null,
-     "market_rank": 64.56,
-     "rostered_pct": 6.1
+     "market_rank": 36.05,
+     "rostered_pct": 5.6
     },
     {
      "player_id": "00-0038454",
@@ -9617,19 +9617,6 @@
      "rostered_pct": 0.1
     },
     {
-     "player_id": "00-0039798",
-     "name": "Isaiah Davis",
-     "position": "RB",
-     "team": "NYJ",
-     "opponent": "DEN",
-     "start_score": 2.22,
-     "recent_ppg": 1.08,
-     "matchup_adj": -0.62,
-     "injury_status": null,
-     "market_rank": 92.77,
-     "rostered_pct": 1.0
-    },
-    {
      "player_id": "00-0038040",
      "name": "Zamir White",
      "position": "RB",
@@ -9641,6 +9628,19 @@
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
+    },
+    {
+     "player_id": "00-0039798",
+     "name": "Isaiah Davis",
+     "position": "RB",
+     "team": "NYJ",
+     "opponent": "DEN",
+     "start_score": 2.22,
+     "recent_ppg": 1.08,
+     "matchup_adj": -0.62,
+     "injury_status": null,
+     "market_rank": 92.77,
+     "rostered_pct": 1.0
     },
     {
      "player_id": "00-0041178",
@@ -9747,6 +9747,19 @@
      "rostered_pct": 0.0
     },
     {
+     "player_id": "00-0039874",
+     "name": "Jaylen Wright",
+     "position": "RB",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 1.74,
+     "recent_ppg": 0.71,
+     "matchup_adj": -2.14,
+     "injury_status": null,
+     "market_rank": 57.23,
+     "rostered_pct": 4.3
+    },
+    {
      "player_id": "00-0037594",
      "name": "Julius Chestnut",
      "position": "RB",
@@ -9758,19 +9771,6 @@
      "injury_status": null,
      "market_rank": 89.33,
      "rostered_pct": 0.0
-    },
-    {
-     "player_id": "00-0039874",
-     "name": "Jaylen Wright",
-     "position": "RB",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 1.63,
-     "recent_ppg": 0.71,
-     "matchup_adj": -2.26,
-     "injury_status": null,
-     "market_rank": 57.23,
-     "rostered_pct": 4.3
     },
     {
      "player_id": "00-0041129",
@@ -9851,6 +9851,32 @@
      "rostered_pct": 0.1
     },
     {
+     "player_id": "00-0041096",
+     "name": "Kaytron Allen",
+     "position": "RB",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 0.6,
+     "recent_ppg": 1.09,
+     "matchup_adj": -2.14,
+     "injury_status": null,
+     "market_rank": 64.79,
+     "rostered_pct": 1.3
+    },
+    {
+     "player_id": "00-0041436",
+     "name": "DJ Herman",
+     "position": "RB",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 0.56,
+     "recent_ppg": 0.88,
+     "matchup_adj": -2.14,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
      "player_id": "00-0035594",
      "name": "Travis Homer",
      "position": "RB",
@@ -9864,40 +9890,14 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0041096",
-     "name": "Kaytron Allen",
-     "position": "RB",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 0.49,
-     "recent_ppg": 1.09,
-     "matchup_adj": -2.26,
-     "injury_status": null,
-     "market_rank": 64.79,
-     "rostered_pct": 1.3
-    },
-    {
-     "player_id": "00-0041436",
-     "name": "DJ Herman",
-     "position": "RB",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 0.44,
-     "recent_ppg": 0.88,
-     "matchup_adj": -2.26,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
-    },
-    {
      "player_id": "00-0038930",
      "name": "Carlos Washington",
      "position": "RB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 0.35,
+     "start_score": 0.46,
      "recent_ppg": 0.8,
-     "matchup_adj": -2.26,
+     "matchup_adj": -2.14,
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
@@ -9947,9 +9947,9 @@
      "position": "RB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -1.72,
+     "start_score": -1.6,
      "recent_ppg": 5.87,
-     "matchup_adj": -2.26,
+     "matchup_adj": -2.14,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -9999,9 +9999,9 @@
      "position": "RB",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -3.7,
+     "start_score": -3.58,
      "recent_ppg": 8.67,
-     "matchup_adj": -2.26,
+     "matchup_adj": -2.14,
      "injury_status": "Doubtful",
      "market_rank": 33.78,
      "rostered_pct": 87.4
@@ -10077,9 +10077,9 @@
      "position": "RB",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": -5.77,
+     "start_score": -5.66,
      "recent_ppg": 0.0,
-     "matchup_adj": 1.35,
+     "matchup_adj": 1.46,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -10261,9 +10261,9 @@
      "position": "WR",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 8.82,
+     "start_score": 8.89,
      "recent_ppg": 10.93,
-     "matchup_adj": 0.72,
+     "matchup_adj": 0.79,
      "injury_status": null,
      "market_rank": 18.97,
      "rostered_pct": 91.4
@@ -10352,9 +10352,9 @@
      "position": "WR",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 8.08,
+     "start_score": 8.15,
      "recent_ppg": 8.55,
-     "matchup_adj": 0.72,
+     "matchup_adj": 0.79,
      "injury_status": null,
      "market_rank": 17.53,
      "rostered_pct": 95.3
@@ -10625,9 +10625,9 @@
      "position": "WR",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 5.97,
+     "start_score": 6.03,
      "recent_ppg": 6.31,
-     "matchup_adj": -1.39,
+     "matchup_adj": -1.32,
      "injury_status": null,
      "market_rank": 32.29,
      "rostered_pct": 48.5
@@ -10776,6 +10776,19 @@
      "rostered_pct": 18.8
     },
     {
+     "player_id": "00-0032464",
+     "name": "Kalif Raymond",
+     "position": "WR",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 5.43,
+     "recent_ppg": 2.85,
+     "matchup_adj": 0.79,
+     "injury_status": null,
+     "market_rank": 63.86,
+     "rostered_pct": 6.5
+    },
+    {
      "player_id": "00-0031408",
      "name": "Mike Evans",
      "position": "WR",
@@ -10800,19 +10813,6 @@
      "injury_status": null,
      "market_rank": 56.39,
      "rostered_pct": 6.3
-    },
-    {
-     "player_id": "00-0032464",
-     "name": "Kalif Raymond",
-     "position": "WR",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 5.36,
-     "recent_ppg": 2.85,
-     "matchup_adj": 0.72,
-     "injury_status": null,
-     "market_rank": 63.86,
-     "rostered_pct": 6.5
     },
     {
      "player_id": "00-0041042",
@@ -11023,6 +11023,19 @@
      "rostered_pct": 2.8
     },
     {
+     "player_id": "00-0041051",
+     "name": "Zavion Thomas",
+     "position": "WR",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 4.44,
+     "recent_ppg": 2.82,
+     "matchup_adj": 0.79,
+     "injury_status": null,
+     "market_rank": 89.13,
+     "rostered_pct": 0.8
+    },
+    {
      "player_id": "00-0040618",
      "name": "Max Hurleman",
      "position": "WR",
@@ -11047,19 +11060,6 @@
      "injury_status": null,
      "market_rank": 69.74,
      "rostered_pct": 24.0
-    },
-    {
-     "player_id": "00-0041051",
-     "name": "Zavion Thomas",
-     "position": "WR",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 4.37,
-     "recent_ppg": 2.82,
-     "matchup_adj": 0.72,
-     "injury_status": null,
-     "market_rank": 89.13,
-     "rostered_pct": 0.8
     },
     {
      "player_id": "00-0036415",
@@ -11140,17 +11140,17 @@
      "rostered_pct": 81.1
     },
     {
-     "player_id": "00-0041489",
-     "name": "Germie Bernard",
+     "player_id": "00-0040590",
+     "name": "Konata Mumpfield",
      "position": "WR",
-     "team": "PIT",
-     "opponent": "JAX",
+     "team": "LA",
+     "opponent": "SF",
      "start_score": 4.14,
-     "recent_ppg": 3.49,
-     "matchup_adj": -0.87,
+     "recent_ppg": 3.66,
+     "matchup_adj": -0.25,
      "injury_status": null,
-     "market_rank": 57.42,
-     "rostered_pct": 45.3
+     "market_rank": 36.29,
+     "rostered_pct": 37.1
     },
     {
      "player_id": "00-0034837",
@@ -11166,17 +11166,17 @@
      "rostered_pct": 2.5
     },
     {
-     "player_id": "00-0040590",
-     "name": "Konata Mumpfield",
+     "player_id": "00-0041489",
+     "name": "Germie Bernard",
      "position": "WR",
-     "team": "LA",
-     "opponent": "SF",
+     "team": "PIT",
+     "opponent": "JAX",
      "start_score": 4.14,
-     "recent_ppg": 3.66,
-     "matchup_adj": -0.25,
+     "recent_ppg": 3.49,
+     "matchup_adj": -0.87,
      "injury_status": null,
-     "market_rank": 36.29,
-     "rostered_pct": 37.1
+     "market_rank": 57.42,
+     "rostered_pct": 45.3
     },
     {
      "player_id": "00-0031236",
@@ -11192,19 +11192,6 @@
      "rostered_pct": 1.3
     },
     {
-     "player_id": "00-0037614",
-     "name": "John Metchie III",
-     "position": "WR",
-     "team": "CAR",
-     "opponent": "NO",
-     "start_score": 3.89,
-     "recent_ppg": 1.89,
-     "matchup_adj": 0.41,
-     "injury_status": null,
-     "market_rank": 103.24,
-     "rostered_pct": 0.1
-    },
-    {
      "player_id": "00-0035662",
      "name": "Marquise Brown",
      "position": "WR",
@@ -11218,17 +11205,17 @@
      "rostered_pct": null
     },
     {
-     "player_id": "00-0040785",
-     "name": "Dohnte Meyers",
+     "player_id": "00-0037614",
+     "name": "John Metchie III",
      "position": "WR",
-     "team": "CIN",
-     "opponent": "KC",
-     "start_score": 3.84,
-     "recent_ppg": 3.2,
-     "matchup_adj": -0.08,
+     "team": "CAR",
+     "opponent": "NO",
+     "start_score": 3.89,
+     "recent_ppg": 1.89,
+     "matchup_adj": 0.41,
      "injury_status": null,
-     "market_rank": 100.94,
-     "rostered_pct": 2.9
+     "market_rank": 103.24,
+     "rostered_pct": 0.1
     },
     {
      "player_id": "00-0036980",
@@ -11242,6 +11229,19 @@
      "injury_status": null,
      "market_rank": 119.21,
      "rostered_pct": 0.0
+    },
+    {
+     "player_id": "00-0040785",
+     "name": "Dohnte Meyers",
+     "position": "WR",
+     "team": "CIN",
+     "opponent": "KC",
+     "start_score": 3.84,
+     "recent_ppg": 3.2,
+     "matchup_adj": -0.08,
+     "injury_status": null,
+     "market_rank": 100.94,
+     "rostered_pct": 2.9
     },
     {
      "player_id": "00-0040237",
@@ -11517,6 +11517,32 @@
      "rostered_pct": 0.8
     },
     {
+     "player_id": "00-0040277",
+     "name": "Jahdae Walker",
+     "position": "WR",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 3.13,
+     "recent_ppg": 0.38,
+     "matchup_adj": 0.79,
+     "injury_status": null,
+     "market_rank": 129.54,
+     "rostered_pct": 0.1
+    },
+    {
+     "player_id": "00-0041525",
+     "name": "Chris Bell",
+     "position": "WR",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 3.11,
+     "recent_ppg": 2.79,
+     "matchup_adj": -1.32,
+     "injury_status": null,
+     "market_rank": 71.89,
+     "rostered_pct": 2.2
+    },
+    {
      "player_id": "00-0034386",
      "name": "Justin Watson",
      "position": "WR",
@@ -11528,19 +11554,6 @@
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
-    },
-    {
-     "player_id": "00-0040948",
-     "name": "J. Michael Sturdivant",
-     "position": "WR",
-     "team": "GB",
-     "opponent": "BUF",
-     "start_score": 3.07,
-     "recent_ppg": 1.56,
-     "matchup_adj": 0.18,
-     "injury_status": null,
-     "market_rank": 136.4,
-     "rostered_pct": 0.1
     },
     {
      "player_id": "00-0041443",
@@ -11556,16 +11569,16 @@
      "rostered_pct": 0.8
     },
     {
-     "player_id": "00-0040277",
-     "name": "Jahdae Walker",
+     "player_id": "00-0040948",
+     "name": "J. Michael Sturdivant",
      "position": "WR",
-     "team": "CHI",
-     "opponent": "MIA",
+     "team": "GB",
+     "opponent": "BUF",
      "start_score": 3.07,
-     "recent_ppg": 0.38,
-     "matchup_adj": 0.72,
+     "recent_ppg": 1.56,
+     "matchup_adj": 0.18,
      "injury_status": null,
-     "market_rank": 129.54,
+     "market_rank": 136.4,
      "rostered_pct": 0.1
     },
     {
@@ -11580,19 +11593,6 @@
      "injury_status": null,
      "market_rank": 97.23,
      "rostered_pct": 5.0
-    },
-    {
-     "player_id": "00-0041525",
-     "name": "Chris Bell",
-     "position": "WR",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 3.04,
-     "recent_ppg": 2.79,
-     "matchup_adj": -1.39,
-     "injury_status": null,
-     "market_rank": 71.89,
-     "rostered_pct": 2.2
     },
     {
      "player_id": "00-0039365",
@@ -11803,6 +11803,19 @@
      "rostered_pct": 0.1
     },
     {
+     "player_id": "00-0037380",
+     "name": "Kaden Davis",
+     "position": "WR",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 2.74,
+     "recent_ppg": 0.0,
+     "matchup_adj": 0.79,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
      "player_id": "00-0036331",
      "name": "Devin Duvernay",
      "position": "WR",
@@ -11840,19 +11853,6 @@
      "injury_status": null,
      "market_rank": 102.96,
      "rostered_pct": 0.1
-    },
-    {
-     "player_id": "00-0037380",
-     "name": "Kaden Davis",
-     "position": "WR",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 2.67,
-     "recent_ppg": 0.0,
-     "matchup_adj": 0.72,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
     },
     {
      "player_id": "00-0036630",
@@ -11920,6 +11920,19 @@
      "rostered_pct": 0.1
     },
     {
+     "player_id": "00-0041529",
+     "name": "Kevin Coleman Jr.",
+     "position": "WR",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 2.6,
+     "recent_ppg": 2.34,
+     "matchup_adj": -1.32,
+     "injury_status": null,
+     "market_rank": 87.26,
+     "rostered_pct": 0.2
+    },
+    {
      "player_id": "00-0041132",
      "name": "Deion Burks",
      "position": "WR",
@@ -11931,19 +11944,6 @@
      "injury_status": null,
      "market_rank": 90.13,
      "rostered_pct": 0.7
-    },
-    {
-     "player_id": "00-0041529",
-     "name": "Kevin Coleman Jr.",
-     "position": "WR",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 2.54,
-     "recent_ppg": 2.34,
-     "matchup_adj": -1.39,
-     "injury_status": null,
-     "market_rank": 87.26,
-     "rostered_pct": 0.2
     },
     {
      "player_id": "00-0040894",
@@ -11998,17 +11998,17 @@
      "rostered_pct": 1.9
     },
     {
-     "player_id": "00-0035208",
-     "name": "Olamide Zaccheaus",
+     "player_id": "00-0037093",
+     "name": "Dareke Young",
      "position": "WR",
-     "team": "ATL",
-     "opponent": "CLE",
+     "team": "LV",
+     "opponent": "LAC",
      "start_score": 2.33,
-     "recent_ppg": 0.41,
-     "matchup_adj": -0.9,
+     "recent_ppg": 0.28,
+     "matchup_adj": 0.13,
      "injury_status": null,
-     "market_rank": 109.96,
-     "rostered_pct": 0.2
+     "market_rank": 143.67,
+     "rostered_pct": 0.0
     },
     {
      "player_id": "00-0040218",
@@ -12024,17 +12024,17 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0037093",
-     "name": "Dareke Young",
+     "player_id": "00-0035208",
+     "name": "Olamide Zaccheaus",
      "position": "WR",
-     "team": "LV",
-     "opponent": "LAC",
+     "team": "ATL",
+     "opponent": "CLE",
      "start_score": 2.33,
-     "recent_ppg": 0.28,
-     "matchup_adj": 0.13,
+     "recent_ppg": 0.41,
+     "matchup_adj": -0.9,
      "injury_status": null,
-     "market_rank": 143.67,
-     "rostered_pct": 0.0
+     "market_rank": 109.96,
+     "rostered_pct": 0.2
     },
     {
      "player_id": "00-0038519",
@@ -12063,8 +12063,8 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0040621",
-     "name": "Montorie Foster Jr",
+     "player_id": "00-0040967",
+     "name": "Jacob De Jesus",
      "position": "WR",
      "team": "SEA",
      "opponent": "NYG",
@@ -12076,8 +12076,8 @@
      "rostered_pct": null
     },
     {
-     "player_id": "00-0040967",
-     "name": "Jacob De Jesus",
+     "player_id": "00-0040621",
+     "name": "Montorie Foster Jr",
      "position": "WR",
      "team": "SEA",
      "opponent": "NYG",
@@ -12102,19 +12102,6 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0040259",
-     "name": "Gage Larvadain",
-     "position": "WR",
-     "team": "BAL",
-     "opponent": "TB",
-     "start_score": 2.13,
-     "recent_ppg": 0.0,
-     "matchup_adj": 0.05,
-     "injury_status": null,
-     "market_rank": 154.57,
-     "rostered_pct": 0.0
-    },
-    {
      "player_id": "00-0037132",
      "name": "Britain Covey",
      "position": "WR",
@@ -12126,19 +12113,6 @@
      "injury_status": null,
      "market_rank": 152.78,
      "rostered_pct": 0.0
-    },
-    {
-     "player_id": "00-0040352",
-     "name": "Coleman Owen",
-     "position": "WR",
-     "team": "GB",
-     "opponent": "BUF",
-     "start_score": 2.13,
-     "recent_ppg": 0.0,
-     "matchup_adj": 0.18,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
     },
     {
      "player_id": "00-0038573",
@@ -12154,6 +12128,32 @@
      "rostered_pct": 0.1
     },
     {
+     "player_id": "00-0040352",
+     "name": "Coleman Owen",
+     "position": "WR",
+     "team": "GB",
+     "opponent": "BUF",
+     "start_score": 2.13,
+     "recent_ppg": 0.0,
+     "matchup_adj": 0.18,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
+     "player_id": "00-0040259",
+     "name": "Gage Larvadain",
+     "position": "WR",
+     "team": "BAL",
+     "opponent": "TB",
+     "start_score": 2.13,
+     "recent_ppg": 0.0,
+     "matchup_adj": 0.05,
+     "injury_status": null,
+     "market_rank": 154.57,
+     "rostered_pct": 0.0
+    },
+    {
      "player_id": "00-0035359",
      "name": "David Sills",
      "position": "WR",
@@ -12165,6 +12165,19 @@
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
+    },
+    {
+     "player_id": "00-0037666",
+     "name": "Jalen Tolbert",
+     "position": "WR",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 2.1,
+     "recent_ppg": 2.6,
+     "matchup_adj": -1.32,
+     "injury_status": null,
+     "market_rank": 108.0,
+     "rostered_pct": 0.3
     },
     {
      "player_id": "00-0036182",
@@ -12191,19 +12204,6 @@
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
-    },
-    {
-     "player_id": "00-0037666",
-     "name": "Jalen Tolbert",
-     "position": "WR",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 2.03,
-     "recent_ppg": 2.6,
-     "matchup_adj": -1.39,
-     "injury_status": null,
-     "market_rank": 108.0,
-     "rostered_pct": 0.3
     },
     {
      "player_id": "00-0039920",
@@ -12375,19 +12375,6 @@
      "rostered_pct": null
     },
     {
-     "player_id": "00-0040405",
-     "name": "Jamaal Pritchett",
-     "position": "WR",
-     "team": "NYJ",
-     "opponent": "DEN",
-     "start_score": 1.52,
-     "recent_ppg": 0.0,
-     "matchup_adj": -0.44,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
-    },
-    {
      "player_id": "00-0041267",
      "name": "Malik McClain",
      "position": "WR",
@@ -12399,6 +12386,19 @@
      "injury_status": null,
      "market_rank": 140.25,
      "rostered_pct": 0.0
+    },
+    {
+     "player_id": "00-0040405",
+     "name": "Jamaal Pritchett",
+     "position": "WR",
+     "team": "NYJ",
+     "opponent": "DEN",
+     "start_score": 1.52,
+     "recent_ppg": 0.0,
+     "matchup_adj": -0.44,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
     },
     {
      "player_id": "00-0038938",
@@ -12466,6 +12466,19 @@
      "rostered_pct": null
     },
     {
+     "player_id": "00-0036387",
+     "name": "Jalen Reagor",
+     "position": "WR",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 0.84,
+     "recent_ppg": 0.0,
+     "matchup_adj": -1.32,
+     "injury_status": null,
+     "market_rank": 133.2,
+     "rostered_pct": 0.0
+    },
+    {
      "player_id": "00-0040431",
      "name": "Dalen Cambre",
      "position": "WR",
@@ -12477,19 +12490,6 @@
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
-    },
-    {
-     "player_id": "00-0036387",
-     "name": "Jalen Reagor",
-     "position": "WR",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 0.78,
-     "recent_ppg": 0.0,
-     "matchup_adj": -1.39,
-     "injury_status": null,
-     "market_rank": 133.2,
-     "rostered_pct": 0.0
     },
     {
      "player_id": "00-0040311",
@@ -12679,22 +12679,9 @@
      "position": "WR",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -3.21,
+     "start_score": -3.14,
      "recent_ppg": 5.28,
-     "matchup_adj": -1.39,
-     "injury_status": "Reserve",
-     "market_rank": null,
-     "rostered_pct": null
-    },
-    {
-     "player_id": "00-0041550",
-     "name": "Brenen Thompson",
-     "position": "WR",
-     "team": "LAC",
-     "opponent": "LV",
-     "start_score": -3.64,
-     "recent_ppg": 1.3,
-     "matchup_adj": -0.25,
+     "matchup_adj": -1.32,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -12708,6 +12695,19 @@
      "start_score": -3.64,
      "recent_ppg": 0.0,
      "matchup_adj": 1.4,
+     "injury_status": "Reserve",
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
+     "player_id": "00-0041550",
+     "name": "Brenen Thompson",
+     "position": "WR",
+     "team": "LAC",
+     "opponent": "LV",
+     "start_score": -3.64,
+     "recent_ppg": 1.3,
+     "matchup_adj": -0.25,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -12822,9 +12822,9 @@
      "position": "WR",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -5.88,
+     "start_score": -5.81,
      "recent_ppg": 1.3,
-     "matchup_adj": -1.39,
+     "matchup_adj": -1.32,
      "injury_status": "Out",
      "market_rank": 162.0,
      "rostered_pct": 0.0
@@ -13266,9 +13266,9 @@
      "position": "TE",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 2.95,
+     "start_score": 3.02,
      "recent_ppg": 1.33,
-     "matchup_adj": 0.88,
+     "matchup_adj": 0.95,
      "injury_status": null,
      "market_rank": 39.5,
      "rostered_pct": 0.0
@@ -13378,6 +13378,19 @@
      "rostered_pct": 0.0
     },
     {
+     "player_id": "00-0041558",
+     "name": "Sam Roush",
+     "position": "TE",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 2.56,
+     "recent_ppg": 1.2,
+     "matchup_adj": 0.95,
+     "injury_status": null,
+     "market_rank": 29.29,
+     "rostered_pct": 4.1
+    },
+    {
      "player_id": "00-0035631",
      "name": "Drew Sample",
      "position": "TE",
@@ -13388,6 +13401,32 @@
      "matchup_adj": 0.19,
      "injury_status": null,
      "market_rank": 50.0,
+     "rostered_pct": 0.2
+    },
+    {
+     "player_id": "00-0037252",
+     "name": "Greg Dulcich",
+     "position": "TE",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": 2.54,
+     "recent_ppg": 3.6,
+     "matchup_adj": -1.45,
+     "injury_status": null,
+     "market_rank": 22.79,
+     "rostered_pct": 4.9
+    },
+    {
+     "player_id": "00-0035644",
+     "name": "Noah Fant",
+     "position": "TE",
+     "team": "NO",
+     "opponent": "CAR",
+     "start_score": 2.52,
+     "recent_ppg": 2.84,
+     "matchup_adj": -0.39,
+     "injury_status": null,
+     "market_rank": 36.06,
      "rostered_pct": 0.2
     },
     {
@@ -13404,19 +13443,6 @@
      "rostered_pct": 0.1
     },
     {
-     "player_id": "00-0035644",
-     "name": "Noah Fant",
-     "position": "TE",
-     "team": "NO",
-     "opponent": "CAR",
-     "start_score": 2.52,
-     "recent_ppg": 2.84,
-     "matchup_adj": -0.39,
-     "injury_status": null,
-     "market_rank": 36.06,
-     "rostered_pct": 0.2
-    },
-    {
      "player_id": "00-0034270",
      "name": "Tyler Conklin",
      "position": "TE",
@@ -13430,19 +13456,6 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0041558",
-     "name": "Sam Roush",
-     "position": "TE",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 2.5,
-     "recent_ppg": 1.2,
-     "matchup_adj": 0.88,
-     "injury_status": null,
-     "market_rank": 29.29,
-     "rostered_pct": 4.1
-    },
-    {
      "player_id": "00-0040189",
      "name": "Oronde Gadsden II",
      "position": "TE",
@@ -13454,19 +13467,6 @@
      "injury_status": null,
      "market_rank": 52.25,
      "rostered_pct": 4.8
-    },
-    {
-     "player_id": "00-0037252",
-     "name": "Greg Dulcich",
-     "position": "TE",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": 2.47,
-     "recent_ppg": 3.6,
-     "matchup_adj": -1.52,
-     "injury_status": null,
-     "market_rank": 22.79,
-     "rostered_pct": 4.9
     },
     {
      "player_id": "00-0040390",
@@ -13625,6 +13625,19 @@
      "rostered_pct": 0.0
     },
     {
+     "player_id": "00-0039843",
+     "name": "Qadir Ismail",
+     "position": "TE",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 1.76,
+     "recent_ppg": 0.0,
+     "matchup_adj": 0.95,
+     "injury_status": null,
+     "market_rank": null,
+     "rostered_pct": null
+    },
+    {
      "player_id": "00-0040363",
      "name": "Keleki Latu",
      "position": "TE",
@@ -13636,19 +13649,6 @@
      "injury_status": null,
      "market_rank": 82.78,
      "rostered_pct": 0.0
-    },
-    {
-     "player_id": "00-0039843",
-     "name": "Qadir Ismail",
-     "position": "TE",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 1.69,
-     "recent_ppg": 0.0,
-     "matchup_adj": 0.88,
-     "injury_status": null,
-     "market_rank": null,
-     "rostered_pct": null
     },
     {
      "player_id": "00-0036887",
@@ -13742,6 +13742,19 @@
      "rostered_pct": 0.0
     },
     {
+     "player_id": "00-0041084",
+     "name": "Tanner Koziol",
+     "position": "TE",
+     "team": "JAX",
+     "opponent": "PIT",
+     "start_score": 1.31,
+     "recent_ppg": 0.98,
+     "matchup_adj": -0.1,
+     "injury_status": null,
+     "market_rank": 74.6,
+     "rostered_pct": 0.0
+    },
+    {
      "player_id": "00-0036876",
      "name": "Kylen Granson",
      "position": "TE",
@@ -13755,16 +13768,16 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0041084",
-     "name": "Tanner Koziol",
+     "player_id": "00-0041094",
+     "name": "Bauer Sharp",
      "position": "TE",
-     "team": "JAX",
-     "opponent": "PIT",
-     "start_score": 1.31,
-     "recent_ppg": 0.98,
-     "matchup_adj": -0.1,
+     "team": "TB",
+     "opponent": "BAL",
+     "start_score": 1.2,
+     "recent_ppg": 0.96,
+     "matchup_adj": -0.11,
      "injury_status": null,
-     "market_rank": 74.6,
+     "market_rank": 53.85,
      "rostered_pct": 0.0
     },
     {
@@ -13779,19 +13792,6 @@
      "injury_status": null,
      "market_rank": 74.5,
      "rostered_pct": 0.1
-    },
-    {
-     "player_id": "00-0041094",
-     "name": "Bauer Sharp",
-     "position": "TE",
-     "team": "TB",
-     "opponent": "BAL",
-     "start_score": 1.2,
-     "recent_ppg": 0.96,
-     "matchup_adj": -0.11,
-     "injury_status": null,
-     "market_rank": 53.85,
-     "rostered_pct": 0.0
     },
     {
      "player_id": "00-0039489",
@@ -13820,6 +13820,19 @@
      "rostered_pct": 0.0
     },
     {
+     "player_id": "00-0040126",
+     "name": "Colston Loveland",
+     "position": "TE",
+     "team": "CHI",
+     "opponent": "MIA",
+     "start_score": 1.07,
+     "recent_ppg": 6.0,
+     "matchup_adj": 0.95,
+     "injury_status": "Out",
+     "market_rank": 54.78,
+     "rostered_pct": 88.7
+    },
+    {
      "player_id": "00-0039648",
      "name": "David Martin-Robinson",
      "position": "TE",
@@ -13844,19 +13857,6 @@
      "injury_status": null,
      "market_rank": 72.0,
      "rostered_pct": 0.0
-    },
-    {
-     "player_id": "00-0040126",
-     "name": "Colston Loveland",
-     "position": "TE",
-     "team": "CHI",
-     "opponent": "MIA",
-     "start_score": 1.01,
-     "recent_ppg": 6.0,
-     "matchup_adj": 0.88,
-     "injury_status": "Out",
-     "market_rank": 54.78,
-     "rostered_pct": 88.7
     },
     {
      "player_id": "00-0032392",
@@ -14015,19 +14015,6 @@
      "rostered_pct": 0.0
     },
     {
-     "player_id": "00-0037311",
-     "name": "Ko Kieft",
-     "position": "TE",
-     "team": "TB",
-     "opponent": "BAL",
-     "start_score": 0.3,
-     "recent_ppg": 0.0,
-     "matchup_adj": -0.11,
-     "injury_status": null,
-     "market_rank": 107.0,
-     "rostered_pct": 0.0
-    },
-    {
      "player_id": "00-0040331",
      "name": "Patrick Herbert",
      "position": "TE",
@@ -14039,6 +14026,19 @@
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
+    },
+    {
+     "player_id": "00-0037311",
+     "name": "Ko Kieft",
+     "position": "TE",
+     "team": "TB",
+     "opponent": "BAL",
+     "start_score": 0.3,
+     "recent_ppg": 0.0,
+     "matchup_adj": -0.11,
+     "injury_status": null,
+     "market_rank": 107.0,
+     "rostered_pct": 0.0
     },
     {
      "player_id": "00-0037317",
@@ -14132,6 +14132,19 @@
      "rostered_pct": 0.0
     },
     {
+     "player_id": "00-0041524",
+     "name": "Will Kacmarek",
+     "position": "TE",
+     "team": "MIA",
+     "opponent": "CHI",
+     "start_score": -0.27,
+     "recent_ppg": 0.54,
+     "matchup_adj": -1.45,
+     "injury_status": null,
+     "market_rank": 63.91,
+     "rostered_pct": 0.1
+    },
+    {
      "player_id": "00-0038498",
      "name": "E.J. Jenkins",
      "position": "TE",
@@ -14143,19 +14156,6 @@
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
-    },
-    {
-     "player_id": "00-0041524",
-     "name": "Will Kacmarek",
-     "position": "TE",
-     "team": "MIA",
-     "opponent": "CHI",
-     "start_score": -0.34,
-     "recent_ppg": 0.54,
-     "matchup_adj": -1.52,
-     "injury_status": null,
-     "market_rank": 63.91,
-     "rostered_pct": 0.1
     },
     {
      "player_id": "00-0031484",
@@ -14228,9 +14228,9 @@
      "position": "TE",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": -1.93,
+     "start_score": -1.86,
      "recent_ppg": 1.48,
-     "matchup_adj": 0.88,
+     "matchup_adj": 0.95,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -14332,9 +14332,9 @@
      "position": "TE",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": -5.83,
+     "start_score": -5.76,
      "recent_ppg": 0.0,
-     "matchup_adj": -1.52,
+     "matchup_adj": -1.45,
      "injury_status": "Reserve",
      "market_rank": null,
      "rostered_pct": null
@@ -14360,9 +14360,9 @@
      "position": "K",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 8.52,
+     "start_score": 8.59,
      "recent_ppg": 9.29,
-     "matchup_adj": 1.0,
+     "matchup_adj": 1.07,
      "injury_status": null,
      "market_rank": 5.6,
      "rostered_pct": 43.4
@@ -14750,9 +14750,9 @@
      "position": "K",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 5.47,
+     "start_score": 5.54,
      "recent_ppg": 6.5,
-     "matchup_adj": -1.81,
+     "matchup_adj": -1.74,
      "injury_status": null,
      "market_rank": null,
      "rostered_pct": null
@@ -14763,9 +14763,9 @@
      "position": "K",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 5.24,
+     "start_score": 5.31,
      "recent_ppg": 6.77,
-     "matchup_adj": -1.81,
+     "matchup_adj": -1.74,
      "injury_status": null,
      "market_rank": 29.96,
      "rostered_pct": 0.5
@@ -14804,9 +14804,9 @@
      "position": "DST",
      "team": "CHI",
      "opponent": "MIA",
-     "start_score": 10.39,
+     "start_score": 10.18,
      "recent_ppg": 8.25,
-     "matchup_adj": 4.2,
+     "matchup_adj": 3.99,
      "injury_status": null,
      "market_rank": 1.78,
      "rostered_pct": 64.3
@@ -14916,19 +14916,6 @@
      "rostered_pct": 20.8
     },
     {
-     "player_id": "SF_DST",
-     "name": "SF D/ST",
-     "position": "DST",
-     "team": "SF",
-     "opponent": "LA",
-     "start_score": 7.03,
-     "recent_ppg": 7.92,
-     "matchup_adj": 0.84,
-     "injury_status": null,
-     "market_rank": 13.22,
-     "rostered_pct": 55.4
-    },
-    {
      "player_id": "BAL_DST",
      "name": "BAL D/ST",
      "position": "DST",
@@ -14940,6 +14927,19 @@
      "injury_status": null,
      "market_rank": 14.97,
      "rostered_pct": 45.2
+    },
+    {
+     "player_id": "SF_DST",
+     "name": "SF D/ST",
+     "position": "DST",
+     "team": "SF",
+     "opponent": "LA",
+     "start_score": 7.03,
+     "recent_ppg": 7.92,
+     "matchup_adj": 0.84,
+     "injury_status": null,
+     "market_rank": 13.22,
+     "rostered_pct": 55.4
     },
     {
      "player_id": "HOU_DST",
@@ -14981,19 +14981,6 @@
      "rostered_pct": 72.2
     },
     {
-     "player_id": "IND_DST",
-     "name": "IND D/ST",
-     "position": "DST",
-     "team": "IND",
-     "opponent": "PHI",
-     "start_score": 6.08,
-     "recent_ppg": 3.75,
-     "matchup_adj": -0.1,
-     "injury_status": null,
-     "market_rank": 22.3,
-     "rostered_pct": 25.4
-    },
-    {
      "player_id": "NYJ_DST",
      "name": "NYJ D/ST",
      "position": "DST",
@@ -15007,17 +14994,17 @@
      "rostered_pct": 8.3
     },
     {
-     "player_id": "TB_DST",
-     "name": "TB D/ST",
+     "player_id": "IND_DST",
+     "name": "IND D/ST",
      "position": "DST",
-     "team": "TB",
-     "opponent": "BAL",
-     "start_score": 5.98,
-     "recent_ppg": 8.42,
-     "matchup_adj": -0.21,
+     "team": "IND",
+     "opponent": "PHI",
+     "start_score": 6.08,
+     "recent_ppg": 3.75,
+     "matchup_adj": -0.1,
      "injury_status": null,
-     "market_rank": 8.97,
-     "rostered_pct": 52.4
+     "market_rank": 22.3,
+     "rostered_pct": 25.4
     },
     {
      "player_id": "KC_DST",
@@ -15031,6 +15018,19 @@
      "injury_status": null,
      "market_rank": 19.22,
      "rostered_pct": 44.8
+    },
+    {
+     "player_id": "TB_DST",
+     "name": "TB D/ST",
+     "position": "DST",
+     "team": "TB",
+     "opponent": "BAL",
+     "start_score": 5.98,
+     "recent_ppg": 8.42,
+     "matchup_adj": -0.21,
+     "injury_status": null,
+     "market_rank": 8.97,
+     "rostered_pct": 52.4
     },
     {
      "player_id": "LAC_DST",
@@ -15085,19 +15085,6 @@
      "rostered_pct": 20.7
     },
     {
-     "player_id": "NO_DST",
-     "name": "NO D/ST",
-     "position": "DST",
-     "team": "NO",
-     "opponent": "CAR",
-     "start_score": 4.93,
-     "recent_ppg": 4.17,
-     "matchup_adj": -1.26,
-     "injury_status": null,
-     "market_rank": 27.11,
-     "rostered_pct": 20.5
-    },
-    {
      "player_id": "CIN_DST",
      "name": "CIN D/ST",
      "position": "DST",
@@ -15109,6 +15096,19 @@
      "injury_status": null,
      "market_rank": 24.89,
      "rostered_pct": 31.8
+    },
+    {
+     "player_id": "NO_DST",
+     "name": "NO D/ST",
+     "position": "DST",
+     "team": "NO",
+     "opponent": "CAR",
+     "start_score": 4.93,
+     "recent_ppg": 4.17,
+     "matchup_adj": -1.26,
+     "injury_status": null,
+     "market_rank": 27.11,
+     "rostered_pct": 20.5
     },
     {
      "player_id": "LA_DST",
@@ -15142,9 +15142,9 @@
      "position": "DST",
      "team": "MIA",
      "opponent": "CHI",
-     "start_score": 3.88,
+     "start_score": 3.67,
      "recent_ppg": 4.25,
-     "matchup_adj": -2.31,
+     "matchup_adj": -2.52,
      "injury_status": null,
      "market_rank": 29.27,
      "rostered_pct": 6.2
