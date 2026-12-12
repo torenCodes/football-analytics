@@ -1,17 +1,17 @@
 {
   "meta": {
-    "generated_at": "2026-12-10T07:54:13.661609+00:00"
+    "generated_at": "2026-12-12T09:53:18.505313+00:00"
   },
   "weeks_graded": 14,
   "ats": {
-    "graded": 183,
-    "correct": 89,
-    "accuracy": 0.486
+    "graded": 184,
+    "correct": 90,
+    "accuracy": 0.489
   },
   "outright": {
-    "graded": 191,
-    "correct": 116,
-    "accuracy": 0.607
+    "graded": 192,
+    "correct": 117,
+    "accuracy": 0.609
   },
   "by_model": {
     "v0": {
@@ -83,18 +83,18 @@
         14
       ],
       "ats": {
-        "graded": 14,
-        "correct": 4,
-        "accuracy": 0.286
+        "graded": 15,
+        "correct": 5,
+        "accuracy": 0.333
       },
       "outright": {
-        "graded": 14,
-        "correct": 7,
-        "accuracy": 0.5
+        "graded": 15,
+        "correct": 8,
+        "accuracy": 0.533
       },
-      "games": 14,
+      "games": 15,
       "model_corr": 0.521,
-      "vegas_corr": 0.756
+      "vegas_corr": 0.761
     }
   },
   "season_to_date": [
@@ -292,6 +292,21 @@
       "vegas_mae": 9.27,
       "model_winners": 0.607,
       "vegas_winners": 0.677
+    },
+    {
+      "week": 14,
+      "games": 194,
+      "ats": {
+        "graded": 184,
+        "correct": 90,
+        "accuracy": 0.489
+      },
+      "model_corr": 0.307,
+      "vegas_corr": 0.5,
+      "model_mae": 10.14,
+      "vegas_mae": 9.24,
+      "model_winners": 0.609,
+      "vegas_winners": 0.679
     }
   ],
   "weeks": [
@@ -3042,16 +3057,16 @@
       "season": 2026,
       "week": 14,
       "model_version": "v2.1",
-      "locked_at": "2026-12-10T07:54:13.653928+00:00",
+      "locked_at": "2026-12-12T09:53:18.495301+00:00",
       "ats": {
-        "graded": 0,
-        "correct": 0,
-        "accuracy": null
+        "graded": 1,
+        "correct": 1,
+        "accuracy": 1.0
       },
       "outright": {
-        "graded": 0,
-        "correct": 0,
-        "accuracy": null
+        "graded": 1,
+        "correct": 1,
+        "accuracy": 1.0
       },
       "games": [
         {
@@ -3062,10 +3077,10 @@
           "spread_home": -4.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -1,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_14_ATL_CLE",
@@ -3124,7 +3139,7 @@
           "home_team": "PHI",
           "away_team": "IND",
           "model_margin_home": 5.8,
-          "spread_home": 2.5,
+          "spread_home": 3.0,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
@@ -3176,7 +3191,7 @@
           "home_team": "DET",
           "away_team": "TEN",
           "model_margin_home": 12.0,
-          "spread_home": 9.5,
+          "spread_home": 10.0,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
@@ -3215,7 +3230,7 @@
           "home_team": "SEA",
           "away_team": "NYG",
           "model_margin_home": 6.5,
-          "spread_home": 7.5,
+          "spread_home": 9.5,
           "our_pick": "away",
           "no_lean": false,
           "result": null,
