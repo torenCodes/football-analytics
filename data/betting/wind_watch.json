@@ -1,51 +1,40 @@
 {
  "meta": {
-  "generated_at": "2026-12-13T13:24:37.416883+00:00"
+  "generated_at": "2026-12-14T05:02:48.626198+00:00"
  },
  "season": 2026,
  "week": 14,
  "first_week": 9,
  "live": true,
  "rule_mph": 10,
- "spots": [
-  {
-   "game_id": "2026_14_CHI_MIA",
-   "week": 14,
-   "gameday": "2026-12-13",
-   "gametime": "13:00",
-   "weekday": "Sunday",
-   "kickoff_utc": "2026-12-13T18:00:00+00:00",
-   "away_team": "CHI",
-   "home_team": "MIA",
-   "forecast_mph": 15.4,
-   "gust_mph": 27.1,
-   "total": 39.5,
-   "spot": true,
-   "locked_at": "2026-12-13T13:24:37.416883+00:00"
-  },
-  {
-   "game_id": "2026_14_HOU_WAS",
-   "week": 14,
-   "gameday": "2026-12-13",
-   "gametime": "13:00",
-   "weekday": "Sunday",
-   "kickoff_utc": "2026-12-13T18:00:00+00:00",
-   "away_team": "HOU",
-   "home_team": "WAS",
-   "forecast_mph": 10.5,
-   "gust_mph": 24.4,
-   "total": 45.5,
-   "spot": true,
-   "locked_at": "2026-12-13T13:24:37.416883+00:00"
-  }
- ],
+ "spots": [],
  "outdoor_games": 13,
  "record": {
-  "under": 11,
-  "over": 3,
+  "under": 12,
+  "over": 4,
   "push": 0
  },
  "past": [
+  {
+   "game_id": "2026_14_HOU_WAS",
+   "week": 14,
+   "away_team": "HOU",
+   "home_team": "WAS",
+   "forecast_mph": 10.5,
+   "total": 45.5,
+   "final": 41,
+   "result": "under"
+  },
+  {
+   "game_id": "2026_14_CHI_MIA",
+   "week": 14,
+   "away_team": "CHI",
+   "home_team": "MIA",
+   "forecast_mph": 15.4,
+   "total": 39.5,
+   "final": 52,
+   "result": "over"
+  },
   {
    "game_id": "2026_13_DAL_SEA",
    "week": 13,
