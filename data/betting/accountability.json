@@ -1,17 +1,17 @@
 {
   "meta": {
-    "generated_at": "2026-12-17T00:35:56.599189+00:00"
+    "generated_at": "2026-12-18T22:22:13.903130+00:00"
   },
   "weeks_graded": 15,
   "ats": {
-    "graded": 198,
-    "correct": 99,
-    "accuracy": 0.5
+    "graded": 199,
+    "correct": 100,
+    "accuracy": 0.503
   },
   "outright": {
-    "graded": 206,
-    "correct": 126,
-    "accuracy": 0.612
+    "graded": 207,
+    "correct": 127,
+    "accuracy": 0.614
   },
   "by_model": {
     "v0": {
@@ -84,18 +84,18 @@
         15
       ],
       "ats": {
-        "graded": 29,
-        "correct": 14,
-        "accuracy": 0.483
+        "graded": 30,
+        "correct": 15,
+        "accuracy": 0.5
       },
       "outright": {
-        "graded": 29,
-        "correct": 17,
-        "accuracy": 0.586
+        "graded": 30,
+        "correct": 18,
+        "accuracy": 0.6
       },
-      "games": 29,
-      "model_corr": 0.37,
-      "vegas_corr": 0.546
+      "games": 30,
+      "model_corr": 0.405,
+      "vegas_corr": 0.568
     }
   },
   "season_to_date": [
@@ -308,6 +308,21 @@
       "vegas_mae": 9.36,
       "model_winners": 0.612,
       "vegas_winners": 0.676
+    },
+    {
+      "week": 15,
+      "games": 209,
+      "ats": {
+        "graded": 199,
+        "correct": 100,
+        "accuracy": 0.503
+      },
+      "model_corr": 0.314,
+      "vegas_corr": 0.492,
+      "model_mae": 10.1,
+      "vegas_mae": 9.32,
+      "model_winners": 0.614,
+      "vegas_winners": 0.678
     }
   ],
   "weeks": [
@@ -3271,16 +3286,16 @@
       "season": 2026,
       "week": 15,
       "model_version": "v2.1",
-      "locked_at": "2026-12-17T00:35:56.588665+00:00",
+      "locked_at": "2026-12-18T22:22:13.894025+00:00",
       "ats": {
-        "graded": 0,
-        "correct": 0,
-        "accuracy": null
+        "graded": 1,
+        "correct": 1,
+        "accuracy": 1.0
       },
       "outright": {
-        "graded": 0,
-        "correct": 0,
-        "accuracy": null
+        "graded": 1,
+        "correct": 1,
+        "accuracy": 1.0
       },
       "games": [
         {
@@ -3291,10 +3306,10 @@
           "spread_home": -10.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -10,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_SEA_PHI",
@@ -3392,7 +3407,7 @@
           "home_team": "HOU",
           "away_team": "JAX",
           "model_margin_home": -3.3,
-          "spread_home": 3.0,
+          "spread_home": 3.5,
           "our_pick": "away",
           "no_lean": false,
           "result": null,
@@ -3405,7 +3420,7 @@
           "home_team": "GB",
           "away_team": "MIA",
           "model_margin_home": 10.4,
-          "spread_home": 13.5,
+          "spread_home": 14.0,
           "our_pick": "away",
           "no_lean": false,
           "result": null,
@@ -3431,7 +3446,7 @@
           "home_team": "ARI",
           "away_team": "NYJ",
           "model_margin_home": -1.0,
-          "spread_home": -4.5,
+          "spread_home": -5.5,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
