@@ -1,17 +1,17 @@
 {
   "meta": {
-    "generated_at": "2026-12-19T17:51:33.447938+00:00"
+    "generated_at": "2026-12-21T22:12:08.673211+00:00"
   },
   "weeks_graded": 15,
   "ats": {
-    "graded": 199,
-    "correct": 100,
-    "accuracy": 0.503
+    "graded": 213,
+    "correct": 109,
+    "accuracy": 0.512
   },
   "outright": {
-    "graded": 207,
-    "correct": 127,
-    "accuracy": 0.614
+    "graded": 220,
+    "correct": 136,
+    "accuracy": 0.618
   },
   "by_model": {
     "v0": {
@@ -84,18 +84,18 @@
         15
       ],
       "ats": {
-        "graded": 30,
-        "correct": 15,
-        "accuracy": 0.5
+        "graded": 44,
+        "correct": 24,
+        "accuracy": 0.545
       },
       "outright": {
-        "graded": 30,
-        "correct": 18,
-        "accuracy": 0.6
+        "graded": 43,
+        "correct": 27,
+        "accuracy": 0.628
       },
-      "games": 30,
-      "model_corr": 0.405,
-      "vegas_corr": 0.568
+      "games": 44,
+      "model_corr": 0.349,
+      "vegas_corr": 0.493
     }
   },
   "season_to_date": [
@@ -311,18 +311,18 @@
     },
     {
       "week": 15,
-      "games": 209,
+      "games": 223,
       "ats": {
-        "graded": 199,
-        "correct": 100,
-        "accuracy": 0.503
+        "graded": 213,
+        "correct": 109,
+        "accuracy": 0.512
       },
-      "model_corr": 0.314,
-      "vegas_corr": 0.492,
-      "model_mae": 10.1,
-      "vegas_mae": 9.32,
-      "model_winners": 0.614,
-      "vegas_winners": 0.678
+      "model_corr": 0.313,
+      "vegas_corr": 0.482,
+      "model_mae": 9.98,
+      "vegas_mae": 9.29,
+      "model_winners": 0.618,
+      "vegas_winners": 0.67
     }
   ],
   "weeks": [
@@ -3288,14 +3288,14 @@
       "model_version": "v2.1",
       "locked_at": "2026-12-19T17:51:33.437194+00:00",
       "ats": {
-        "graded": 1,
-        "correct": 1,
-        "accuracy": 1.0
+        "graded": 15,
+        "correct": 10,
+        "accuracy": 0.667
       },
       "outright": {
-        "graded": 1,
-        "correct": 1,
-        "accuracy": 1.0
+        "graded": 14,
+        "correct": 10,
+        "accuracy": 0.714
       },
       "games": [
         {
@@ -3319,10 +3319,10 @@
           "spread_home": -11.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -8,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_CHI_BUF",
@@ -3332,10 +3332,10 @@
           "spread_home": 3.0,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": 6,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_ATL_WAS",
@@ -3345,10 +3345,10 @@
           "spread_home": 5.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -1,
+          "push": false,
+          "correct": false,
+          "winner_correct": false
         },
         {
           "game_id": "2026_15_BAL_PIT",
@@ -3358,9 +3358,9 @@
           "spread_home": 2.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
+          "result": 0,
+          "push": false,
+          "correct": false,
           "winner_correct": null
         },
         {
@@ -3371,10 +3371,10 @@
           "spread_home": -3.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": 25,
+          "push": false,
+          "correct": true,
+          "winner_correct": false
         },
         {
           "game_id": "2026_15_CLE_NYG",
@@ -3384,10 +3384,10 @@
           "spread_home": 3.0,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": 8,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_IND_TEN",
@@ -3397,10 +3397,10 @@
           "spread_home": -1.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": 6,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_JAX_HOU",
@@ -3410,10 +3410,10 @@
           "spread_home": 3.5,
           "our_pick": "away",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -6,
+          "push": false,
+          "correct": true,
+          "winner_correct": false
         },
         {
           "game_id": "2026_15_MIA_GB",
@@ -3423,10 +3423,10 @@
           "spread_home": 14.0,
           "our_pick": "away",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": 21,
+          "push": false,
+          "correct": false,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_NO_TB",
@@ -3436,10 +3436,10 @@
           "spread_home": 6.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -12,
+          "push": false,
+          "correct": false,
+          "winner_correct": false
         },
         {
           "game_id": "2026_15_NYJ_ARI",
@@ -3449,10 +3449,10 @@
           "spread_home": -5.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -21,
+          "push": false,
+          "correct": false,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_DAL_LA",
@@ -3462,10 +3462,10 @@
           "spread_home": 3.5,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": 7,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_DEN_LV",
@@ -3475,10 +3475,10 @@
           "spread_home": -7.0,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -1,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_DET_MIN",
@@ -3488,10 +3488,10 @@
           "spread_home": 4.5,
           "our_pick": "away",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -3,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_15_NE_KC",
