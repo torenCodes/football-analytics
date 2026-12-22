@@ -1,9 +1,10 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T17:31:39.848164+00:00"
+    "generated_at": "2026-12-22T20:12:12.108105+00:00"
   },
   "season": 2026,
   "week": 16,
+  "round": null,
   "games": [
     {
       "game_id": "2026_16_HOU_PHI",
@@ -100,7 +101,13 @@
         "away": null
       },
       "qb_uncertain": {
-        "home": null,
+        "home": {
+          "starter": "Joe Milton III",
+          "starter_id": "00-0039398",
+          "other": "Tanner McKee",
+          "other_id": "00-0038400",
+          "source": "FantasyPros"
+        },
         "away": null
       },
       "qb_change": {
@@ -120,14 +127,14 @@
         "temperature_f": 68,
         "wind": "10 to 20 mph"
       },
-      "storyline": "PHI's #30 offense is the weak link the model keys on, up against HOU's #8 defense. The model's HOU by 4.4 lands inside the 7-point spread, so PHI +7 gets the lean.",
+      "storyline": "PHI's #30 offense is the weak link the model keys on, up against HOU's #8 defense. The model's HOU by 4.4 lands inside the 7-point spread, so PHI +7 gets the lean. PHI's starting QB is uncertain: Joe Milton III is listed to start, but FantasyPros ranks Tanner McKee higher; the model goes with Joe Milton III.",
       "storyline_short": "PHI's #30 offense is the weak link the model keys on, up against HOU's #8 defense. The model's HOU by 4.4 lands inside the 7-point spread, so PHI +7 gets the lean.",
       "market": {
         "spread_home": -7.0,
         "spread_home_odds": -107,
         "spread_away_odds": -112,
-        "moneyline_home": 284,
-        "moneyline_away": -354,
+        "moneyline_home": 289,
+        "moneyline_away": -361,
         "total": 36.5,
         "over_odds": -108,
         "under_odds": -111,
@@ -246,7 +253,7 @@
       "international_site": false,
       "weather": {
         "short_forecast": "Mostly Sunny",
-        "temperature_f": 36,
+        "temperature_f": 37,
         "wind": "15 to 20 mph"
       },
       "storyline": "Take away home field and the model has this one nearly even; the 2-point home edge tips it to CHI. The model likes CHI too, just not by 3.5 \u2014 it has them by 2.6, so the lean is GB +3.5.",
@@ -255,11 +262,11 @@
         "spread_home": 3.5,
         "spread_home_odds": -107,
         "spread_away_odds": -112,
-        "moneyline_home": -190,
-        "moneyline_away": 159,
-        "total": 49.5,
-        "over_odds": -115,
-        "under_odds": -104,
+        "moneyline_home": -188,
+        "moneyline_away": 158,
+        "total": 48.5,
+        "over_odds": -112,
+        "under_odds": -107,
         "market_favorite": "home",
         "edge_vs_market": -0.9
       }
@@ -371,20 +378,20 @@
       "international_site": false,
       "weather": {
         "short_forecast": "Mostly Sunny",
-        "temperature_f": 52,
-        "wind": "3 to 9 mph"
+        "temperature_f": 53,
+        "wind": "3 to 8 mph"
       },
       "storyline": "BUF brings the #2 offense in the model's ratings and draws a DEN defense ranked #9. Asking BUF to win by more than 3 is a lot when the model has them by 1.6, so the lean is DEN +3.",
       "storyline_short": "BUF brings the #2 offense in the model's ratings and draws a DEN defense ranked #9. Asking BUF to win by more than 3 is a lot when the model has them by 1.6, so the lean is DEN +3.",
       "market": {
         "spread_home": -3.0,
-        "spread_home_odds": -107,
-        "spread_away_odds": -112,
-        "moneyline_home": 147,
-        "moneyline_away": -174,
+        "spread_home_odds": -104,
+        "spread_away_odds": -115,
+        "moneyline_home": 153,
+        "moneyline_away": -183,
         "total": 52.5,
-        "over_odds": -105,
-        "under_odds": -115,
+        "over_odds": -108,
+        "under_odds": -111,
         "market_favorite": "away",
         "edge_vs_market": 1.4
       }
@@ -509,8 +516,8 @@
         "spread_home": 3.5,
         "spread_home_odds": -110,
         "spread_away_odds": -109,
-        "moneyline_home": -196,
-        "moneyline_away": 164,
+        "moneyline_home": -192,
+        "moneyline_away": 161,
         "total": 40.5,
         "over_odds": -113,
         "under_odds": -106,
@@ -562,7 +569,7 @@
       ],
       "unit_ranks": {
         "home": {
-          "off": 27,
+          "off": 28,
           "def": 15
         },
         "away": {
@@ -635,17 +642,17 @@
       "international_site": false,
       "weather": {
         "short_forecast": "Partly Sunny",
-        "temperature_f": 46,
-        "wind": "7 to 10 mph"
+        "temperature_f": 47,
+        "wind": "7 to 12 mph"
       },
-      "storyline": "Follow CIN's #7 offense into IND's #15 defense \u2014 that's where the model finds its edge. The model likes CIN too, just not by 7 \u2014 it has them by 2.5, so the lean is IND +7. IND's usual QB has missed 3 straight games, long enough that the ratings have caught up and no penalty applies.",
-      "storyline_short": "Follow CIN's #7 offense into IND's #15 defense \u2014 that's where the model finds its edge. The model likes CIN too, just not by 7 \u2014 it has them by 2.5, so the lean is IND +7.",
+      "storyline": "Follow CIN's #7 offense into IND's #15 defense \u2014 that's where the model finds its edge. Asking CIN to win by more than 7 is a lot when the model has them by 2.5, so the lean is IND +7. IND's usual QB has missed 3 straight games, long enough that the ratings have caught up and no penalty applies.",
+      "storyline_short": "Follow CIN's #7 offense into IND's #15 defense \u2014 that's where the model finds its edge. Asking CIN to win by more than 7 is a lot when the model has them by 2.5, so the lean is IND +7.",
       "market": {
         "spread_home": -7.0,
         "spread_home_odds": -110,
         "spread_away_odds": -109,
         "moneyline_home": 266,
-        "moneyline_away": -329,
+        "moneyline_away": -330,
         "total": 53.5,
         "over_odds": -114,
         "under_odds": -105,
@@ -697,7 +704,7 @@
       ],
       "unit_ranks": {
         "home": {
-          "off": 24,
+          "off": 25,
           "def": 3
         },
         "away": {
@@ -769,14 +776,14 @@
       "roof": "dome",
       "international_site": false,
       "weather": null,
-      "storyline": "This projection is built on defense: MIN's #3 unit against WAS's #15 offense. Vegas and the model agree MIN should win; the model just expects WAS to keep it closer than 7. MIN has gone 7 straight games without its usual starting QB, so its 2026 numbers already carry that change and the model adds no penalty.",
-      "storyline_short": "This projection is built on defense: MIN's #3 unit against WAS's #15 offense. Vegas and the model agree MIN should win; the model just expects WAS to keep it closer than 7.",
+      "storyline": "This projection is built on defense: MIN's #3 unit against WAS's #15 offense. The model's MIN by 4.3 lands inside the 7-point spread, so WAS +7 gets the lean. MIN has gone 7 straight games without its usual starting QB, so its 2026 numbers already carry that change and the model adds no penalty.",
+      "storyline_short": "This projection is built on defense: MIN's #3 unit against WAS's #15 offense. The model's MIN by 4.3 lands inside the 7-point spread, so WAS +7 gets the lean.",
       "market": {
         "spread_home": 7.0,
         "spread_home_odds": -108,
         "spread_away_odds": -111,
-        "moneyline_home": -317,
-        "moneyline_away": 257,
+        "moneyline_home": -314,
+        "moneyline_away": 255,
         "total": 42.5,
         "over_odds": -109,
         "under_odds": -111,
@@ -833,7 +840,7 @@
       ],
       "unit_ranks": {
         "home": {
-          "off": 22,
+          "off": 23,
           "def": 23
         },
         "away": {
@@ -924,14 +931,14 @@
       "roof": "dome",
       "international_site": false,
       "weather": null,
-      "storyline": "On paper these two grade out close \u2014 home field does most of the work for NO. The model's NO by 5.3 lands inside the 6.5-point spread, so ARI +6.5 gets the lean. Neither starting QB is certain: the model goes with Spencer Rattler for NO and Kedon Slovis for ARI.",
-      "storyline_short": "On paper these two grade out close \u2014 home field does most of the work for NO. The model's NO by 5.3 lands inside the 6.5-point spread, so ARI +6.5 gets the lean.",
+      "storyline": "On paper these two grade out close \u2014 home field does most of the work for NO. The model likes NO too, just not by 6.5 \u2014 it has them by 5.3, so the lean is ARI +6.5. Neither starting QB is certain: the model goes with Spencer Rattler for NO and Kedon Slovis for ARI.",
+      "storyline_short": "On paper these two grade out close \u2014 home field does most of the work for NO. The model likes NO too, just not by 6.5 \u2014 it has them by 5.3, so the lean is ARI +6.5.",
       "market": {
         "spread_home": 6.5,
-        "spread_home_odds": -108,
-        "spread_away_odds": -111,
-        "moneyline_home": -274,
-        "moneyline_away": 225,
+        "spread_home_odds": -107,
+        "spread_away_odds": -112,
+        "moneyline_home": -266,
+        "moneyline_away": 219,
         "total": 44.5,
         "over_odds": -110,
         "under_odds": -110,
@@ -983,7 +990,7 @@
       ],
       "unit_ranks": {
         "home": {
-          "off": 26,
+          "off": 27,
           "def": 5
         },
         "away": {
@@ -1129,7 +1136,7 @@
           "def": 20
         },
         "away": {
-          "off": 23,
+          "off": 24,
           "def": 10
         }
       },
@@ -1206,21 +1213,21 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Partly Sunny",
-        "temperature_f": 52,
+        "short_forecast": "Mostly Cloudy then Chance Light Rain",
+        "temperature_f": 51,
         "wind": "1 to 6 mph"
       },
-      "storyline": "Take away home field and the model has this one nearly even; the 2-point home edge tips it to BAL. The model's BAL by 2.2 lands inside the 3-point spread, so CLE +3 gets the lean. The model no longer docks BAL for playing without its usual QB, since 6 games of results already reflect it.",
-      "storyline_short": "Take away home field and the model has this one nearly even; the 2-point home edge tips it to BAL. The model's BAL by 2.2 lands inside the 3-point spread, so CLE +3 gets the lean.",
+      "storyline": "Take away home field and the model has this one nearly even; the 2-point home edge tips it to BAL. The model likes BAL too, just not by 3 \u2014 it has them by 2.2, so the lean is CLE +3. The model no longer docks BAL for playing without its usual QB, since 6 games of results already reflect it.",
+      "storyline_short": "Take away home field and the model has this one nearly even; the 2-point home edge tips it to BAL. The model likes BAL too, just not by 3 \u2014 it has them by 2.2, so the lean is CLE +3.",
       "market": {
         "spread_home": 3.0,
-        "spread_home_odds": -104,
-        "spread_away_odds": -115,
-        "moneyline_home": -144,
-        "moneyline_away": 122,
+        "spread_home_odds": -103,
+        "spread_away_odds": -116,
+        "moneyline_home": -145,
+        "moneyline_away": 123,
         "total": 40.5,
-        "over_odds": -117,
-        "under_odds": -102,
+        "over_odds": -115,
+        "under_odds": -105,
         "market_favorite": "home",
         "edge_vs_market": -0.8
       }
@@ -1351,18 +1358,18 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Slight Chance Rain Showers",
-        "temperature_f": 76,
-        "wind": "8 to 13 mph"
+        "short_forecast": "Chance Rain Showers",
+        "temperature_f": 78,
+        "wind": "6 to 10 mph"
       },
-      "storyline": "MIA's starting QB is listed behind a lower-rated replacement, and that 3.5-point adjustment is the biggest single piece of the model's number. Asking LAC to win by more than 4.5 is a lot when the model has them by 3.7, so the lean is MIA +4.5. MIA's starting QB is uncertain: the schedule names Kyle McCord, the depth chart Malik Willis; the model goes with Kyle McCord.",
-      "storyline_short": "MIA's starting QB is listed behind a lower-rated replacement, and that 3.5-point adjustment is the biggest single piece of the model's number. Asking LAC to win by more than 4.5 is a lot when the model has them by 3.7, so the lean is MIA +4.5.",
+      "storyline": "The headline is under center: MIA's starting QB is listed behind a lower-rated replacement, which costs them 3.5 points in the model. Vegas and the model agree LAC should win; the model just expects MIA to keep it closer than 4.5. MIA's starting QB is uncertain: the schedule names Kyle McCord, the depth chart Malik Willis; the model goes with Kyle McCord.",
+      "storyline_short": "The headline is under center: MIA's starting QB is listed behind a lower-rated replacement, which costs them 3.5 points in the model. Vegas and the model agree LAC should win; the model just expects MIA to keep it closer than 4.5.",
       "market": {
         "spread_home": -4.5,
         "spread_home_odds": -114,
         "spread_away_odds": -105,
-        "moneyline_home": 183,
-        "moneyline_away": -219,
+        "moneyline_home": 181,
+        "moneyline_away": -217,
         "total": 41.5,
         "over_odds": -105,
         "under_odds": -114,
@@ -1495,23 +1502,23 @@
       "roof": "outdoors",
       "international_site": false,
       "weather": {
-        "short_forecast": "Partly Sunny",
+        "short_forecast": "Mostly Cloudy then Slight Chance Light Rain",
         "temperature_f": 50,
-        "wind": "5 mph"
+        "wind": "1 to 5 mph"
       },
-      "storyline": "Start with the results: NE sits at +2.5 points a game in the model's blended differential, against \u22123.8 for NYJ. Vegas has NYJ; the model has NE, by 1.2, which flips the lean to NE +1.5. The model no longer docks NE for playing without its usual QB, since 4 games of results already reflect it.",
-      "storyline_short": "Start with the results: NE sits at +2.5 points a game in the model's blended differential, against \u22123.8 for NYJ. Vegas has NYJ; the model has NE, by 1.2, which flips the lean to NE +1.5.",
+      "storyline": "Start with the results: NE sits at +2.5 points a game in the model's blended differential, against \u22123.8 for NYJ. Vegas has NYJ; the model has NE, by 1.2, which flips the lean to NE +2.5. The model no longer docks NE for playing without its usual QB, since 4 games of results already reflect it.",
+      "storyline_short": "Start with the results: NE sits at +2.5 points a game in the model's blended differential, against \u22123.8 for NYJ. Vegas has NYJ; the model has NE, by 1.2, which flips the lean to NE +2.5.",
       "market": {
-        "spread_home": 1.5,
-        "spread_home_odds": -117,
-        "spread_away_odds": -103,
+        "spread_home": 2.5,
+        "spread_home_odds": -107,
+        "spread_away_odds": -112,
         "moneyline_home": -132,
-        "moneyline_away": 111,
+        "moneyline_away": 112,
         "total": 40.5,
         "over_odds": -115,
         "under_odds": -104,
         "market_favorite": "home",
-        "edge_vs_market": -2.7
+        "edge_vs_market": -3.7
       }
     },
     {
@@ -1525,13 +1532,13 @@
       "home_team": "ATL",
       "away_team": "TB",
       "div_game": true,
-      "model_margin_home": -4.9,
+      "model_margin_home": -0.8,
       "margin_breakdown": [
         {
           "kind": "offense",
           "team": "ATL",
           "opp": "TB",
-          "pts_home": -3.0
+          "pts_home": -3.1
         },
         {
           "kind": "offense",
@@ -1548,22 +1555,17 @@
         {
           "kind": "new_qb",
           "team": "ATL",
-          "pts_home": -0.4
+          "pts_home": 0.3
         },
         {
           "kind": "home_field",
           "team": "ATL",
           "pts_home": 2.0
-        },
-        {
-          "kind": "qb_out",
-          "team": "ATL",
-          "pts_home": -3.5
         }
       ],
       "unit_ranks": {
         "home": {
-          "off": 28,
+          "off": 22,
           "def": 21
         },
         "away": {
@@ -1581,7 +1583,7 @@
           "def": 0.62
         }
       },
-      "our_pick": "away",
+      "our_pick": "home",
       "pick_status": "pick",
       "neutral_site": false,
       "rest_days_edge_home": 0,
@@ -1610,14 +1612,17 @@
         }
       },
       "qb_injury": {
-        "home": {
-          "gsis_id": "00-0039917",
-          "status": "Backup starting"
-        },
+        "home": null,
         "away": null
       },
       "qb_uncertain": {
-        "home": null,
+        "home": {
+          "starter": "Daniel Jones",
+          "starter_id": "00-0035710",
+          "other": "Andy Dalton",
+          "other_id": "00-0027973",
+          "source": "FantasyPros"
+        },
         "away": null
       },
       "qb_change": {
@@ -1641,19 +1646,19 @@
         "temperature_f": 51,
         "wind": "5 to 10 mph"
       },
-      "storyline": "The headline is under center: ATL's starting QB is out of the lineup for a lower-rated replacement, which costs them 3.5 points in the model. The model is even higher on TB than Vegas is: 4.9 points to the market's 3.",
-      "storyline_short": "The headline is under center: ATL's starting QB is out of the lineup for a lower-rated replacement, which costs them 3.5 points in the model. The model is even higher on TB than Vegas is: 4.9 points to the market's 3.",
+      "storyline": "The model can barely separate these two. The model's TB by 0.8 lands inside the 3-point spread, so ATL +3 gets the lean. ATL's starting QB is uncertain: Daniel Jones is listed to start, but FantasyPros ranks Andy Dalton higher; the model goes with Daniel Jones.",
+      "storyline_short": "The model can barely separate these two. The model's TB by 0.8 lands inside the 3-point spread, so ATL +3 gets the lean.",
       "market": {
         "spread_home": -3.0,
         "spread_home_odds": -118,
-        "spread_away_odds": -101,
+        "spread_away_odds": -102,
         "moneyline_home": 127,
         "moneyline_away": -150,
         "total": 42.5,
-        "over_odds": -121,
-        "under_odds": 101,
+        "over_odds": -115,
+        "under_odds": -104,
         "market_favorite": "away",
-        "edge_vs_market": -1.9
+        "edge_vs_market": 2.2
       }
     },
     {
@@ -1700,7 +1705,7 @@
       ],
       "unit_ranks": {
         "home": {
-          "off": 25,
+          "off": 26,
           "def": 30
         },
         "away": {
@@ -1772,14 +1777,14 @@
       "roof": "dome",
       "international_site": false,
       "weather": null,
-      "storyline": "On paper these two grade out close \u2014 home field does most of the work for LV. The model likes LV too, just not by 2.5 \u2014 it has them by 1.9, so the lean is TEN +2.5. LV's usual QB has missed 5 straight games, long enough that the ratings have caught up and no penalty applies.",
-      "storyline_short": "On paper these two grade out close \u2014 home field does most of the work for LV. The model likes LV too, just not by 2.5 \u2014 it has them by 1.9, so the lean is TEN +2.5.",
+      "storyline": "On paper these two grade out close \u2014 home field does most of the work for LV. Asking LV to win by more than 2.5 is a lot when the model has them by 1.9, so the lean is TEN +2.5. LV's usual QB has missed 5 straight games, long enough that the ratings have caught up and no penalty applies.",
+      "storyline_short": "On paper these two grade out close \u2014 home field does most of the work for LV. Asking LV to win by more than 2.5 is a lot when the model has them by 1.9, so the lean is TEN +2.5.",
       "market": {
         "spread_home": 2.5,
         "spread_home_odds": -121,
         "spread_away_odds": 101,
-        "moneyline_home": -154,
-        "moneyline_away": 130,
+        "moneyline_home": -147,
+        "moneyline_away": 124,
         "total": 51.5,
         "over_odds": -118,
         "under_odds": -102,
@@ -1894,17 +1899,17 @@
       "international_site": false,
       "weather": {
         "short_forecast": "Sunny",
-        "temperature_f": 46,
+        "temperature_f": 45,
         "wind": "5 mph"
       },
-      "storyline": "The model can barely separate these two. The model goes against the grain, projecting KC to win straight up by 0.1 as a 3-point underdog.",
-      "storyline_short": "The model can barely separate these two. The model goes against the grain, projecting KC to win straight up by 0.1 as a 3-point underdog.",
+      "storyline": "By the model's ratings, this is about as even as matchups get. The model goes against the grain, projecting KC to win straight up by 0.1 as a 3-point underdog.",
+      "storyline_short": "By the model's ratings, this is about as even as matchups get. The model goes against the grain, projecting KC to win straight up by 0.1 as a 3-point underdog.",
       "market": {
         "spread_home": -3.0,
-        "spread_home_odds": -107,
-        "spread_away_odds": -112,
-        "moneyline_home": 145,
-        "moneyline_away": -172,
+        "spread_home_odds": -105,
+        "spread_away_odds": -115,
+        "moneyline_home": 148,
+        "moneyline_away": -176,
         "total": 46.5,
         "over_odds": -119,
         "under_odds": -101,
@@ -2019,16 +2024,16 @@
       "international_site": false,
       "weather": {
         "short_forecast": "Sunny",
-        "temperature_f": 62,
+        "temperature_f": 61,
         "wind": "5 mph"
       },
-      "storyline": "The soft spot is DAL's defense, #32 in the model's ratings, and JAX's #10 offense gets to face it. Vegas has JAX by 3.5; the model goes a bit past that, to 4.9, so the lean is JAX \u22123.5.",
-      "storyline_short": "The soft spot is DAL's defense, #32 in the model's ratings, and JAX's #10 offense gets to face it. Vegas has JAX by 3.5; the model goes a bit past that, to 4.9, so the lean is JAX \u22123.5.",
+      "storyline": "The soft spot is DAL's defense, #32 in the model's ratings, and JAX's #10 offense gets to face it. The model is even higher on JAX than Vegas is: 4.9 points to the market's 3.5.",
+      "storyline_short": "The soft spot is DAL's defense, #32 in the model's ratings, and JAX's #10 offense gets to face it. The model is even higher on JAX than Vegas is: 4.9 points to the market's 3.5.",
       "market": {
         "spread_home": -3.5,
         "spread_home_odds": -105,
         "spread_away_odds": -114,
-        "moneyline_home": 175,
+        "moneyline_home": 174,
         "moneyline_away": -209,
         "total": 54.5,
         "over_odds": -115,
@@ -2148,19 +2153,19 @@
       "roof": "dome",
       "international_site": false,
       "weather": null,
-      "storyline": "It starts with DET's offense, #4 in the model's ratings, against a NYG defense that ranks #17. DET is a 6-point favorite, and the model thinks that's not enough \u2014 it has them by 6.7.",
-      "storyline_short": "It starts with DET's offense, #4 in the model's ratings, against a NYG defense that ranks #17. DET is a 6-point favorite, and the model thinks that's not enough \u2014 it has them by 6.7.",
+      "storyline": "It starts with DET's offense, #4 in the model's ratings, against a NYG defense that ranks #17. Vegas has DET by 5.5; the model goes a bit past that, to 6.7, so the lean is DET \u22125.5.",
+      "storyline_short": "It starts with DET's offense, #4 in the model's ratings, against a NYG defense that ranks #17. Vegas has DET by 5.5; the model goes a bit past that, to 6.7, so the lean is DET \u22125.5.",
       "market": {
-        "spread_home": 6.0,
+        "spread_home": 5.5,
         "spread_home_odds": -109,
         "spread_away_odds": -110,
-        "moneyline_home": -269,
-        "moneyline_away": 221,
-        "total": 49.5,
-        "over_odds": -113,
-        "under_odds": -106,
+        "moneyline_home": -250,
+        "moneyline_away": 207,
+        "total": 50.5,
+        "over_odds": -104,
+        "under_odds": -116,
         "market_favorite": "home",
-        "edge_vs_market": 0.7
+        "edge_vs_market": 1.2
       }
     }
   ]

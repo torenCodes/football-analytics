@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T17:31:39.848164+00:00"
+    "generated_at": "2026-12-22T20:12:12.108105+00:00"
   },
   "weeks_graded": 16,
   "ats": {
@@ -330,6 +330,7 @@
     {
       "season": 2026,
       "week": 1,
+      "round": null,
       "model_version": "v0",
       "locked_at": "2026-09-08T18:51:15.826045+00:00",
       "ats": {
@@ -556,6 +557,7 @@
     {
       "season": 2026,
       "week": 2,
+      "round": null,
       "model_version": "v0",
       "locked_at": "2026-09-16T17:44:37.586260+00:00",
       "ats": {
@@ -782,6 +784,7 @@
     {
       "season": 2026,
       "week": 3,
+      "round": null,
       "model_version": "v1",
       "locked_at": "2026-09-26T06:36:07.108431+00:00",
       "ats": {
@@ -1008,6 +1011,7 @@
     {
       "season": 2026,
       "week": 4,
+      "round": null,
       "model_version": "v1",
       "locked_at": "2026-10-03T07:05:09.266875+00:00",
       "ats": {
@@ -1234,6 +1238,7 @@
     {
       "season": 2026,
       "week": 5,
+      "round": null,
       "model_version": "v1",
       "locked_at": "2026-10-10T07:43:50.475963+00:00",
       "ats": {
@@ -1447,6 +1452,7 @@
     {
       "season": 2026,
       "week": 6,
+      "round": null,
       "model_version": "v1",
       "locked_at": "2026-10-17T06:08:43.730696+00:00",
       "ats": {
@@ -1647,6 +1653,7 @@
     {
       "season": 2026,
       "week": 7,
+      "round": null,
       "model_version": "v1",
       "locked_at": "2026-10-24T06:26:23.710791+00:00",
       "ats": {
@@ -1847,6 +1854,7 @@
     {
       "season": 2026,
       "week": 8,
+      "round": null,
       "model_version": "v1",
       "locked_at": "2026-10-31T07:29:04.923929+00:00",
       "ats": {
@@ -2047,6 +2055,7 @@
     {
       "season": 2026,
       "week": 9,
+      "round": null,
       "model_version": "v1",
       "locked_at": "2026-11-03T17:59:58.902507+00:00",
       "ats": {
@@ -2260,6 +2269,7 @@
     {
       "season": 2026,
       "week": 10,
+      "round": null,
       "model_version": "v2",
       "locked_at": "2026-11-14T07:59:34.842458+00:00",
       "ats": {
@@ -2460,6 +2470,7 @@
     {
       "season": 2026,
       "week": 11,
+      "round": null,
       "model_version": "v2",
       "locked_at": "2026-11-21T08:45:16.283801+00:00",
       "ats": {
@@ -2647,6 +2658,7 @@
     {
       "season": 2026,
       "week": 12,
+      "round": null,
       "model_version": "v2",
       "locked_at": "2026-11-28T09:25:23.667796+00:00",
       "ats": {
@@ -2873,6 +2885,7 @@
     {
       "season": 2026,
       "week": 13,
+      "round": null,
       "model_version": "v2.1",
       "locked_at": "2026-12-05T21:28:27.473113+00:00",
       "ats": {
@@ -3073,6 +3086,7 @@
     {
       "season": 2026,
       "week": 14,
+      "round": null,
       "model_version": "v2.1",
       "locked_at": "2026-12-12T16:03:07.082139+00:00",
       "ats": {
@@ -3286,6 +3300,7 @@
     {
       "season": 2026,
       "week": 15,
+      "round": null,
       "model_version": "v2.1",
       "locked_at": "2026-12-19T17:51:33.437194+00:00",
       "ats": {
@@ -3512,8 +3527,9 @@
     {
       "season": 2026,
       "week": 16,
+      "round": null,
       "model_version": "v2.1",
-      "locked_at": "2026-12-22T17:31:39.824847+00:00",
+      "locked_at": "2026-12-22T20:12:12.092988+00:00",
       "ats": {
         "graded": 0,
         "correct": 0,
@@ -3660,7 +3676,7 @@
           "home_team": "NYJ",
           "away_team": "NE",
           "model_margin_home": -1.2,
-          "spread_home": 1.5,
+          "spread_home": 2.5,
           "our_pick": "away",
           "no_lean": false,
           "result": null,
@@ -3672,9 +3688,9 @@
           "game_id": "2026_16_TB_ATL",
           "home_team": "ATL",
           "away_team": "TB",
-          "model_margin_home": -4.9,
+          "model_margin_home": -0.8,
           "spread_home": -3.0,
-          "our_pick": "away",
+          "our_pick": "home",
           "no_lean": false,
           "result": null,
           "push": null,
@@ -3725,7 +3741,7 @@
           "home_team": "DET",
           "away_team": "NYG",
           "model_margin_home": 6.7,
-          "spread_home": 6.0,
+          "spread_home": 5.5,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
@@ -3736,6 +3752,7 @@
       ]
     }
   ],
+  "playoffs": null,
   "first_lines": {
     "weeks": [
       3,
