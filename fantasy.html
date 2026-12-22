@@ -165,7 +165,7 @@
           <div class="section-kicker" id="weekly-rankings-kicker">This Week</div>
           <h2>Weekly Rankings</h2>
         </div>
-        <span class="section-note">Start Score projects the week's points from recent form, Vegas's team total, the opposing defense, targets and carries, and whether the player is expected to play. FP Rank = FantasyPros consensus at the position.</span>
+        <span class="section-note">Start Score projects the week's points from recent form, Vegas's team total, the opposing defense, targets and carries, and whether the player is expected to play. FP Rank = FantasyPros consensus at the position.<span id="fp-rank-note"></span></span>
       </div>
       <div class="pos-tabs" id="weekly-rankings-pos-tabs"></div>
       <div class="card card-accent-fantasy table-scroll">
@@ -686,6 +686,8 @@ function renderWeeklyRankings() {
   }
   const data = weeklyRankingsData[currentFormat];
   document.getElementById('weekly-rankings-kicker').textContent = `Week ${data.week} · ${weeklyRankingsData.season}`;
+  document.getElementById('fp-rank-note').textContent = weeklyRankingsData.fp_ranks_ready === false
+    ? ` Week ${data.week}'s aren't out yet; they usually arrive Tuesday or Wednesday.` : '';
   const rows = data.rankings_by_position[currentWeeklyRankingsPos] || [];
   thead.innerHTML = `<tr>
     <th class="w-xs">Rank</th><th class="w-player">Player</th><th class="w-sm">Team</th><th class="w-sm">Opp</th>
@@ -737,7 +739,10 @@ function renderDefenseStreaming() {
       <div class="slot-name">${TEAM_NAMES[p.team] || p.team}</div>
       <div class="slot-team">vs. ${p.opponent}${p.opponent_total ? `, projected for ${Math.round(p.opponent_total)}` : ''}</div>
       <div class="slot-pts">${fmt1(p.start_score)} pts</div>
-      <div class="slot-team">${p.market_rank ? `FP #${Math.round(p.market_rank)}` : 'FP unranked'}${p.rostered_pct !== null && p.rostered_pct !== undefined ? ` · ${Math.round(p.rostered_pct)}% rostered` : ''}</div>
+      <div class="slot-team">${[
+        weeklyRankingsData.fp_ranks_ready === false ? null : p.market_rank ? `FP #${Math.round(p.market_rank)}` : 'FP unranked',
+        p.rostered_pct !== null && p.rostered_pct !== undefined ? `${Math.round(p.rostered_pct)}% rostered` : null,
+      ].filter(Boolean).join(' · ')}</div>
     </div>
   `).join('');
 }

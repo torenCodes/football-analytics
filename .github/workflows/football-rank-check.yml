@@ -1,0 +1,33 @@
+name: Football FantasyPros rank check
+
+on:
+  schedule:
+    # FantasyPros' new weekly ranks land between Tuesday ~4am and Wednesday ~7:30am ET.
+    # Scheduled runs start hours late and some never start, so rather than guess the
+    # hour, whichever run does start waits (up to 5 hours, checking every 10 minutes)
+    # and starts both scans once the ranks are out. A run with nothing to do ends in
+    # seconds. Thursday is the backstop: a Thursday team can take its rank until kickoff.
+    - cron: '22 6-23 * * 2'   # Tuesday, hourly
+    - cron: '22 * * * 3'      # Wednesday, hourly
+    - cron: '22 0-20 * * 4'   # Thursday, hourly until the evening
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write  # to start the scans
+
+# One check waits at a time; a newer one queues behind it and takes over.
+concurrency:
+  group: football-rank-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for this week's ranks
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/fp_ranks.py

@@ -10,7 +10,7 @@
 
 ## What it does
 
-Six times a week — right after Monday Night Football wraps on Tuesday (with two backup attempts), Wednesday evening after the first official injury report, and twice Friday evening after the final one — two GitHub Actions workflows pull fresh play-by-play efficiency, rosters, injuries and schedules from [nflverse](https://github.com/nflverse), re-score every relevant player and game, and commit the results. That commit is also what deploys the site, since Render redeploys on every push.
+Six times a week — right after Monday Night Football wraps on Tuesday (with two backup attempts), Wednesday evening after the first official injury report, and twice Friday evening after the final one — two GitHub Actions workflows pull fresh play-by-play efficiency, rosters, injuries and schedules from [nflverse](https://github.com/nflverse), re-score every relevant player and game, and commit the results. A third watches for FantasyPros' new weekly ranks, which land anywhere from early Tuesday to Wednesday morning, and starts both scans when they do; until then the FP Rank column stays blank rather than showing last week's. That commit is also what deploys the site, since Render redeploys on every push.
 
 | Page | What it surfaces |
 |---|---|
@@ -156,6 +156,7 @@ GitHub Actions (2 scheduled workflows, 6 runs/week: Tue ~1/4/6am
 │   ├── wind_lab.py, streaming_lab.py, team_lab.py  # the evidence behind Wind Watch, defense streaming and team verdicts (local-only)
 │   ├── edge_lab.py                      # richer ratings, market rules, moneylines, what lasts (local-only)
 │   ├── wind_watch.py, team_profile.py  # Wind Watch spots and "is this team for real?" (in CI)
+│   ├── fp_ranks.py                      # waits for FantasyPros' new weekly ranks, then starts both scans (in CI)
 │   ├── backtest_line_continuity.py # tests whether O-line continuity improves the picks (local-only; it doesn't, yet)
 │   ├── restore_thursday_games.py, backfill_weekly_rankings.py, restore_weekly_rankings.py  # one-time repairs from git history
 │   ├── fantasy_scan.py             # Draft Board, Dream Team, Weekly Rankings, Waiver Wire, weekly report card
@@ -165,7 +166,7 @@ GitHub Actions (2 scheduled workflows, 6 runs/week: Tue ~1/4/6am
 │   ├── betting/                       # game_board.json, accountability.json, best_calls_backtest.json, archive/
 │   ├── fantasy/                        # draft_board.json, weekly_rankings.json, waiver_wire.json, weekly_accountability.json, archive/
 │   └── lab/                             # results of the local test scripts, read by the Data Breakdown page
-└── .github/workflows/                   # the two scheduled scans
+└── .github/workflows/                   # the two scans, Wind Watch, and the FantasyPros rank check
 ```
 
 Each scan script's output is the site's entire runtime data layer — nothing is computed client-side beyond simple rendering, and nothing is queried live from a database.

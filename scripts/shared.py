@@ -2,8 +2,12 @@
 
 import math
 import os
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 import polars as pl
+
+from fp_ranks import TEAM_CODES, covers_week
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_DIR = os.path.join(BASE_DIR, "data_cache")
@@ -34,6 +38,11 @@ def ordinal(n):
     else:
         suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
     return f"{n}{suffix}"
+
+
+def kickoff_utc(gameday, gametime):
+    """nflverse lists kickoffs in US Eastern time."""
+    return datetime.fromisoformat(f"{gameday}T{gametime}").replace(tzinfo=ZoneInfo("America/New_York")).astimezone(timezone.utc)
 
 
 def load_cache(name):
@@ -260,26 +269,28 @@ def live_qb_starters(schedules, depth_charts, season, week):
     return starters
 
 
-FANTASYPROS_TEAMS = {"JAC": "JAX", "LAR": "LA"}  # its codes that differ from nflverse's
-
-
-def fantasypros_top_qbs(schedules, season, week):
-    """FantasyPros' highest-ranked QB on each team this week: {team: (gsis_id, name)}.
-    The feed keeps last week's rankings until the new ones are out (usually
-    Wednesday), so a row counts only if its opponent is this week's."""
+def load_fantasypros_week(schedules, season, week):
+    """FantasyPros' weekly rankings, and whether they're this week's yet: (rows,
+    ready). Until they are, the feed still holds last week's (fp_ranks.py)."""
     import nflreadpy as nfl
 
-    code = lambda t: FANTASYPROS_TEAMS.get(t, t)
-    opponent = {}
+    opponents = {}
     for r in schedules.filter((pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") == week)).iter_rows(named=True):
-        opponent[r["home_team"]], opponent[r["away_team"]] = r["away_team"], r["home_team"]
+        opponents[r["home_team"]], opponents[r["away_team"]] = r["away_team"], r["home_team"]
+    weekly = nfl.load_ff_rankings(type="week").filter(pl.col("page_pos").is_in(["QB", "RB", "WR", "TE", "K", "DST"]))
+    return weekly, covers_week(zip(weekly["team"].to_list(), weekly["player_opponent_id"].to_list()), opponents)
+
+
+def fantasypros_top_qbs(weekly):
+    """FantasyPros' highest-ranked QB on each team: {team: (gsis_id, name)}.
+    weekly: this week's rows from load_fantasypros_week."""
+    import nflreadpy as nfl
+
     ids = nfl.load_ff_playerids().select(["fantasypros_id", "gsis_id"]).drop_nulls()
     by_fp = dict(zip(ids["fantasypros_id"].to_list(), ids["gsis_id"].to_list()))
     top = {}
-    for r in nfl.load_ff_rankings(type="week").filter(pl.col("page_pos") == "QB").sort("ecr").iter_rows(named=True):
-        team = code(r["team"])
-        if team not in top and opponent.get(team) and opponent[team] == code(r["player_opponent_id"]):
-            top[team] = (by_fp.get(r["fantasypros_id"]), r["player_name"])
+    for r in weekly.filter(pl.col("page_pos") == "QB").sort("ecr").iter_rows(named=True):
+        top.setdefault(TEAM_CODES.get(r["team"], r["team"]), (by_fp.get(r["fantasypros_id"]), r["player_name"]))
     return {t: qb for t, qb in top.items() if qb[0]}
 
 

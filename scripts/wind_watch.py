@@ -15,12 +15,11 @@ import glob
 import json
 import os
 from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
 
 import polars as pl
 import requests
 
-from shared import REF_DIR, json_safe
+from shared import REF_DIR, json_safe, kickoff_utc
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(BASE_DIR, "data", "betting", "wind_watch.json")
@@ -31,11 +30,6 @@ FIRST_WEEK = 9
 FIRST_GAMEDAY = "2026-11-08"  # the live test starts with Week 9's Sunday games, not that Thursday's
 RULE_MPH = 10
 ROOFED = ("dome", "closed", "open")  # "open" is a retractable roof: teams close it when it's windy
-ET = ZoneInfo("America/New_York")
-
-
-def kickoff_utc(gameday, gametime):
-    return datetime.fromisoformat(f"{gameday}T{gametime}").replace(tzinfo=ET).astimezone(timezone.utc)
 
 
 def roofed_teams(schedules):

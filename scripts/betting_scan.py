@@ -53,6 +53,7 @@ from shared import (
     json_safe,
     live_qb_starters,
     load_cache,
+    load_fantasypros_week,
     REF_DIR,
     qb_conflict_text,
     qb_source_conflicts,
@@ -923,7 +924,9 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
     # that the flag stays on the card as context, unscored: this season's plays and
     # scores already carry the change, and the backtest finds no cost left to add.
     try:
-        fantasypros = fantasypros_top_qbs(schedules, UPCOMING_SEASON, next_week)
+        weekly, ready = load_fantasypros_week(schedules, UPCOMING_SEASON, next_week)
+        print(f"FantasyPros week {next_week} ranks: {'out' if ready else 'not out yet'}")
+        fantasypros = fantasypros_top_qbs(weekly) if ready else {}
     except Exception as e:
         print(f"  WARNING: FantasyPros QB ranks unavailable ({e}), checking starters without them")
         fantasypros = {}

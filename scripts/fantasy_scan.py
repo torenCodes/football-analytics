@@ -30,8 +30,10 @@ from shared import (
     build_oline_continuity,
     fantasypros_top_qbs,
     json_safe,
+    kickoff_utc,
     live_qb_starters,
     load_cache,
+    load_fantasypros_week,
     ordinal,
     qb_conflict_text,
     qb_source_conflicts,
@@ -1282,12 +1284,18 @@ def weekly_archive_path(season, week):
     return os.path.join(ARCHIVE_DIR, f"{season}-w{week:02d}-weekly-rankings.json")
 
 
-def merge_frozen_rows(old_rows, new_rows, started_teams):
+def merge_frozen_rows(old_rows, new_rows, started_teams, awaiting_kickoff=frozenset()):
     """A player's row stays open until his team's kickoff date, then never
     changes: rows for teams that have started come from what was frozen, the
     rest from the newest rankings. One row per player: someone who changes teams
-    after his old one played keeps the frozen row."""
+    after his old one played keeps the frozen row.
+    awaiting_kickoff: locked teams that haven't kicked off. If FantasyPros' ranks
+    weren't out when one locked (a Thursday team locks at 7pm ET Wednesday), they
+    can still be added -- the ranks only, never our own numbers."""
     kept = [x for x in old_rows if x["team"] in started_teams]
+    has_ranks = {x["team"] for x in kept if x.get("market_rank") is not None}
+    late = {x["player_id"]: x["market_rank"] for x in new_rows if x["team"] in awaiting_kickoff and x["team"] not in has_ranks and x.get("market_rank") is not None}
+    kept = [{**x, "market_rank": late[x["player_id"]]} if x["player_id"] in late else x for x in kept]
     frozen = {x["player_id"] for x in kept}
     return kept + [{k: x.get(k) for k in WEEKLY_ARCHIVE_FIELDS} for x in new_rows if x["team"] not in started_teams and x["player_id"] not in frozen]
 
@@ -1302,11 +1310,13 @@ def archive_weekly_rankings(weekly_rankings):
         return
     week = weekly_rankings["ppr"]["week"]
     week_games = weekly_rankings["_week_games"]
-    today = datetime.now(timezone.utc).date().isoformat()
-    started = set()
+    now = datetime.now(timezone.utc)
+    started, awaiting_kickoff = set(), set()
     for r in week_games.iter_rows(named=True):
-        if r["gameday"] <= today:
+        if r["gameday"] <= now.date().isoformat():
             started.update((r["home_team"], r["away_team"]))
+            if r["gametime"] and now < kickoff_utc(r["gameday"], r["gametime"]):
+                awaiting_kickoff.update((r["home_team"], r["away_team"]))
     path = weekly_archive_path(UPCOMING_SEASON, week)
     existing = None
     if os.path.exists(path):
@@ -1318,7 +1328,7 @@ def archive_weekly_rankings(weekly_rankings):
         payload["rankings"][fmt] = {}
         for pos in ROSTER_POS:
             old = (existing or {}).get("rankings", {}).get(fmt, {}).get(pos, [])
-            payload["rankings"][fmt][pos] = merge_frozen_rows(old, weekly_rankings["_all_rows"][fmt][pos], started)
+            payload["rankings"][fmt][pos] = merge_frozen_rows(old, weekly_rankings["_all_rows"][fmt][pos], started, awaiting_kickoff)
     os.makedirs(ARCHIVE_DIR, exist_ok=True)
     with open(path, "w") as f:
         json.dump(json_safe(payload), f, indent=1)
@@ -1426,12 +1436,14 @@ def compute_weekly_accountability(stats, schedules):
     }
 
 
-def load_weekly_consensus(raw_stats, teams):
+def load_weekly_consensus(raw_stats, teams, weekly, ready):
     """This week's FantasyPros positional consensus: {player_id: {rank, rostered}}.
-    Same id matching as load_market_consensus: crosswalk, kicker names, team names."""
+    weekly, ready: from load_fantasypros_week. Until this week's ranks are out,
+    every rank is None rather than last week's; roster shares aren't tied to a
+    week, so they stay. Same id matching as load_market_consensus: crosswalk,
+    kicker names, team names."""
     import nflreadpy as nfl
 
-    weekly = nfl.load_ff_rankings(type="week").filter(pl.col("page_pos").is_in(["QB", "RB", "WR", "TE", "K", "DST"]))
     if weekly.is_empty():
         return {}
     ids = nfl.load_ff_playerids().select(["fantasypros_id", "gsis_id"]).drop_nulls()
@@ -1449,7 +1461,7 @@ def load_weekly_consensus(raw_stats, teams):
         else:
             pid = by_fp.get(r["fantasypros_id"])
         if pid:
-            out[pid] = {"rank": r["ecr"], "rostered": r["player_owned_avg"]}
+            out[pid] = {"rank": r["ecr"] if ready else None, "rostered": r["player_owned_avg"]}
     return out
 
 
@@ -1533,23 +1545,21 @@ def main():
     injuries = load_current_season_injuries(UPCOMING_SEASON, allow_empty=True)
 
     print("Loading this week's FantasyPros consensus...")
-    try:
-        market_weekly = load_weekly_consensus(raw_stats, teams)
-        print(f"  {len(market_weekly)} players/teams matched")
-    except Exception as e:
-        print(f"  WARNING: weekly consensus unavailable ({e}), continuing without it")
-        market_weekly = {}
+    market_weekly, fantasypros_qbs, ready = {}, {}, False
     try:
         week = schedules.filter((pl.col("season") == UPCOMING_SEASON) & (pl.col("game_type") == "REG") & pl.col("home_score").is_null())["week"].min()
-        fantasypros_qbs = fantasypros_top_qbs(schedules, UPCOMING_SEASON, week)
-        print(f"  {len(fantasypros_qbs)} teams' QBs ranked for week {week}")
+        weekly, ready = load_fantasypros_week(schedules, UPCOMING_SEASON, week)
+        market_weekly = load_weekly_consensus(raw_stats, teams, weekly, ready)
+        fantasypros_qbs = fantasypros_top_qbs(weekly) if ready else {}
+        print(f"  {len(market_weekly)} players/teams matched; week {week} ranks {'are out' if ready else 'are not out yet, so left blank'}")
     except Exception as e:
-        print(f"  WARNING: FantasyPros QB ranks unavailable ({e}), checking starters without them")
-        fantasypros_qbs = {}
+        print(f"  WARNING: weekly consensus unavailable ({e}), continuing without it")
+        ready = False
 
     print("Computing weekly start/sit rankings...")
     usage = raw_stats.select(["player_id", "season", "week", "season_type", "targets", "carries"])
     weekly_rankings = compute_weekly_rankings(stats, usage, schedules, injuries, current_team, rosters, depth_charts, market_weekly, fantasypros_qbs)
+    weekly_rankings["fp_ranks_ready"] = ready  # fp_ranks.py starts another scan once they are
     print(f"  available={weekly_rankings['available']}")
 
     print("Freezing this week's rankings and grading finished weeks...")

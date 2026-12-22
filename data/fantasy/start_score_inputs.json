@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-22T16:51:11.302441+00:00"
+  "generated_at": "2026-12-22T16:59:50.504807+00:00"
  },
  "season": 2026,
  "week": 16,
@@ -2196,15 +2196,15 @@
     }
    },
    {
-    "name": "Dawson Knox",
-    "team": "BUF",
-    "opponent": "DEN",
+    "name": "Theo Johnson",
+    "team": "NYG",
+    "opponent": "DET",
     "score": 5.09,
     "status": null,
     "inputs": {
-     "form": 2.94,
-     "team_total": 5.25,
-     "matchup": 3.07,
+     "form": 4.61,
+     "team_total": -0.75,
+     "matchup": 5.67,
      "targets": 2.17
     }
    }
@@ -2307,18 +2307,6 @@
     }
    },
    {
-    "name": "Jason Sanders",
-    "team": "NYJ",
-    "opponent": "NE",
-    "score": 7.7,
-    "status": null,
-    "inputs": {
-     "form": 11.82,
-     "team_total": -1.5,
-     "matchup": -0.53
-    }
-   },
-   {
     "name": "Will Reichard",
     "team": "MIN",
     "opponent": "WAS",
@@ -2328,6 +2316,18 @@
      "form": 8.65,
      "team_total": 2.25,
      "matchup": -0.1
+    }
+   },
+   {
+    "name": "Jason Sanders",
+    "team": "NYJ",
+    "opponent": "NE",
+    "score": 7.7,
+    "status": null,
+    "inputs": {
+     "form": 11.82,
+     "team_total": -1.5,
+     "matchup": -0.53
     }
    },
    {
@@ -2379,18 +2379,6 @@
     }
    },
    {
-    "name": "Cairo Santos",
-    "team": "CHI",
-    "opponent": "GB",
-    "score": 7.56,
-    "status": null,
-    "inputs": {
-     "form": 8.6,
-     "team_total": 4.0,
-     "matchup": -2.17
-    }
-   },
-   {
     "name": "Jason Myers",
     "team": "SEA",
     "opponent": "LA",
@@ -2400,6 +2388,18 @@
      "form": 8.84,
      "team_total": -0.5,
      "matchup": 0.97
+    }
+   },
+   {
+    "name": "Cairo Santos",
+    "team": "CHI",
+    "opponent": "GB",
+    "score": 7.56,
+    "status": null,
+    "inputs": {
+     "form": 8.6,
+     "team_total": 4.0,
+     "matchup": -2.17
     }
    },
    {
@@ -2475,6 +2475,18 @@
     }
    },
    {
+    "name": "Tyler Loop",
+    "team": "BAL",
+    "opponent": "CLE",
+    "score": 7.04,
+    "status": null,
+    "inputs": {
+     "form": 7.84,
+     "team_total": -0.75,
+     "matchup": -0.75
+    }
+   },
+   {
     "name": "Chris Boswell",
     "team": "PIT",
     "opponent": "CAR",
@@ -2496,18 +2508,6 @@
      "form": 7.05,
      "team_total": -3.5,
      "matchup": 2.18
-    }
-   },
-   {
-    "name": "Tyler Loop",
-    "team": "BAL",
-    "opponent": "CLE",
-    "score": 7.04,
-    "status": null,
-    "inputs": {
-     "form": 7.84,
-     "team_total": -0.75,
-     "matchup": -0.75
     }
    },
    {
@@ -2643,18 +2643,6 @@
     }
    },
    {
-    "name": "Jake Moody",
-    "team": "ATL",
-    "opponent": "TB",
-    "score": 6.52,
-    "status": null,
-    "inputs": {
-     "form": 4.94,
-     "team_total": -2.75,
-     "matchup": 0.83
-    }
-   },
-   {
     "name": "Brandon McManus",
     "team": "LA",
     "opponent": "SEA",
@@ -2664,6 +2652,18 @@
      "form": 8.86,
      "team_total": -4.0,
      "matchup": -2.25
+    }
+   },
+   {
+    "name": "Jake Moody",
+    "team": "ATL",
+    "opponent": "TB",
+    "score": 6.52,
+    "status": null,
+    "inputs": {
+     "form": 4.94,
+     "team_total": -2.75,
+     "matchup": 0.83
     }
    },
    {
@@ -2793,6 +2793,16 @@
     }
    },
    {
+    "name": "CLE D/ST",
+    "team": "CLE",
+    "opponent": "BAL",
+    "score": 6.5,
+    "status": null,
+    "inputs": {
+     "team_total": 0.75
+    }
+   },
+   {
     "name": "PHI D/ST",
     "team": "PHI",
     "opponent": "HOU",
@@ -2806,16 +2816,6 @@
     "name": "DET D/ST",
     "team": "DET",
     "opponent": "NYG",
-    "score": 6.5,
-    "status": null,
-    "inputs": {
-     "team_total": 0.75
-    }
-   },
-   {
-    "name": "CLE D/ST",
-    "team": "CLE",
-    "opponent": "BAL",
     "score": 6.5,
     "status": null,
     "inputs": {
@@ -2903,6 +2903,16 @@
     }
    },
    {
+    "name": "BUF D/ST",
+    "team": "BUF",
+    "opponent": "DEN",
+    "score": 5.25,
+    "status": null,
+    "inputs": {
+     "team_total": -2.25
+    }
+   },
+   {
     "name": "KC D/ST",
     "team": "KC",
     "opponent": "SF",
@@ -2916,16 +2926,6 @@
     "name": "WAS D/ST",
     "team": "WAS",
     "opponent": "MIN",
-    "score": 5.25,
-    "status": null,
-    "inputs": {
-     "team_total": -2.25
-    }
-   },
-   {
-    "name": "BUF D/ST",
-    "team": "BUF",
-    "opponent": "DEN",
     "score": 5.25,
     "status": null,
     "inputs": {
@@ -2973,9 +2973,9 @@
     }
    },
    {
-    "name": "DEN D/ST",
-    "team": "DEN",
-    "opponent": "BUF",
+    "name": "NYG D/ST",
+    "team": "NYG",
+    "opponent": "DET",
     "score": 3.99,
     "status": null,
     "inputs": {
@@ -2983,9 +2983,9 @@
     }
    },
    {
-    "name": "NYG D/ST",
-    "team": "NYG",
-    "opponent": "DET",
+    "name": "DEN D/ST",
+    "team": "DEN",
+    "opponent": "BUF",
     "score": 3.99,
     "status": null,
     "inputs": {
