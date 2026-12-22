@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-22T20:12:02.361224+00:00"
+  "generated_at": "2026-12-22T20:49:30.526721+00:00"
  },
  "season": 2026,
  "week": 16,
@@ -372,19 +372,6 @@
     }
    },
    {
-    "name": "Jayden Daniels",
-    "team": "WAS",
-    "opponent": "MIN",
-    "score": 14.29,
-    "status": null,
-    "inputs": {
-     "form": 14.46,
-     "team_total": -4.75,
-     "matchup": -6.57,
-     "carries": 6.33
-    }
-   },
-   {
     "name": "Shedeur Sanders",
     "team": "CLE",
     "opponent": "BAL",
@@ -395,6 +382,19 @@
      "team_total": -3.75,
      "matchup": 1.75,
      "carries": 5.5
+    }
+   },
+   {
+    "name": "Jayden Daniels",
+    "team": "WAS",
+    "opponent": "MIN",
+    "score": 14.29,
+    "status": null,
+    "inputs": {
+     "form": 14.46,
+     "team_total": -4.75,
+     "matchup": -6.57,
+     "carries": 6.33
     }
    },
    {
@@ -2250,18 +2250,6 @@
     }
    },
    {
-    "name": "Ka'imi Fairbairn",
-    "team": "HOU",
-    "opponent": "PHI",
-    "score": 8.03,
-    "status": null,
-    "inputs": {
-     "form": 10.09,
-     "team_total": -0.75,
-     "matchup": 2.54
-    }
-   },
-   {
     "name": "Jake Bates",
     "team": "DET",
     "opponent": "NYG",
@@ -2271,6 +2259,18 @@
      "form": 8.76,
      "team_total": 5.5,
      "matchup": -0.82
+    }
+   },
+   {
+    "name": "Ka'imi Fairbairn",
+    "team": "HOU",
+    "opponent": "PHI",
+    "score": 8.03,
+    "status": null,
+    "inputs": {
+     "form": 10.09,
+     "team_total": -0.75,
+     "matchup": 2.54
     }
    },
    {
@@ -2465,18 +2465,6 @@
     }
    },
    {
-    "name": "Tyler Loop",
-    "team": "BAL",
-    "opponent": "CLE",
-    "score": 7.04,
-    "status": null,
-    "inputs": {
-     "form": 7.84,
-     "team_total": -0.75,
-     "matchup": -0.75
-    }
-   },
-   {
     "name": "Chad Ryland",
     "team": "ARI",
     "opponent": "NO",
@@ -2486,6 +2474,18 @@
      "form": 7.05,
      "team_total": -3.5,
      "matchup": 2.18
+    }
+   },
+   {
+    "name": "Tyler Loop",
+    "team": "BAL",
+    "opponent": "CLE",
+    "score": 7.04,
+    "status": null,
+    "inputs": {
+     "form": 7.84,
+     "team_total": -0.75,
+     "matchup": -0.75
     }
    },
    {
@@ -2702,9 +2702,9 @@
     }
    },
    {
-    "name": "LAC D/ST",
-    "team": "LAC",
-    "opponent": "MIA",
+    "name": "SEA D/ST",
+    "team": "SEA",
+    "opponent": "LA",
     "score": 7.86,
     "status": null,
     "inputs": {
@@ -2712,9 +2712,9 @@
     }
    },
    {
-    "name": "SEA D/ST",
-    "team": "SEA",
-    "opponent": "LA",
+    "name": "LAC D/ST",
+    "team": "LAC",
+    "opponent": "MIA",
     "score": 7.86,
     "status": null,
     "inputs": {
@@ -2792,9 +2792,9 @@
     }
    },
    {
-    "name": "PHI D/ST",
-    "team": "PHI",
-    "opponent": "HOU",
+    "name": "SF D/ST",
+    "team": "SF",
+    "opponent": "KC",
     "score": 6.5,
     "status": null,
     "inputs": {
@@ -2802,9 +2802,9 @@
     }
    },
    {
-    "name": "SF D/ST",
-    "team": "SF",
-    "opponent": "KC",
+    "name": "PHI D/ST",
+    "team": "PHI",
+    "opponent": "HOU",
     "score": 6.5,
     "status": null,
     "inputs": {
@@ -2822,17 +2822,17 @@
     }
    },
    {
-    "name": "DET D/ST",
-    "team": "DET",
-    "opponent": "NYG",
+    "name": "CHI D/ST",
+    "team": "CHI",
+    "opponent": "GB",
     "score": 6.19,
     "status": null,
     "inputs": {}
    },
    {
-    "name": "CHI D/ST",
-    "team": "CHI",
-    "opponent": "GB",
+    "name": "DET D/ST",
+    "team": "DET",
+    "opponent": "NYG",
     "score": 6.19,
     "status": null,
     "inputs": {}
@@ -2888,6 +2888,16 @@
     }
    },
    {
+    "name": "BUF D/ST",
+    "team": "BUF",
+    "opponent": "DEN",
+    "score": 5.25,
+    "status": null,
+    "inputs": {
+     "team_total": -2.25
+    }
+   },
+   {
     "name": "WAS D/ST",
     "team": "WAS",
     "opponent": "MIN",
@@ -2901,16 +2911,6 @@
     "name": "KC D/ST",
     "team": "KC",
     "opponent": "SF",
-    "score": 5.25,
-    "status": null,
-    "inputs": {
-     "team_total": -2.25
-    }
-   },
-   {
-    "name": "BUF D/ST",
-    "team": "BUF",
-    "opponent": "DEN",
     "score": 5.25,
     "status": null,
     "inputs": {
