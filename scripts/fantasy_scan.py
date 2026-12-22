@@ -303,9 +303,12 @@ def optimal_lineup(players):
     return lineup, total, bench
 
 
-def compute_perfect_team(stats):
-    reg = stats.filter((pl.col("season") == RETRO_SEASON) & (pl.col("season_type") == "REG") & pl.col("position").is_in(ROSTER_POS))
-    agg = reg.group_by(["player_id", "player_display_name", "position", "team"]).agg(
+def compute_perfect_team(stats, season):
+    """The best lineup a whole season could have given you, and each position's top
+    10. A traded player's games all count, under the team he finished with."""
+    reg = stats.filter((pl.col("season") == season) & (pl.col("season_type") == "REG") & pl.col("position").is_in(ROSTER_POS))
+    agg = reg.sort("week").group_by(["player_id", "player_display_name", "position"]).agg(
+        pl.col("team").last(),
         pl.col("fpts_ppr").sum().alias("total_ppr"),
         pl.col("fpts_standard").sum().alias("total_standard"),
         pl.col("week").n_unique().alias("games"),
@@ -334,7 +337,7 @@ def compute_perfect_team(stats):
         ]
         lineup, total, bench = optimal_lineup(players)
         out[fmt] = {
-            "season": RETRO_SEASON,
+            "season": season,
             "leaders_by_position": leaders,
             "perfect_lineup": {
                 slot: [{"player_id": p["player_id"], "name": p["name"], "team": p["team"], "points": round(p["points"], 1)} for p in picks]
@@ -613,12 +616,13 @@ def compute_season_state(schedules):
     between the preseason layout and the in-season pivot without
     re-deriving this from multiple JSON files client-side."""
     started = _season_started(schedules)
-    current_week = None
+    current_week, over = None, False
     if started:
         reg = schedules.filter((pl.col("season") == UPCOMING_SEASON) & (pl.col("game_type") == "REG"))
         played = reg.filter(pl.col("result").is_not_null())
         current_week = int(played["week"].max()) if not played.is_empty() else int(reg["week"].min())
-    return {"season": UPCOMING_SEASON, "season_started": started, "current_week": current_week}
+        over = len(played) == len(reg)  # the fantasy season: playoff games don't count
+    return {"season": UPCOMING_SEASON, "season_started": started, "season_over": over, "current_week": current_week}
 
 
 def build_draft_board_explain(row):
@@ -663,7 +667,10 @@ def build_draft_board_explain(row):
 def compute_draft_board(stats, oline_continuity, dline_continuity, coach_continuity, coordinator_continuity, market, current_team):
     reg = stats.filter((pl.col("season") == RETRO_SEASON) & (pl.col("season_type") == "REG") & pl.col("position").is_in(ROSTER_POS))
 
-    season_agg = reg.group_by(["player_id", "player_display_name", "position", "team"]).agg(
+    # One row per player, so a traded player's whole season counts (grouping by
+    # team listed Joe Flacco twice, each time with half his games).
+    season_agg = reg.sort("week").group_by(["player_id", "player_display_name", "position"]).agg(
+        pl.col("team").last(),
         pl.col("fpts_ppr").sum().alias("season_ppr"),
         pl.col("fpts_standard").sum().alias("season_standard"),
         pl.col("week").n_unique().alias("games"),
@@ -1051,7 +1058,7 @@ def compute_weekly_rankings(stats, usage, schedules, injuries, current_team, ros
     play, each weighted by a fit on past seasons (scripts/fantasy_lab.py)."""
     upcoming = schedules.filter((pl.col("season") == UPCOMING_SEASON) & (pl.col("game_type") == "REG") & pl.col("home_score").is_null())
     if upcoming.is_empty():
-        return {"available": False, "note": "No upcoming games found in the cached schedule."}
+        return {"available": False, "note": f"The {UPCOMING_SEASON} fantasy season is over."}
     next_week = int(upcoming["week"].min())
     week_games = upcoming.filter(pl.col("week") == next_week)
 
@@ -1518,7 +1525,8 @@ def main():
     print(f"  {len(current_team)} players")
 
     print("Computing Perfect Team retrospective...")
-    perfect_team = compute_perfect_team(stats)
+    # Last season's until this one's last regular-season game is final; then the page wraps this season up.
+    perfect_team = compute_perfect_team(stats, UPCOMING_SEASON if compute_season_state(schedules)["season_over"] else RETRO_SEASON)
 
     print("Computing Draft Board...")
     draft_board = compute_draft_board(stats, oline_continuity, dline_continuity, coach_continuity, coordinator_continuity, market, current_team)

@@ -95,7 +95,21 @@ QB_OUT_PENALTY = 3.5  # points, for the first QB_OUT_GAMES games without the usu
 # average of the two; v1 used a flat 4.0 from published estimates
 QB_OUT_GAMES = 3  # games in a row without the usual starter that the penalty covers
 RACE_FROM_WEEK = 11  # playoff-race status (context only, never scored) means little earlier in the year
+PLAYOFF_ROUNDS = {"WC": "Wild Card", "DIV": "Divisional Round", "CON": "Conference Championships", "SB": "Super Bowl"}
 INDOOR_ROOFS = ("dome", "closed")  # nflverse roof values where the forecast doesn't matter
+
+
+def playoffs_as_weeks(schedules, season):
+    """This season's playoff games, labeled like any other week. nflverse numbers
+    the rounds on from Week 18, so the board, the starters and the QB penalty then
+    work on them unchanged; `round` keeps what each game really is. The ratings
+    still come from regular-season games only: counting playoff games already
+    played didn't help the later rounds, and nothing else about the model needed
+    to change for January (playoff_lab.py)."""
+    return schedules.with_columns(
+        pl.col("game_type").alias("round"),
+        pl.when(pl.col("season") == season).then(pl.lit("REG")).otherwise(pl.col("game_type")).alias("game_type"),
+    )
 
 
 def classify_race(rows, seeds):
@@ -811,9 +825,13 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
 
     upcoming = schedules.filter((pl.col("season") == UPCOMING_SEASON) & (pl.col("game_type") == "REG") & pl.col("home_score").is_null())
     if upcoming.is_empty():
-        return {"season": UPCOMING_SEASON, "note": "No upcoming games found in the cached schedule.", "weeks": {}}
+        over = not schedules.filter((pl.col("season") == UPCOMING_SEASON) & (pl.col("round") == "SB")).is_empty()
+        note = f"The {UPCOMING_SEASON} season is over. Every pick and how it did is in the Track Record." if over else \
+            "The next playoff matchups aren't set yet. Picks go up once they are."
+        return {"season": UPCOMING_SEASON, "note": note, "weeks": {}}
     next_week = int(upcoming["week"].min())
     week_games = upcoming.filter(pl.col("week") == next_week)
+    playoff_round = PLAYOFF_ROUNDS.get(week_games["round"][0])
 
     # A team's "real" home stadium name for international-game detection is
     # whichever name is most common across ITS OWN season -- majority vote,
@@ -835,7 +853,7 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
     ratings = blend(rating_inputs_asof(eff, UPCOMING_SEASON, next_week), qb_gaps_for_week(starters, UPCOMING_SEASON, primary, q))
     ranks = unit_ranks(ratings)
     phrasing = Phrasing(seed=f"{UPCOMING_SEASON}-{next_week}")
-    race = playoff_race(schedules, load_cache("teams"), UPCOMING_SEASON, next_week)
+    race = {} if playoff_round else playoff_race(schedules, load_cache("teams"), UPCOMING_SEASON, next_week)
 
     print("Computing continuity for game board...")
     oline_continuity = build_oline_continuity(depth_charts, RETRO_SEASON, UPCOMING_SEASON)
@@ -900,11 +918,12 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
 
         stadium = stadiums.get(home)
         primary_name = primary_stadium_name.get(home)
-        international_site = bool(primary_name and r.get("stadium") and r["stadium"] != primary_name)
+        away_from_home = bool(primary_name and r.get("stadium") and r["stadium"] != primary_name)
+        international_site = away_from_home and not playoff_round  # a playoff game somewhere else is the Super Bowl, or one that had to move
         weather = None  # must default every iteration -- otherwise a skipped fetch (e.g. this game's
         # condition below is False) would silently inherit the PREVIOUS game's weather value, since
         # Python loop variables aren't re-scoped per-iteration.
-        if stadium and not international_site and stadium.get("nws_coverage") and r.get("gameday") and r["roof"] not in INDOOR_ROOFS:
+        if stadium and not away_from_home and stadium.get("nws_coverage") and r.get("gameday") and r["roof"] not in INDOOR_ROOFS:
             weather = fetch_weather(stadium["lat"], stadium["lon"], r["gameday"])
 
         weekday = r.get("weekday")
@@ -979,7 +998,7 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
 
     picks.sort(key=kickoff_order)
 
-    return {"season": UPCOMING_SEASON, "week": next_week, "games": picks}
+    return {"season": UPCOMING_SEASON, "week": next_week, "round": playoff_round, "games": picks}
 
 
 def archive_path(season, week):
@@ -1025,7 +1044,7 @@ def archive_current_week(game_board):
     now = datetime.now(timezone.utc).isoformat()
     os.makedirs(ARCHIVE_DIR, exist_ok=True)
     payload = {
-        "season": season, "week": week, "locked_at": now, "pick_rule": "ats", "model_version": MODEL_VERSION,
+        "season": season, "week": week, "round": game_board.get("round"), "locked_at": now, "pick_rule": "ats", "model_version": MODEL_VERSION,
         "games": kept + [{**g, "locked_at": now} for g in fresh],
     }
     with open(path, "w") as f:
@@ -1060,14 +1079,25 @@ def grade_archived_weeks(schedules):
     margin vs. the frozen spread with ats_pick -- one rule for every week,
     including weeks locked before picks were made against the spread. Only
     pre-kickoff numbers are used, so this is never hindsight. Idempotent; a
-    week in progress carries partial grades until its games go final."""
-    paths = sorted(glob.glob(os.path.join(ARCHIVE_DIR, "*-w*.json")))
-    result_by_game = dict(zip(schedules["game_id"].to_list(), schedules["result"].to_list()))
+    week in progress carries partial grades until its games go final.
 
-    weeks, all_ats, all_outright, by_model = [], [], [], {}
-    for path in paths:
+    The playoffs are graded the same way but kept as their own record, under
+    "playoffs": 13 games among good teams shouldn't move the season's numbers."""
+    archives = []
+    for path in sorted(glob.glob(os.path.join(ARCHIVE_DIR, "*-w*.json"))):
         with open(path, encoding="utf-8") as f:
-            archived = json.load(f)
+            archives.append(json.load(f))
+    result_by_game = dict(zip(schedules["game_id"].to_list(), schedules["result"].to_list()))
+    playoffs = [a for a in archives if a.get("round")]
+    return {
+        **_grade([a for a in archives if not a.get("round")], result_by_game),
+        "playoffs": _grade(playoffs, result_by_game) if playoffs else None,
+    }
+
+
+def _grade(archives, result_by_game):
+    weeks, all_ats, all_outright, by_model = [], [], [], {}
+    for archived in archives:
         week_games, week_ats, week_outright = [], [], []
         for g in archived["games"]:
             result = result_by_game.get(g["game_id"])
@@ -1115,6 +1145,7 @@ def grade_archived_weeks(schedules):
             {
                 "season": archived["season"],
                 "week": archived["week"],
+                "round": archived.get("round"),
                 "model_version": version,
                 "locked_at": archived.get("locked_at"),
                 "ats": _record(week_ats),
@@ -1169,9 +1200,10 @@ def grade_first_lines(lines, schedules):
     """The model's pick against the first line saved, graded twice: at that line
     and at the closing one. If the model saw something early that the market came
     around to, the first record would run ahead of the second and the line would
-    move its way more often than not."""
+    move its way more often than not. Regular season only, like the record it's
+    shown beside; playoff lines are saved too."""
     at_first, at_close, moved, weeks = [], [], [], set()
-    for r in schedules.filter(pl.col("game_id").is_in(list(lines)) & pl.col("result").is_not_null() & pl.col("spread_line").is_not_null()).iter_rows(named=True):
+    for r in schedules.filter((pl.col("round") == "REG") & pl.col("game_id").is_in(list(lines)) & pl.col("result").is_not_null() & pl.col("spread_line").is_not_null()).iter_rows(named=True):
         first = lines[r["game_id"]]
         lean, move = first["model_margin_home"] - first["spread_home"], r["spread_line"] - first["spread_home"]
         weeks.add(r["week"])
@@ -1233,6 +1265,7 @@ def main():
     if live_players is not None and not live_players.is_empty():
         schedules = with_actual_starters(schedules, live_players, UPCOMING_SEASON)
     q = qb_quality(load_cache("player_stats_weekly"))
+    schedules = playoffs_as_weeks(schedules, UPCOMING_SEASON)
 
     print(f"Building {RETRO_SEASON} walk-forward backtest...")
     backtest = build_backtest(schedules, eff, q)
@@ -1247,7 +1280,7 @@ def main():
     injuries_current = load_current_season_injuries(UPCOMING_SEASON, allow_empty=True)
     all_injuries = pl.concat([injuries_hist, injuries_current], how="diagonal_relaxed") if injuries_current is not None else injuries_hist
     game_board = build_game_board(schedules, eff, all_injuries, q, rosters=rosters)
-    print(f"  {len(game_board.get('games', []))} games in week {game_board.get('week')}")
+    print(f"  {len(game_board.get('games', []))} games in week {game_board.get('week')}{' (' + game_board['round'] + ')' if game_board.get('round') else ''}")
 
     print("Archiving this week's open picks (a game freezes on its kickoff date)...")
     archive_current_week(game_board)
@@ -1258,6 +1291,8 @@ def main():
     accountability["first_lines"] = grade_first_lines(save_first_lines(game_board), schedules)
     print(f"  {accountability['weeks_graded']} weeks | ATS {accountability['ats']} | outright {accountability['outright']}")
     print(f"  first lines: {accountability['first_lines']}")
+    if accountability["playoffs"]:
+        print(f"  playoffs: ATS {accountability['playoffs']['ats']} | outright {accountability['playoffs']['outright']}")
 
     meta = {"generated_at": datetime.now(timezone.utc).isoformat()}
 

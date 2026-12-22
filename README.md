@@ -61,7 +61,7 @@ It stays a context tag on the cards until more seasons say otherwise.
 
 **Two more bugs the review turned up.** Every Friday scan rewrote that week's frozen file from a board that only lists unplayed games, which silently dropped the Thursday game: six games, Weeks 3 through 8, were never graded. `scripts/restore_thursday_games.py` put them back from their pre-kickoff commits (the record moved from 57–51 to 61–53), and games now lock one at a time. And Weekly Rankings kept ranking players on reserve lists, who drop off the injury report: Jalen Hurts was QB15 and Davante Adams WR10 with no flag.
 
-**The same bug, on the other side.** In December the Weekly Rankings archive turned out to have the unplayed-games problem too: each team's frozen rows disappeared once its game was final, and Weeks 13 and 15 were being graded on two teams. `scripts/restore_weekly_rankings.py` put the rows back from pre-kickoff commits. The report card got less flattering at running back and receiver (69.3% to 66.5% and 65.8%, head-to-head) and better at tight end (57.6% to 60.1%). The same review found the schedule data naming the wrong past starter in 14 of 448 team-games, which ran one QB penalty a game too long and flipped a pick, and the Waiver Wire counting only part of a traded player's season. Ten teams in Weeks 10 and 12 had also locked before FantasyPros' new ranks came out, so they were graded with last week's ranks or none; they now carry the last version published before each team locked (`fp_ranks_from` in those files).
+**The same bug, on the other side.** In December the Weekly Rankings archive turned out to have the unplayed-games problem too: each team's frozen rows disappeared once its game was final, and Weeks 13 and 15 were being graded on two teams. `scripts/restore_weekly_rankings.py` put the rows back from pre-kickoff commits. The report card got less flattering at running back and receiver (69.3% to 66.5% and 65.8%, head-to-head) and better at tight end (57.6% to 60.1%). The same review found the schedule data naming the wrong past starter in 14 of 448 team-games, which ran one QB penalty a game too long and flipped a pick, and the Waiver Wire counting only part of a traded player's season. (The Draft Board had the same traded-player bug and listed three of them twice. It's fixed for 2027; the frozen 2026 board stays as published.) Ten teams in Weeks 10 and 12 had also locked before FantasyPros' new ranks came out, so they were graded with last week's ranks or none; they now carry the last version published before each team locked (`fp_ranks_from` in those files).
 
 **Checks before anything publishes.** Most of those bugs were visible in the output, and nothing was looking. `scripts/checks.py` now runs in both scans right before the commit: a better defense has to help its own team, no locked game, team, pick or score can drop out or change, the board has to match the schedule and roughly agree with Vegas, and last week's FantasyPros ranks can't show under this week's heading. If one fails, nothing is committed and the site keeps its last good data. Replaying this season's real failures through it, including Week 1's published margins, trips it every time.
 
@@ -72,6 +72,7 @@ It stays a context tag on the cards until more seasons say otherwise.
 - `scripts/streaming_lab.py`: among defenses rostered in half of leagues or fewer, the one facing the lowest Vegas total has averaged 8.8 fantasy points a week against 7.7 for FantasyPros' top pick from the same group (87 weeks, +1.1, 95% CI 0.2 to 2.1).
 - `scripts/special_teams_lab.py`: special teams, tested for the rating on 5,320 games back to 2006 with the bar set beforehand. Squared error improved by 0.33, but the 95% range (0.80 better to 0.14 worse) includes zero and it helped in only 11 of 21 seasons, so it stays out. Vegas does lean slightly under it, by about 0.45 points per point of special teams (0.15 to 0.75), but the better special teams side covered 51.0% of the time, short of break-even.
 - **Early lines.** Picks are graded against the last line before kickoff, which already has the week's news in it. From Week 3 to Week 15 of 2026 they went 93–86 against the first line we saved and 94–89 against the closing one, so picking early hasn't helped. Every scan now records each game's first line in `data/betting/first_lines.json` to keep testing it (earlier weeks were filled in from git by `scripts/backfill_first_lines.py`).
+- `scripts/playoff_lab.py`: the same model on playoff games it was never fitted on. From 2019 to 2025 it picked 59 of 89 winners (Vegas favorites won 56) and went 42–45 against the spread, a coin flip as usual. Counting playoff games already played, a different home edge and rescaled margins were all tested, and none cleared the bar, so the model runs in January as it is. Playoff picks are frozen and graded like any other week, on their own record. Wind Watch stays a regular-season test.
 - `scripts/team_lab.py`: "is this team for real?", tested. Top-10 defenses with a top-10 QB hit rate stay top 10 52% of the time against 40% without one. Takeaway-heavy defenses don't fade any faster, which goes against the usual luck story.
 
 ---
@@ -114,9 +115,9 @@ The QB-out adjustment is in points on top of the fitted rating. The published ba
 ## Architecture
 
 ```
-GitHub Actions (2 scan workflows, 6 runs/week: Tue ~1/4/6am
-                right after MNF, Wed ~6pm, Fri ~6/9pm ET, plus Wind
-                Watch and an hourly check for new FantasyPros ranks)
+GitHub Actions (2 scan workflows: hourly Mon-Tue for final scores
+                and the new week, then Wed-Sat for injury news;
+                plus Wind Watch and a check for new FantasyPros ranks)
         │
         ├─ Refresh nflverse cache (nflreadpy: schedules, weekly stats,
         │  rosters, depth charts, injuries, snap counts, team stats --
@@ -162,6 +163,7 @@ GitHub Actions (2 scan workflows, 6 runs/week: Tue ~1/4/6am
 │   ├── wind_lab.py, streaming_lab.py, team_lab.py  # the evidence behind Wind Watch, defense streaming and team verdicts (local-only)
 │   ├── edge_lab.py                      # richer ratings, market rules, moneylines, what lasts (local-only)
 │   ├── special_teams_lab.py             # tests special teams for the rating (local-only; left out)
+│   ├── playoff_lab.py                   # how the model does on past playoff games (local-only)
 │   ├── checks.py                        # the checks every scan has to pass before it publishes (in CI)
 │   ├── wind_watch.py, team_profile.py  # Wind Watch spots and "is this team for real?" (in CI)
 │   ├── fp_ranks.py                      # waits for FantasyPros' new weekly ranks, then starts both scans (in CI)

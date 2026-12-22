@@ -1,0 +1,73 @@
+{
+  "live_code": {
+    "seasons": [
+      2019,
+      2025
+    ],
+    "games": 89,
+    "correlation": 0.194,
+    "market_correlation": 0.236,
+    "avg_miss": 10.1,
+    "market_avg_miss": 9.8,
+    "outright": {
+      "correct": 59,
+      "graded": 89,
+      "accuracy": 0.663
+    },
+    "favorite_outright": {
+      "correct": 56,
+      "graded": 89,
+      "accuracy": 0.629
+    },
+    "ats": {
+      "correct": 42,
+      "graded": 87,
+      "accuracy": 0.483
+    }
+  },
+  "counting_playoff_games": {
+    "games": 49,
+    "squared_error_change": [
+      0.64,
+      -1.59,
+      2.95
+    ]
+  },
+  "since_2006": {
+    "games": 232,
+    "correlation": 0.293,
+    "market_correlation": 0.28,
+    "avg_miss": 9.8,
+    "market_avg_miss": 9.6,
+    "outright": {
+      "correct": 153,
+      "graded": 232,
+      "accuracy": 0.659
+    },
+    "favorite_outright": {
+      "correct": 146,
+      "graded": 231,
+      "accuracy": 0.632
+    },
+    "ats": {
+      "correct": 118,
+      "graded": 228,
+      "accuracy": 0.518
+    }
+  },
+  "home_teams_vs_model": [
+    1.35,
+    -0.32,
+    3.02
+  ],
+  "home_teams_vs_spread": [
+    0.42,
+    -1.23,
+    2.07
+  ],
+  "points_per_projected_point": [
+    1.01,
+    0.6,
+    1.44
+  ]
+}

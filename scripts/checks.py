@@ -52,12 +52,13 @@ def published(path):
 
 
 def season_games():
+    """This season's games, playoffs included."""
     if os.path.exists(os.path.join(CACHE_DIR, "schedules.parquet")):
         schedules = load_cache("schedules")
     else:
         import nflreadpy as nfl
         schedules = nfl.load_schedules(seasons=[SEASON])
-    return schedules.filter((pl.col("season") == SEASON) & (pl.col("game_type") == "REG"))
+    return schedules.filter(pl.col("season") == SEASON)
 
 
 def scan_day(data):
@@ -95,11 +96,13 @@ def check_picks():
     today = scan_day(board)
     cards = board.get("games") or []
     left = games.filter(pl.col("home_score").is_null())
-    if left.is_empty():
-        check(not cards, "the regular season is over and the board is empty")
-        return
-    due = set(left.filter(pl.col("week") == board["week"])["game_id"].to_list())
-    check(due <= {g["game_id"] for g in cards}, f"every unplayed Week {board['week']} game is on the board")
+    if cards:
+        due = set(left.filter(pl.col("week") == board["week"])["game_id"].to_list())
+        check(due <= {g["game_id"] for g in cards}, f"every unplayed Week {board['week']} game is on the board")
+        rounds = set(games.filter(pl.col("week") == board["week"])["game_type"].to_list())
+        check({bs.PLAYOFF_ROUNDS.get(x) for x in rounds} == {board.get("round")}, f"the board is labeled {board.get('round') or 'regular season'}")
+    else:
+        check(left.filter(pl.col("gameday") > today).is_empty(), "the board is only empty when no games are scheduled")
     check(all(g["model_margin_home"] is not None for g in cards), "every game has a projection")
     check(all(sentences(g["storyline"]) <= 3 for g in cards), "no write-up runs past three sentences")
 
@@ -110,10 +113,10 @@ def check_picks():
         gone = locked - set(by_id)
         changed = [g["game_id"] for g in (published(path) or {}).get("games", []) if g["game_id"] in locked & set(by_id)
                    and any(g[k] != by_id[g["game_id"]][k] for k in ("model_margin_home", "our_pick", "market"))]
-        if gone or changed or week == board["week"]:
+        if gone or changed or week == board.get("week"):
             check(not gone, f"Week {week}: no locked game has dropped out {sorted(gone) or ''}")
             check(not changed, f"Week {week}: no locked pick has changed {changed or ''}")
-        if week == board["week"]:
+        if week == board.get("week"):
             pairs = [(g["model_margin_home"], g["market"]["spread_home"]) for g in now["games"] if g["model_margin_home"] is not None and (g.get("market") or {}).get("spread_home") is not None]
             if len(pairs) >= 8:
                 model, vegas = np.array(pairs, dtype=float).T
@@ -121,16 +124,23 @@ def check_picks():
                 # Both at once is what the sign flip looked like (0.3 and 24 points). Healthy weeks have
                 # run 0.67 to 0.93 and under 9, but one alone could happen, say when starters rest in Week 18.
                 check(corr >= 0.5 or gap <= 15, f"the model roughly agrees with Vegas (correlation {corr:.2f}, biggest gap {gap:.1f})")
+            elif pairs:  # a playoff round is too few games for a correlation
+                gap = max(abs(m - v) for m, v in pairs)
+                check(gap <= 15, f"the model roughly agrees with Vegas (biggest gap {gap:.1f})")
 
     record = read("data", "betting", "accountability.json")
-    check(sum(w["ats"]["graded"] for w in record["weeks"]) == record["ats"]["graded"], "the season record is the sum of its weeks")
+    for name, part in (("season", record), ("playoff", record.get("playoffs"))):
+        if part:
+            check(sum(w["ats"]["graded"] for w in part["weeks"]) == part["ats"]["graded"], f"the {name} record is the sum of its weeks")
+            check(all(bool(w.get("round")) == (name == "playoff") for w in part["weeks"]), f"the {name} record holds only {name} games")
 
 
 def check_fantasy():
-    games, rankings = season_games(), read("data", "fantasy", "weekly_rankings.json")
+    games, rankings = season_games().filter(pl.col("game_type") == "REG"), read("data", "fantasy", "weekly_rankings.json")
     today = scan_day(rankings)
     if not rankings.get("available"):
         check(games.filter(pl.col("home_score").is_null()).is_empty(), "weekly rankings are only missing once the regular season is over")
+        check(read("data", "fantasy", "perfect_team.json")["ppr"]["season"] == SEASON, "the season wrap-up covers this season")
         return
     week, rows = rankings["ppr"]["week"], rankings["ppr"]["rankings_by_position"]
     opponents = {r["home_team"]: r["away_team"] for r in games.filter(pl.col("week") == week).iter_rows(named=True)}
@@ -152,6 +162,11 @@ def check_fantasy():
         if gone or changed or now["week"] == week:
             check(not gone, f"Week {now['week']}: no locked team has dropped out {sorted(gone) or ''}")
             check(not changed, f"Week {now['week']}: no locked Start Score has changed {changed[:5] or ''}")
+
+    board = read("data", "fantasy", "draft_board.json")
+    twice = sorted({x["name"] for fmt in ("ppr", "standard") for v in board[fmt]["rankings_by_position"].values() for x in v
+                    if [y["player_id"] for y in v].count(x["player_id"]) > 1})
+    check(not twice, f"nobody is on the Draft Board twice {twice or ''}")
 
     waiver = read("data", "fantasy", "waiver_wire.json")
     if waiver.get("available"):

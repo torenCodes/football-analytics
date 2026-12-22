@@ -60,7 +60,7 @@
 
 <main class="container">
   <div class="masthead-strip">
-    <h1 class="masthead-sub">Who to start, which teams are for real, and where the wind changes the game: NFL numbers, frozen before kickoff and graded after.</h1>
+    <h1 class="masthead-sub" id="home-intro">Who to start, which teams are for real, and where the wind changes the game: NFL numbers, frozen before kickoff and graded after.</h1>
     <div class="masthead-date" id="masthead-date"></div>
   </div>
 
@@ -296,7 +296,9 @@ async function loadFantasyColumn() {
       safeJson('data/fantasy/season_state.json'),
     ]);
 
-    if (seasonState && seasonState.season_started) {
+    if (seasonState && seasonState.season_over) {
+      await loadFantasyColumnWrapUp(perfectTeam);
+    } else if (seasonState && seasonState.season_started) {
       await loadFantasyColumnInSeason(seasonState);
     } else {
       loadFantasyColumnPreseason(perfectTeam, draftBoard);
@@ -314,14 +316,7 @@ function loadFantasyColumnPreseason(perfectTeam, draftBoard) {
   document.getElementById('fantasy-col-title').textContent = `Perfect Team & Draft Board — ${pt.season}/${db.draft_season}`;
   document.getElementById('perfect-lineup-title').textContent = `${pt.season} Perfect Lineup — Box Score`;
 
-  const slotOrder = ['QB', 'RB', 'WR', 'TE', 'FLEX', 'K', 'DST'];
-  const slots = [];
-  for (const slot of slotOrder) {
-    for (const p of (pt.perfect_lineup[slot] || [])) slots.push({ slot, ...p });
-  }
-  document.getElementById('perfect-lineup-rows').innerHTML = slots.map(p => `
-    <div class="stat-row"><span class="slot">${p.slot}</span><span>${p.name} &middot; ${p.team}</span><span class="pts">${fmt1(p.points)}</span></div>
-  `).join('');
+  document.getElementById('perfect-lineup-rows').innerHTML = boxScoreRows(pt.perfect_lineup);
 
   document.getElementById('value-gap-title').textContent = 'Draft Board — Biggest Value Gaps';
   document.querySelector('#value-gap-table thead').innerHTML =
@@ -347,6 +342,40 @@ function loadFantasyColumnPreseason(perfectTeam, draftBoard) {
   }).join('') || '<tr><td colspan="6" class="empty-state">No data</td></tr>';
 }
 
+function boxScoreRows(lineup) {
+  return ['QB', 'RB', 'WR', 'TE', 'FLEX', 'K', 'DST'].flatMap(slot => (lineup[slot] || []).map(p =>
+    `<div class="stat-row"><span class="slot">${slot}</span><span>${p.name} &middot; ${p.team}</span><span class="pts">${fmt1(p.points)}</span></div>`)).join('');
+}
+
+function showPickups(waiverWire, title) {
+  if (!waiverWire || !waiverWire.available) return;
+  const best = ['RB', 'WR', 'TE'].flatMap(pos => (waiverWire.by_position.ppr[pos] || []).map(p => ({ ...p, position: pos })))
+    .sort((a, b) => b.ppg - a.ppg).slice(0, 6);
+  if (!best.length) return;
+  document.getElementById('waiver-wire-teaser').style.display = '';
+  document.querySelector('#waiver-wire-teaser .front-block-title').textContent = title;
+  document.querySelector('#waiver-wire-teaser-table tbody').innerHTML = best.map(p =>
+    `<tr><td>${p.name}</td><td>${p.position}</td><td>${p.team}</td><td class="num">${fmt1(p.ppg)}</td></tr>`).join('');
+}
+
+// Once the regular season ends there's nobody left to start: who led it instead.
+async function loadFantasyColumnWrapUp(perfectTeam) {
+  const pt = perfectTeam.ppr;
+  document.getElementById('home-intro').textContent = `Playoff picks and how the ${pt.season} fantasy season turned out: NFL numbers, frozen before kickoff and graded after.`;
+  document.getElementById('fantasy-col-title').textContent = `${pt.season} Fantasy Wrap-Up`;
+  document.getElementById('fantasy-col-sub').textContent = 'Full regular season, PPR scoring';
+  document.getElementById('value-gap-title').textContent = 'Top Scorer at Each Position';
+  document.querySelector('#value-gap-table thead').innerHTML =
+    '<tr><th>Pos</th><th>Player</th><th>Team</th><th class="num">Points</th><th class="num">PPG</th></tr>';
+  document.querySelector('#value-gap-table tbody').innerHTML = ['QB', 'RB', 'WR', 'TE', 'K', 'DST'].map(pos => {
+    const p = pt.leaders_by_position[pos][0];
+    return `<tr><td>${pos}</td><td>${p.name}</td><td>${p.team}</td><td class="num">${fmt1(p.points)}</td><td class="num">${fmt1(p.ppg)}</td></tr>`;
+  }).join('');
+  document.getElementById('perfect-lineup-title').textContent = `${pt.season} Perfect Lineup — Box Score`;
+  document.getElementById('perfect-lineup-rows').innerHTML = boxScoreRows(pt.perfect_lineup);
+  showPickups(await fetch('data/fantasy/waiver_wire.json').then(r => r.json()).catch(() => null), 'Best Waiver Pickups');
+}
+
 async function loadFantasyColumnInSeason(seasonState) {
   const season = seasonState.season;
   const week = seasonState.current_week;
@@ -361,15 +390,7 @@ async function loadFantasyColumnInSeason(seasonState) {
 
   document.getElementById('perfect-lineup-title').textContent = week ? `Week ${week} Best Lineup — Box Score` : 'Team of the Week';
   if (teamOfWeek) {
-    const tow = teamOfWeek.ppr;
-    const slotOrder = ['QB', 'RB', 'WR', 'TE', 'FLEX', 'K', 'DST'];
-    const slots = [];
-    for (const slot of slotOrder) {
-      for (const p of (tow.perfect_lineup[slot] || [])) slots.push({ slot, ...p });
-    }
-    document.getElementById('perfect-lineup-rows').innerHTML = slots.map(p => `
-      <div class="stat-row"><span class="slot">${p.slot}</span><span>${p.name} &middot; ${p.team}</span><span class="pts">${fmt1(p.points)}</span></div>
-    `).join('');
+    document.getElementById('perfect-lineup-rows').innerHTML = boxScoreRows(teamOfWeek.ppr.perfect_lineup);
   } else {
     document.getElementById('perfect-lineup-rows').innerHTML = '<div class="empty-state">Team of the Week unlocks once this week’s games are final.</div>';
   }
@@ -403,21 +424,7 @@ async function loadFantasyColumnInSeason(seasonState) {
   }
   // Sneak peek only: RB, WR and TE pickups across positions. The full
   // position-tabbed lists live on the Fantasy dashboard.
-  if (waiverWire && waiverWire.available) {
-    const ww = waiverWire.by_position.ppr;
-    let candidates = [];
-    for (const pos of ['RB', 'WR', 'TE']) {
-      for (const p of (ww[pos] || [])) candidates.push({ ...p, position: pos });
-    }
-    candidates.sort((a, b) => b.ppg - a.ppg);
-    candidates = candidates.slice(0, 6);
-    if (candidates.length) {
-      document.getElementById('waiver-wire-teaser').style.display = '';
-      document.querySelector('#waiver-wire-teaser-table tbody').innerHTML = candidates.map(p =>
-        `<tr><td>${p.name}</td><td>${p.position}</td><td>${p.team}</td><td class="num">${fmt1(p.ppg)}</td></tr>`
-      ).join('');
-    }
-  }
+  showPickups(waiverWire, 'Waiver Wire Watch');
 }
 
 function gameRowHtml(g) {
@@ -472,8 +479,8 @@ async function loadBettingColumn() {
 
     let sub = '';
     if (gameBoard.games && gameBoard.games.length) {
-      document.getElementById('betting-col-title').textContent = `Week ${gameBoard.week} Board — ${gameBoard.season}`;
-      sub = `${gameBoard.games.length} games this week`;
+      document.getElementById('betting-col-title').textContent = `${gameBoard.round || `Week ${gameBoard.week} Board`} — ${gameBoard.season}`;
+      sub = gameBoard.round ? 'Playoff picks keep their own record' : `${gameBoard.games.length} games this week`;
       const list = document.getElementById('game-list');
       list.innerHTML = gameBoard.games.map(gameRowHtml).join('');
       // On a phone the games come first, so only the next few show until asked.

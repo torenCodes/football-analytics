@@ -98,6 +98,7 @@
         no lean.
       </div>
     </details>
+    <p class="prose" id="playoff-note" hidden></p>
     <div id="game-board"></div>
   </section>
 
@@ -348,7 +349,7 @@ function renderWindWatch(w) {
     : '';
   const box = document.getElementById('wind-watch-spots');
   if (!w.live) {
-    box.innerHTML = `<p class="empty-state">Wind Watch starts with Week ${w.first_week}'s games.</p>`;
+    box.innerHTML = `<p class="empty-state">${w.week === null ? "The regular season is over, and so is this year's test. Wind Watch doesn't cover the playoffs." : `Wind Watch starts with Week ${w.first_week}'s games.`}</p>`;
     return;
   }
   if (!w.spots.length) {
@@ -526,6 +527,19 @@ function summaryChips(g) {
   return chips.join('');
 }
 
+// "Week 16", or a playoff round's own name.
+function weekName(w) { return w.round || `Week ${w.week}`; }
+
+// How the same model did in past postseasons (playoff_lab.py).
+async function showPlayoffNote() {
+  const lab = await fetch('data/lab/playoff_lab.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+  if (!lab) return;
+  const t = lab.live_code, el = document.getElementById('playoff-note');
+  el.textContent = `The playoffs keep their own record. Run on every postseason from ${t.seasons[0]} to ${t.seasons[1]}, the same model picked ${t.outright.correct} of ${t.outright.graded} winners. `
+    + `The Vegas favorite won ${t.favorite_outright.correct}, and the spread picks went ${t.ats.correct}–${t.ats.graded - t.ats.correct}, so treat those as a lean.`;
+  el.hidden = false;
+}
+
 async function loadGameBoard() {
   const el = document.getElementById('game-board');
   try {
@@ -534,7 +548,8 @@ async function loadGameBoard() {
       el.innerHTML = `<p class="empty-state">${gb.note || 'No upcoming games found.'}</p>`;
       return;
     }
-    document.getElementById('betting-week-label').textContent = `Week ${gb.week} · ${gb.season}`;
+    document.getElementById('betting-week-label').textContent = `${weekName(gb)} · ${gb.season}`;
+    if (gb.round) showPlayoffNote();
     const isRivalry = g => g.div_game || (g.revenge_game && (g.revenge_game.home || g.revenge_game.away)) || (g.former_coach && (g.former_coach.home || g.former_coach.away));
     el.innerHTML = gb.games.map(g => {
       const pickText = pickHeader(g);
@@ -565,7 +580,7 @@ async function loadGameBoard() {
               ${matchupMathHtml(g)}
               ${marketOddsHtml(g)}
             </div>
-            ${forRealHtml(g)}
+            ${gb.round ? '' : forRealHtml(g)}
             ${rest ? `<p class="game-storyline">${colorStoryline(rest, g.home_team, g.away_team)}</p>` : ''}
             <div class="factor-tags">${factorTags(g)}</div>
           </div>
@@ -643,9 +658,21 @@ function renderSeasonRecord(acc, lastGraded) {
           <td class="num-center">${recordText(acc.ats) || 'Pending'}</td>
           <td class="num-center">${recordText(acc.outright) || 'Pending'}${favorites ? `<div class="tr-baseline">Favorites won ${(favorites * 100).toFixed(1)}%</div>` : ''}</td>
         </tr>
+        ${playoffRow(acc.playoffs)}
       </tbody>
     </table>
     <p class="section-note tr-versions-note">The model is updated as our tests turn things up. Every pick is graded as it was published before kickoff.</p>`;
+}
+
+function playoffRow(p) {
+  if (!p) return '';
+  const now = p.season_to_date[p.season_to_date.length - 1];
+  return `
+        <tr>
+          <td class="left">${p.weeks[0].season} playoffs</td>
+          <td class="num-center">${recordText(p.ats) || 'Pending'}</td>
+          <td class="num-center">${recordText(p.outright) || 'Pending'}${now && now.vegas_winners !== null ? `<div class="tr-baseline">Favorites won ${(now.vegas_winners * 100).toFixed(1)}%</div>` : ''}</td>
+        </tr>`;
 }
 
 async function loadTrackRecord() {
@@ -659,9 +686,11 @@ async function loadTrackRecord() {
     }
     const graded = acc.weeks.filter(w => w.ats.graded || w.outright.graded);
     const lastGraded = graded.length ? graded[graded.length - 1].week : null;
-    overallEl.textContent = lastGraded ? `Graded through Week ${lastGraded}` : '';
+    const rounds = acc.playoffs ? acc.playoffs.weeks : [];
+    const latest = [...graded, ...rounds.filter(w => w.ats.graded || w.outright.graded)].pop();
+    overallEl.textContent = latest ? `Graded through ${latest.round ? 'the ' : ''}${weekName(latest)}` : '';
     renderSeasonRecord(acc, lastGraded);
-    el.innerHTML = [...acc.weeks].reverse().map(w => {
+    el.innerHTML = [...acc.weeks, ...rounds].reverse().map(w => {
       const wAts = recordText(w.ats), wOutright = recordText(w.outright);
       const wRecord = wAts
         ? `Spread <span class="pick-num">${wAts.split(' ')[0]}</span> · Winner <span class="pick-num">${wOutright ? wOutright.split(' ')[0] : '—'}</span>`
@@ -682,7 +711,7 @@ async function loadTrackRecord() {
         <details class="game-card">
           <summary>
             <div class="game-card-top">
-              <div class="matchup-line"><div class="game-matchup">Week ${w.week}</div></div>
+              <div class="matchup-line"><div class="game-matchup">${weekName(w)}</div></div>
               <div class="game-pick">${wRecord}</div>
             </div>
           </summary>

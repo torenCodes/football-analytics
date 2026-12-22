@@ -13,13 +13,16 @@ on:
     #     new week's board. Monday slots that fire on time are harmless no-ops; the late
     #     ones land Tuesday morning.
     #   - Wednesday x2: the first official practice/injury report.
-    #   - Friday and Saturday x4: final injury designations before Sunday. A Sunday game
+    #   - Thursday x2: the last injury report before a Saturday game. Playoff rounds open
+    #     on Saturday, and those games freeze Friday 7pm ET.
+    #   - Friday and Saturday x5: final injury designations before Sunday. A Sunday game
     #     freezes once the UTC date reaches Sunday (Saturday 7pm ET), so later runs
     #     can't move its pick.
     - cron: '37 14-23 * * 1'  # Monday, hourly
     - cron: '37 * * * 2'      # Tuesday, hourly
     - cron: '37 18,22 * * 3'  # Wednesday ~1pm, ~5pm ET
-    - cron: '37 18,22 * * 5'  # Friday ~1pm, ~5pm ET
+    - cron: '37 14,20 * * 4'  # Thursday ~9am, ~3pm ET
+    - cron: '37 14,18,22 * * 5'  # Friday ~9am, ~1pm, ~5pm ET
     - cron: '37 1,13 * * 6'   # Friday ~8pm ET, Saturday ~8am ET
   workflow_dispatch:
 

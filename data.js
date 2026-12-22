@@ -911,6 +911,7 @@ function renderStreaming(rankings, stream) {
     });
   }
   const r = rankings && rankings.available ? rankings : null;
+  $('viz-stream-map').style.display = r ? '' : 'none';  // no week to rank once the season's over
   if (!r) return;
   const pool = r.ppr.rankings_by_position.DST.filter(d => d.rostered_pct !== null && d.rostered_pct !== undefined);
   const picks = new Set(r.defense_streaming.picks.map(p => p.team));

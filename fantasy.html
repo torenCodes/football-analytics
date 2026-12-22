@@ -62,7 +62,7 @@
   <div class="masthead-strip">
     <div>
       <h1>Fantasy</h1>
-      <div class="masthead-sub">Who to start, which defenses to stream, and who to pick up this week. Every ranking is frozen before kickoff and graded after.</div>
+      <div class="masthead-sub" id="fantasy-intro">Who to start, which defenses to stream, and who to pick up this week. Every ranking is frozen before kickoff and graded after.</div>
     </div>
     <div class="toggle-group" id="format-toggle">
       <button class="toggle-btn active" data-format="ppr">PPR</button>
@@ -73,16 +73,16 @@
   <section class="section" id="position-leaders">
     <div class="toggle-group" id="leaders-weekly-tabs" style="margin-bottom: 1.5rem;">
       <button class="toggle-btn" data-tab="weekly" id="weekly-rankings-tab-btn" style="display: none;">Weekly Rankings</button>
-      <button class="toggle-btn active" data-tab="leaders">2025 Leaders</button>
+      <button class="toggle-btn active" data-tab="leaders" id="leaders-tab-btn">2025 Leaders</button>
     </div>
 
     <div id="leaders-tab-panel">
       <div class="section-head">
         <div>
-          <div class="section-kicker">2025 Season</div>
+          <div class="section-kicker" id="leaders-kicker">2025 Season</div>
           <h2>Position Leaders</h2>
         </div>
-        <span class="section-note">Top 10 by total 2025 points.</span>
+        <span class="section-note" id="leaders-note">Top 10 by total 2025 points.</span>
       </div>
       <div class="pos-tabs" id="leaders-pos-tabs"></div>
       <div class="card card-accent-fantasy table-scroll">
@@ -128,7 +128,7 @@
     <div class="section-head">
       <div>
         <div class="section-kicker">Waiver Wire</div>
-        <h2>Waiver Wire Watch</h2>
+        <h2 id="waiver-wire-title">Waiver Wire Watch</h2>
       </div>
       <span class="section-note">Likely undrafted in most leagues (unranked or beyond a realistic draftable depth on our preseason board), now outperforming that expectation.</span>
     </div>
@@ -161,14 +161,14 @@
 
   <section class="section" id="team-of-the-week">
     <div class="toggle-group" id="season-tabs" style="margin-bottom: 1.5rem;">
-      <button class="toggle-btn" data-tab="2025">2025 Perfect Team</button>
+      <button class="toggle-btn" data-tab="2025" id="season-tab-2025-btn">2025 Perfect Team</button>
       <button class="toggle-btn active" data-tab="2026" id="season-tab-2026-btn">2026 Dream Team</button>
     </div>
 
     <div id="season-tab-2025" style="display: none;">
       <div class="section-head">
         <div>
-          <div class="section-kicker">2025 Season</div>
+          <div class="section-kicker" id="perfect-team-kicker">2025 Season</div>
           <h2 id="perfect-team-title">Perfect Team</h2>
         </div>
         <span class="section-note" id="perfect-team-note"></span>
@@ -855,6 +855,25 @@ async function applySeasonPivot() {
   }
 }
 
+// After the last regular-season game the page looks back instead of ahead:
+// perfect_team.json holds this season by then, and there's no week to rank.
+function applySeasonWrapUp() {
+  const s = seasonState.season, text = (id, t) => { document.getElementById(id).textContent = t; };
+  text('fantasy-intro', `The ${s} fantasy season is over: who led it, the best lineup anyone could have had, and how our rankings did.`);
+  text('leaders-kicker', `${s} Season`);
+  text('leaders-note', `Top 10 by total ${s} points.`);
+  text('leaders-tab-btn', `${s} Leaders`);
+  text('perfect-team-kicker', `${s} Season`);
+  text('season-tab-2025-btn', `${s} Perfect Team`);
+  text('season-tab-2026-btn', 'Last Team of the Week');
+  text('waiver-wire-title', 'Best Waiver Pickups');
+  document.getElementById('leaders-weekly-tabs').style.display = 'none';
+  document.getElementById('weekly-rankings-tab-btn').style.display = 'none';
+  document.querySelectorAll('.site-subnav a[href$="#weekly-rankings"], .site-subnav a[href$="#defense-streaming-section"]').forEach(a => { a.parentElement.style.display = 'none'; });
+  selectLeadersWeeklyTab('leaders');
+  selectSeasonTab('2025');
+}
+
 async function init() {
   try {
     [perfectTeamData, draftBoardData, dreamTeamData, seasonState] = await Promise.all([
@@ -870,6 +889,7 @@ async function init() {
 
   if (seasonState && seasonState.season_started) {
     await applySeasonPivot();
+    if (seasonState.season_over) applySeasonWrapUp();
   }
 
   document.querySelectorAll('#format-toggle .toggle-btn').forEach(btn => {
@@ -928,6 +948,7 @@ function followHash() {
     if (document.getElementById('weekly-rankings-tab-btn').style.display !== 'none') selectLeadersWeeklyTab('weekly');
     target = document.getElementById('position-leaders');
   }
+  if (seasonState.season_over && location.hash === '#defense-streaming-section') target = document.getElementById('position-leaders');
   if (location.hash === '#draft-board') document.getElementById('draft-board-details').setAttribute('open', '');
   target.scrollIntoView();
 }
