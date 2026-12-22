@@ -193,6 +193,12 @@ table.tight-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.tight-table th { text-align: left; padding: 4px 8px; }
 table.tight-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
 table.tight-table .num { text-align: right; }
+@media (max-width: 560px) {
+  .front-block .table-scroll { padding: 0; }
+  .front-block table.tight-table { font-size: 13px; }
+  .front-block table.tight-table th, .front-block table.tight-table td { padding-left: 4px; padding-right: 4px; }
+  .front-block table.tight-table th { letter-spacing: 0; }
+}
 
 /* ---- Pills & tags ---- */
 .pill { display: inline-block; padding: 2px 9px; border-radius: var(--radius-pill); font-family: var(--font-condensed); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
@@ -245,22 +251,19 @@ table.tight-table .num { text-align: right; }
 .col-betting { padding-left: var(--space-6); }
 @media (max-width: 860px) {
   .front-grid { grid-template-columns: minmax(0, 1fr); }
-  .col-fantasy { border-right: none; border-bottom: 1px solid var(--line); padding-right: 0; padding-bottom: var(--space-6); }
-  .col-betting { padding-left: 0; }
+  .col-fantasy { border-right: none; padding-right: 0; }
+  /* Games first on a phone, cut to the next few until asked for the rest. */
+  .col-betting { order: -1; padding-left: 0; padding-bottom: var(--space-6); border-bottom: 1px solid var(--line); }
+  #game-list.short .ticket:nth-child(n+6) { display: none; }
+}
+.games-more { display: none; }
+@media (max-width: 860px) {
+  .games-more:not([hidden]) { display: block; width: 100%; margin-bottom: var(--space-5); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); }
 }
 .col-head h2 { margin: 2px 0 2px; }
 .col-head .col-sub { color: var(--text-3); font-size: 13px; }
 .front-block { margin-bottom: var(--space-6); }
 .front-block-title { font-family: var(--font-condensed); font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); border-bottom: 2px solid var(--line-strong); padding-bottom: 4px; margin-bottom: 10px; }
-
-/* ---- Mini leaders ---- */
-.mini-leader-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); }
-@media (max-width: 460px) { .mini-leader-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.mini-leader-col .mini-leader-pos { font-family: var(--font-condensed); font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: var(--turf-text); margin-bottom: 4px; }
-.mini-leader-col ol { list-style: none; margin: 0; padding: 0; }
-.mini-leader-col li { font-size: 14px; padding: 4px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 6px; }
-.mini-leader-col .mlname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mini-leader-col .mlpts { color: var(--text-3); font-family: var(--font-mono); font-size: 13px; flex-shrink: 0; }
 
 /* ---- Ticket stubs ---- */
 .ticket { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); margin-bottom: var(--space-3); box-shadow: var(--shadow-sm); overflow: hidden; }
@@ -562,6 +565,8 @@ table.log-table { min-width: 0; }
 }
 .log-table td:last-child { white-space: normal; line-height: 1.5; font-weight: 400; color: var(--text-2); }
 .lab-details { margin-top: var(--space-4); }
+.fold > summary { padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.fold[open] > summary { margin-bottom: var(--space-4); }
 .lab-details > p { margin: var(--space-2) 0; max-width: 90ch; display: block; }
 
 /* Wind Watch spots, as ticket stubs (betting page). */

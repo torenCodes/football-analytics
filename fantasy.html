@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fantasy — Football Forecast</title>
-<meta name="description" content="Perfect Team retrospective, 2026 Draft Board, and Dream Team draft simulation, scored under both PPR and Standard rules.">
+<meta name="description" content="Who to start this week, which defenses to stream and who to pick up: NFL fantasy rankings for PPR and Standard, frozen before kickoff and graded after.">
+<link rel="canonical" href="https://footballforecast.net/fantasy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Football Forecast">
+<meta property="og:title" content="Fantasy — Football Forecast">
+<meta property="og:description" content="Who to start this week, which defenses to stream and who to pick up: NFL fantasy rankings for PPR and Standard, frozen before kickoff and graded after.">
+<meta property="og:url" content="https://footballforecast.net/fantasy.html">
+<meta property="og:image" content="https://footballforecast.net/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Football Forecast: NFL fantasy rankings and Game Picks, graded in public.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15331f">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
@@ -27,10 +38,10 @@
       <li class="nav-item has-sub">
         <a href="fantasy.html" class="site-nav-link active">Fantasy</a>
         <ul class="site-subnav">
-          <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
           <li><a href="fantasy.html#weekly-rankings">Weekly Rankings</a></li>
           <li><a href="fantasy.html#defense-streaming-section">Defenses to Stream</a></li>
           <li><a href="fantasy.html#waiver-wire-section">Waiver Watch</a></li>
+          <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
           <li><a href="fantasy.html#draft-board">Draft Board</a></li>
         </ul>
       </li>
@@ -51,7 +62,7 @@
   <div class="masthead-strip">
     <div>
       <h1>Fantasy</h1>
-      <div class="masthead-sub">Perfect Team retrospective, the 2026 Draft Board, and a simulated Dream Team — lineups and rankings can genuinely flip between formats.</div>
+      <div class="masthead-sub">Who to start, which defenses to stream, and who to pick up this week. Every ranking is frozen before kickoff and graded after.</div>
     </div>
     <div class="toggle-group" id="format-toggle">
       <button class="toggle-btn active" data-format="ppr">PPR</button>
@@ -59,7 +70,96 @@
     </div>
   </div>
 
-  <section class="section">
+  <section class="section" id="position-leaders">
+    <div class="toggle-group" id="leaders-weekly-tabs" style="margin-bottom: 1.5rem;">
+      <button class="toggle-btn" data-tab="weekly" id="weekly-rankings-tab-btn" style="display: none;">Weekly Rankings</button>
+      <button class="toggle-btn active" data-tab="leaders">2025 Leaders</button>
+    </div>
+
+    <div id="leaders-tab-panel">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">2025 Season</div>
+          <h2>Position Leaders</h2>
+        </div>
+        <span class="section-note">Top 10 by total 2025 points.</span>
+      </div>
+      <div class="pos-tabs" id="leaders-pos-tabs"></div>
+      <div class="card card-accent-fantasy table-scroll">
+        <table class="data-table" id="leaders-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="weekly-tab-panel" style="display: none;">
+      <span id="weekly-rankings"></span>
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" id="weekly-rankings-kicker">This Week</div>
+          <h2>Weekly Rankings</h2>
+        </div>
+        <span class="section-note">Start Score projects the week's points from recent form, Vegas's team total, the opposing defense, targets and carries, and whether the player is expected to play. FP Rank = FantasyPros consensus at the position.<span id="fp-rank-note"></span></span>
+      </div>
+      <div class="pos-tabs" id="weekly-rankings-pos-tabs"></div>
+      <div class="card card-accent-fantasy table-scroll">
+        <table class="data-table" id="weekly-rankings-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="defense-streaming-section" style="display: none;">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker" id="defense-streaming-kicker">This Week</div>
+        <h2>Defenses to Stream</h2>
+      </div>
+      <span class="section-note" id="defense-streaming-note"></span>
+    </div>
+    <p class="prose" id="defense-streaming-intro"></p>
+    <div id="defense-streaming-cards" class="lineup-grid stream-grid"></div>
+  </section>
+
+  <section class="section" id="waiver-wire-section" style="display: none;">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Waiver Wire</div>
+        <h2>Waiver Wire Watch</h2>
+      </div>
+      <span class="section-note">Likely undrafted in most leagues (unranked or beyond a realistic draftable depth on our preseason board), now outperforming that expectation.</span>
+    </div>
+    <div class="pos-tabs" id="waiver-wire-pos-tabs"></div>
+    <div class="card card-accent-fantasy table-scroll">
+      <table class="data-table" id="waiver-wire-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="weekly-report-section" style="display: none;">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Accountability</div>
+        <h2>Weekly Rankings Report Card</h2>
+      </div>
+      <span class="section-note" id="weekly-report-note"></span>
+    </div>
+    <p class="section-note tr-note">
+      Each week's rankings are frozen before kickoff and graded afterward. <strong>Head-to-head</strong> takes every
+      pair of startable players and asks: did the one ranked higher score more? 50% is a coin flip. A player who
+      sat out counts as zero points, because that's what starting him would have cost you. FantasyPros, the Start
+      Score and plain recent points per game are graded on the same players. The full breakdown, with each
+      player's math, is on the <a href="data.html#start-score">Data Breakdown</a> page.
+    </p>
+    <div id="weekly-report-body"></div>
+  </section>
+
+  <section class="section" id="team-of-the-week">
     <div class="toggle-group" id="season-tabs" style="margin-bottom: 1.5rem;">
       <button class="toggle-btn" data-tab="2025">2025 Perfect Team</button>
       <button class="toggle-btn active" data-tab="2026" id="season-tab-2026-btn">2026 Dream Team</button>
@@ -135,77 +235,6 @@
     </div>
   </section>
 
-  <section class="section" id="position-leaders">
-    <div class="toggle-group" id="leaders-weekly-tabs" style="margin-bottom: 1.5rem;">
-      <button class="toggle-btn active" data-tab="leaders">2025 Leaders</button>
-      <button class="toggle-btn" data-tab="weekly" id="weekly-rankings-tab-btn" style="display: none;">Weekly Rankings</button>
-    </div>
-
-    <div id="leaders-tab-panel">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">2025 Season</div>
-          <h2>Position Leaders</h2>
-        </div>
-        <span class="section-note">Top 10 by total 2025 points.</span>
-      </div>
-      <div class="pos-tabs" id="leaders-pos-tabs"></div>
-      <div class="card card-accent-fantasy table-scroll">
-        <table class="data-table" id="leaders-table">
-          <thead></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="weekly-tab-panel" style="display: none;">
-      <span id="weekly-rankings"></span>
-      <div class="section-head">
-        <div>
-          <div class="section-kicker" id="weekly-rankings-kicker">This Week</div>
-          <h2>Weekly Rankings</h2>
-        </div>
-        <span class="section-note">Start Score projects the week's points from recent form, Vegas's team total, the opposing defense, targets and carries, and whether the player is expected to play. FP Rank = FantasyPros consensus at the position.<span id="fp-rank-note"></span></span>
-      </div>
-      <div class="pos-tabs" id="weekly-rankings-pos-tabs"></div>
-      <div class="card card-accent-fantasy table-scroll">
-        <table class="data-table" id="weekly-rankings-table">
-          <thead></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="defense-streaming-section" style="display: none;">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker" id="defense-streaming-kicker">This Week</div>
-        <h2>Defenses to Stream</h2>
-      </div>
-      <span class="section-note" id="defense-streaming-note"></span>
-    </div>
-    <p class="prose" id="defense-streaming-intro"></p>
-    <div id="defense-streaming-cards" class="lineup-grid stream-grid"></div>
-  </section>
-
-  <section class="section" id="waiver-wire-section" style="display: none;">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">Waiver Wire</div>
-        <h2>Waiver Wire Watch</h2>
-      </div>
-      <span class="section-note">Likely undrafted in most leagues (unranked or beyond a realistic draftable depth on our preseason board), now outperforming that expectation.</span>
-    </div>
-    <div class="pos-tabs" id="waiver-wire-pos-tabs"></div>
-    <div class="card card-accent-fantasy table-scroll">
-      <table class="data-table" id="waiver-wire-table">
-        <thead></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
-
   <section class="section" id="draft-board">
     <div class="section-head">
       <div>
@@ -238,24 +267,6 @@
     </div>
     <div class="pos-tabs" id="accountability-pos-tabs"></div>
     <div id="accountability-body"></div>
-  </section>
-
-  <section class="section" id="weekly-report-section" style="display: none;">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">Accountability</div>
-        <h2>Weekly Rankings Report Card</h2>
-      </div>
-      <span class="section-note" id="weekly-report-note"></span>
-    </div>
-    <p class="section-note tr-note">
-      Each week's rankings are frozen before kickoff and graded afterward. <strong>Head-to-head</strong> takes every
-      pair of startable players and asks: did the one ranked higher score more? 50% is a coin flip. A player who
-      sat out counts as zero points, because that's what starting him would have cost you. FantasyPros, the Start
-      Score and plain recent points per game are graded on the same players. The full breakdown, with each
-      player's math, is on the <a href="data.html#start-score">Data Breakdown</a> page.
-    </p>
-    <div id="weekly-report-body"></div>
   </section>
 
   <div class="disclaimer">

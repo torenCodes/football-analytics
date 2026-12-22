@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Breakdown — Football Forecast</title>
 <meta name="description" content="Under the hood at Football Forecast: the evidence behind Wind Watch, team verdicts and defense streaming, the models with their real weights, and every idea tested along the way.">
+<link rel="canonical" href="https://footballforecast.net/data.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Football Forecast">
+<meta property="og:title" content="Data Breakdown — Football Forecast">
+<meta property="og:description" content="Under the hood at Football Forecast: the evidence behind Wind Watch, team verdicts and defense streaming, the models with their real weights, and every idea tested along the way.">
+<meta property="og:url" content="https://footballforecast.net/data.html">
+<meta property="og:image" content="https://footballforecast.net/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Football Forecast: NFL fantasy rankings and Game Picks, graded in public.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15331f">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
@@ -27,10 +38,10 @@
       <li class="nav-item has-sub">
         <a href="fantasy.html" class="site-nav-link">Fantasy</a>
         <ul class="site-subnav">
-          <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
           <li><a href="fantasy.html#weekly-rankings">Weekly Rankings</a></li>
           <li><a href="fantasy.html#defense-streaming-section">Defenses to Stream</a></li>
           <li><a href="fantasy.html#waiver-wire-section">Waiver Watch</a></li>
+          <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
           <li><a href="fantasy.html#draft-board">Draft Board</a></li>
         </ul>
       </li>
@@ -240,7 +251,7 @@
     <div class="stat-tiles" id="stat-tiles"></div>
     <div class="viz-grid">
       <figure class="viz card" id="viz-ats">
-        <figcaption><h3 class="viz-title" id="viz-ats-title"></h3><p class="viz-sub">Spread picks right so far, season to date, against the 52.4% needed to break even at standard odds.</p></figcaption>
+        <figcaption><h3 class="viz-title" id="viz-ats-title"></h3><p class="viz-sub">Spread picks right so far, season to date, against the 52.4% needed to break even at standard odds.<span id="viz-ats-early"></span></p></figcaption>
       </figure>
       <figure class="viz card" id="viz-corr">
         <figcaption><h3 class="viz-title" id="viz-corr-title"></h3><p class="viz-sub">How closely each projected margin tracks the final margin, season to date. 1.0 is perfect, 0 is no relationship.</p></figcaption>
@@ -258,6 +269,8 @@
         <h2>Motivation, Luck and What Lasts</h2>
       </div>
     </div>
+    <details class="methodology-details fold">
+      <summary>Show the Factor Lab: every situational idea, tested against the model and Vegas</summary>
     <p class="prose" id="motivation-intro"></p>
     <figure class="viz card" id="viz-forest">
       <figcaption><h3 class="viz-title" id="viz-forest-title"></h3><p class="viz-sub">Points gained or lost by the team with the factor, compared with what each forecast expected. Each bar is a 95% confidence range: if it crosses zero, the effect can't be told apart from noise. An effect against Vegas is the only kind that could ever beat the line.</p></figcaption>
@@ -270,6 +283,7 @@
         <figcaption><h3 class="viz-title" id="viz-explained-title"></h3><p class="viz-sub">Share of each forecast's misses explained by what happened in that game. No pregame forecast sees these, and past misses don't predict the next one either.</p></figcaption>
       </figure>
     </div>
+    </details>
   </section>
 
   <section class="section" id="edge-hunt">
@@ -280,6 +294,8 @@
       </div>
       <span class="section-note">Out of sample, on seasons each idea wasn't fit to.</span>
     </div>
+    <details class="methodology-details fold">
+      <summary>Show the Edge Hunt: richer ratings, simple rules and moneylines</summary>
     <figure class="viz card" id="viz-pbp">
       <figcaption><h3 class="viz-title" id="viz-pbp-title"></h3><p class="viz-sub" id="viz-pbp-sub"></p></figcaption>
     </figure>
@@ -294,6 +310,7 @@
         <figcaption><h3 class="viz-title" id="viz-combined-title"></h3><p class="viz-sub" id="viz-combined-sub"></p></figcaption>
       </figure>
     </div>
+    </details>
   </section>
 
   <section class="section" id="pipeline">
@@ -323,7 +340,7 @@
       </li>
       <li class="pipe-step">
         <div class="pipe-title">5. Publish</div>
-        <p>The scan commits JSON to GitHub, which redeploys a static site on Render. Pages just read those files.</p>
+        <p>If a set of checks passes, the scan commits JSON to GitHub, which redeploys a static site on Render. Pages just read those files.</p>
       </li>
     </ol>
     <div class="pipe-loop">

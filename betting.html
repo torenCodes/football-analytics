@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game Picks — Football Forecast</title>
-<meta name="description" content="Weekly game-by-game picks built from matchup efficiency, continuity, situational factors, and weather.">
+<meta name="description" content="A model&#39;s pick for every NFL game, set against the real Vegas spread, with the matchup math shown and every pick graded in public.">
+<link rel="canonical" href="https://footballforecast.net/betting.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Football Forecast">
+<meta property="og:title" content="Game Picks — Football Forecast">
+<meta property="og:description" content="A model&#39;s pick for every NFL game, set against the real Vegas spread, with the matchup math shown and every pick graded in public.">
+<meta property="og:url" content="https://footballforecast.net/betting.html">
+<meta property="og:image" content="https://footballforecast.net/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Football Forecast: NFL fantasy rankings and Game Picks, graded in public.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15331f">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
@@ -27,10 +38,10 @@
       <li class="nav-item has-sub">
         <a href="fantasy.html" class="site-nav-link">Fantasy</a>
         <ul class="site-subnav">
-          <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
           <li><a href="fantasy.html#weekly-rankings">Weekly Rankings</a></li>
           <li><a href="fantasy.html#defense-streaming-section">Defenses to Stream</a></li>
           <li><a href="fantasy.html#waiver-wire-section">Waiver Watch</a></li>
+          <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
           <li><a href="fantasy.html#draft-board">Draft Board</a></li>
         </ul>
       </li>
@@ -62,7 +73,7 @@
         <div class="section-kicker betting">2026 Season</div>
         <h2 id="game-board-title">Game Board</h2>
       </div>
-      <span class="section-note">Click a game for the matchup math. Green edge = rivalry game.</span>
+      <span class="section-note">Click a game for the matchup math. Green edge = division, revenge or former-coach game.</span>
     </div>
     <details class="methodology-details" style="margin-bottom: 1.25rem;">
       <summary>How to read these cards</summary>
@@ -490,7 +501,7 @@ function matchupMathHtml(g) {
   `;
 }
 
-// The few things worth seeing before a click: billing, rivalry, and every
+// The few things worth seeing before a click: billing, division games, and every
 // factor that actually moves the model's number (yellow flags).
 function summaryChips(g) {
   const chips = [];

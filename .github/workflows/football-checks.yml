@@ -1,0 +1,25 @@
+name: Football checks
+
+# Runs on every push a person makes. The scans run the same checks themselves
+# before they commit (pushes made by a workflow don't start another one).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+      - name: Run checks
+        run: python scripts/checks.py

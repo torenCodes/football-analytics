@@ -51,6 +51,8 @@ jobs:
         run: python scripts/wind_watch.py
       - name: Build team profiles
         run: python scripts/team_profile.py
+      - name: Check before publishing
+        run: python scripts/checks.py code picks
       - name: Commit results
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

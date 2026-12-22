@@ -292,6 +292,8 @@ function renderSeason(acc, compare) {
   const latest = std[std.length - 1];
 
   $('viz-ats-title').textContent = `${pct(latest.ats.accuracy)} against the spread, ${latest.ats.accuracy >= 0.524 ? 'above' : 'short of'} the 52.4% break-even`;
+  const early = acc.first_lines, wl = r => `${r.correct}–${r.graded - r.correct}`;
+  if (early) $('viz-ats-early').textContent = ` Lines move during the week: since Week ${early.weeks[0]}, picks made at the first line we saved would be ${wl(early.at_first_line)}, against ${wl(early.at_closing_line)} at the closing line.`;
   mount('viz-ats', {
     table: { columns: ['Week', 'Right', 'Graded', 'Rate'], rows: std.map(w => [`Week ${w.week}`, w.ats.correct, w.ats.graded, pct(w.ats.accuracy)]) },
     draw: (host, w) => lineChart(host, w, {
@@ -1151,7 +1153,18 @@ async function main() {
     const when = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     $('lab-dates').textContent = `The test scripts last ran ${when(lab.generated_at)}; the live charts refresh with every scan.`;
   }
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  followHash();
 }
+
+// A link to a folded section opens it before landing there.
+function followHash() {
+  const target = location.hash && document.querySelector(location.hash);
+  if (!target) return;
+  target.querySelector('details.fold')?.setAttribute('open', '');
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', followHash);
+// The hash may already be in the address bar, which fires no hashchange.
+document.querySelectorAll('.page-toc a').forEach(a => a.addEventListener('click', () => setTimeout(followHash)));
 
 main();

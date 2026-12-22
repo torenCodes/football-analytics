@@ -63,6 +63,7 @@ from shared import (
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(BASE_DIR, "data", "betting")
 ARCHIVE_DIR = os.path.join(OUT_DIR, "archive")
+FIRST_LINES = os.path.join(OUT_DIR, "first_lines.json")
 
 RETRO_SEASON = 2025  # most recently completed season -> backtest + prior-season baseline
 UPCOMING_SEASON = 2026
@@ -610,7 +611,7 @@ def driver_sentence(phr, home, away, margin_home, rows, ranks, qb_injury):
         wpd, lpd = (best["home_pd"], best["away_pd"]) if w == home else (best["away_pd"], best["home_pd"])
         return phr.pick("drv_pd", [
             f"The scoreboard does most of the talking: {w} carries a {_signed(wpd)} point differential per game in the model's blend, {l} a {_signed(lpd)}.",
-            f"Start with the results. {w} sits at {_signed(wpd)} points a game in the model's blended differential, against {_signed(lpd)} for {l}.",
+            f"Start with the results: {w} sits at {_signed(wpd)} points a game in the model's blended differential, against {_signed(lpd)} for {l}.",
         ]), "point_diff"
     if best["kind"] == "new_qb":
         return phr.pick("drv_new_qb", [
@@ -653,8 +654,6 @@ def counter_sentence(phr, home, away, margin_home, rows, ranks):
             f"{l}'s best counter is its #{rd} defense, which should make life hard on {w}'s #{ro} offense.",
             f"The catch: {l}'s defense ranks #{rd} and matches up well with {w}'s #{ro} offense.",
         ])
-    if best["kind"] == "home_field":
-        return f"{l} does get {HOME_FIELD_ADJ:g} points of home field back."
     if best["kind"] == "point_diff":
         return f"{l}'s results have been better than its efficiency, though, and that differential gives back about {_half(pts)} points."
     if best["kind"] == "new_qb":
@@ -693,152 +692,83 @@ def pick_verdict(phr, home, away, model_margin_home, spread_home, our_pick):
         gap = m - abs(spread_home)
         size = "a hair" if gap < 1 else ("a bit" if gap < 3 else "well")
         return phr.pick("fav", [
-            f"Vegas has {fav} by {line}; the model goes {size} past that, to {m:.1f}. Lean {fav} {pick_line}.",
+            f"Vegas has {fav} by {line}; the model goes {size} past that, to {m:.1f}, so the lean is {fav} {pick_line}.",
             f"{fav} is a {line}-point favorite, and the model thinks that's not enough — it has them by {m:.1f}.",
             f"The model is even higher on {fav} than Vegas is: {m:.1f} points to the market's {line}.",
         ])
     if m > 0:
         return phr.pick("dog", [
             f"The model likes {fav} too, just not by {line} — it has them by {m:.1f}, so the lean is {dog} {pick_line}.",
-            f"Asking {fav} to win by more than {line} is a lot when the model has them by {m:.1f}. Lean {dog} {pick_line}.",
+            f"Asking {fav} to win by more than {line} is a lot when the model has them by {m:.1f}, so the lean is {dog} {pick_line}.",
             f"Vegas and the model agree {fav} should win; the model just expects {dog} to keep it closer than {line}.",
             f"The model's {fav} by {m:.1f} lands inside the {line}-point spread, so {dog} {pick_line} gets the lean.",
         ])
     if m == 0:
-        return f"The model calls it a dead heat; Vegas has {fav} by {line}. That's enough to lean {dog} {pick_line}."
+        return f"The model calls it a dead heat and Vegas has {fav} by {line}, which is enough to lean {dog} {pick_line}."
     return phr.pick("upset", [
         f"Upset call: Vegas favors {fav} by {line}, but the model has {dog} winning outright by {-m:.1f}.",
         f"The model goes against the grain, projecting {dog} to win straight up by {-m:.1f} as a {line}-point underdog.",
-        f"Vegas has {fav}; the model has {dog}, by {-m:.1f}. That flips the lean to {dog} {pick_line}.",
+        f"Vegas has {fav}; the model has {dog}, by {-m:.1f}, which flips the lean to {dog} {pick_line}.",
     ])
 
 
-def build_storyline(
-    home, away, model_margin_home, spread_home, our_pick, weights, rest_edge,
-    oline_home, oline_away, coach_home, coach_away, revenge_flag,
-    weather, international_site, neutral_site, roof, breakdown=None, ranks=None,
-    qb_injury_home=None, qb_injury_away=None, former_coach_home=None, former_coach_away=None,
-    phrasing=None, race=None, qb_uncertain=None,
-):
-    """A short prose readout of *why* the model landed where it did --
-    the same factors already computed for this game, synthesized into
-    sentences instead of left as a pile of tags. Template-based (not an
-    LLM call -- this runs in a GitHub Actions scan, no API budget for
-    that), but branches on enough of the real inputs per game that it
-    reads as a genuine per-matchup readout rather than boilerplate, and
-    each situation has a few phrasings (rotated across the board by
-    Phrasing) so 16 games don't read like one sentence 16 times.
-    Factors that aren't in the model's margin are described as context,
-    never as pushing the pick.
+def extra_sentence(phr, home, away, margin_home, breakdown, ranks, qb_flags, qb_uncertain, neutral_site, international_site, told=None):
+    """The one thing most worth adding to the matchup and the verdict: an
+    unsettled QB, since that can still change the pick, then a QB who's out, a
+    neutral site, and otherwise the other side's best answer. The rest of what's
+    known about a game (rest, revenge, weather, race, continuity) is a tag on
+    the card. told: a team whose missing QB the first sentence already covered."""
+    if len(qb_uncertain) == 2:
+        (a, x), (b, y) = qb_uncertain.items()
+        return f"Neither starting QB is certain: the model goes with {x['starter']} for {a} and {y['starter']} for {b}."
+    for team, conflict in qb_uncertain.items():
+        return f"{qb_conflict_text(team, conflict)[:-1]}; the model goes with {conflict['starter']}."
 
-    Returns (full, short): short is the matchup that drives the projection
-    plus the verdict against the spread, surfaced on the collapsed game card
-    so the "why" is visible before a click, not just after."""
+    out = [t for t, f in qb_flags.items() if f and not f.get("settled") and t != told]
+    if len(out) == 2:
+        return f"Both teams are without their usual starting QB, and the model docks each {QB_OUT_PENALTY:g} points for it."
+    if out:
+        return f"{out[0]}'s starting QB is {_qb_status(qb_flags[out[0]])}, and the model docks them {QB_OUT_PENALTY:g} points for it."
+    for team, flag in qb_flags.items():
+        if flag and flag.get("settled"):
+            run = flag["games_without"]
+            return phr.pick("settled_qb", [
+                f"{team} has gone {run} straight games without its usual starting QB, so its {UPCOMING_SEASON} numbers already carry that change and the model adds no penalty.",
+                f"The model no longer docks {team} for playing without its usual QB, since {run} games of results already reflect it.",
+                f"{team}'s usual QB has missed {run} straight games, long enough that the ratings have caught up and no penalty applies.",
+            ])
+    if neutral_site:
+        return f"This one's at {'an international' if international_site else 'a'} neutral site, so neither team gets home-field points."
+    return counter_sentence(phr, home, away, margin_home, breakdown, ranks) if breakdown and ranks else None
+
+
+def build_storyline(home, away, model_margin_home, spread_home, our_pick, breakdown=None, ranks=None, qb_injury_home=None, qb_injury_away=None,
+                    qb_uncertain=None, neutral_site=False, international_site=False, phrasing=None):
+    """A short prose readout of *why* the model landed where it did, built from
+    the factors already computed for this game. Template-based (not an LLM call
+    -- this runs in a GitHub Actions scan, no API budget for that), with a few
+    phrasings per situation (rotated across the board by Phrasing) so 16 games
+    don't read like one sentence 16 times.
+
+    Returns (full, short), at most three sentences and two. short is the matchup
+    that drives the projection plus the verdict against the spread, shown on the
+    collapsed card; full adds the one other thing worth knowing. Before Week 16
+    of 2026 it added everything, and some write-ups ran past 220 words."""
     phr = phrasing or Phrasing()
     verdict = pick_verdict(phr, home, away, model_margin_home, spread_home, our_pick)
     if model_margin_home is None:
         return verdict, verdict
     qb_flags = {home: qb_injury_home, away: qb_injury_away}
-    # Only a flag still inside its first QB_OUT_GAMES games moves the number.
-    qb_injury = {t: f if f and not f.get("settled") else None for t, f in qb_flags.items()}
-    driver_kind = None
-    short = [verdict]
+    short, told = [verdict], None
     if breakdown and ranks:
-        driver, driver_kind = driver_sentence(phr, home, away, model_margin_home, breakdown, ranks, qb_injury)
+        # Only a flag still inside its first QB_OUT_GAMES games moves the number.
+        scored = {t: f if f and not f.get("settled") else None for t, f in qb_flags.items()}
+        driver, kind = driver_sentence(phr, home, away, model_margin_home, breakdown, ranks, scored)
         short = [driver, verdict]
-    sentences = list(short)
-    if breakdown and ranks:
-        counter = counter_sentence(phr, home, away, model_margin_home, breakdown, ranks)
-        if counter:
-            sentences.append(counter)
-
-    pick_side = our_pick or ("home" if model_margin_home >= 0 else "away")
-    pick_team, other_team = (home, away) if pick_side == "home" else (away, home)
-    # The driver sentence already told the story of the projected loser's QB being out.
-    model_loser = away if model_margin_home > 0 else home
-    told = {model_loser} if driver_kind == "qb_out" else set()
-
-    other_qb_out = qb_injury[other_team]
-    pick_qb_out = qb_injury[pick_team]
-    if other_qb_out and other_team not in told:
-        sentences.append(
-            f"{other_team}'s starting QB is {_qb_status(other_qb_out)} — the model already docks them "
-            f"{QB_OUT_PENALTY:g} points for it."
-        )
-    if pick_qb_out and pick_team not in told and our_pick is not None:
-        sentences.append(
-            f"{pick_team}'s own starting QB is {_qb_status(pick_qb_out)}. The model docks them {QB_OUT_PENALTY:g} "
-            "points for it and still thinks the line moved too far."
-        )
-    elif pick_qb_out and pick_team not in told:
-        sentences.append(f"{pick_team}'s starting QB is {_qb_status(pick_qb_out)} — the model already docks them {QB_OUT_PENALTY:g} points for it.")
-    for team, flag in qb_flags.items():
-        if flag and flag.get("settled"):
-            sentences.append(
-                f"{team} has gone {flag['games_without']} straight games without its usual starting QB. By now "
-                f"{team}'s {UPCOMING_SEASON} numbers carry that change, so the model no longer adds a QB penalty."
-            )
-
-    for team, conflict in (qb_uncertain or {}).items():
-        sentences.append(f"{qb_conflict_text(team, conflict)} The model goes with {conflict['starter']}.")
-
-    if weights:
-        share = sum(weights[s][p] for s in ("home", "away") for p in ("off", "def")) / 4
-        pct = round(share * 100)
-        if pct < 35:
-            sentences.append(
-                f"Early-season read: only about {pct}% of these ratings come from {UPCOMING_SEASON} games so far — "
-                f"the rest is {UPCOMING_SEASON - 1}'s tape, shrunk toward average, so expect it to move."
-            )
-        else:
-            sentences.append(f"About {pct}% of these ratings now come from {UPCOMING_SEASON} games.")
-
-    pick_oline = oline_home if pick_side == "home" else oline_away
-    if pick_oline and pick_oline.get("continuity_pct") is not None:
-        pct = round(pick_oline["continuity_pct"] * 100)
-        if pct >= 80:
-            # Not "a faster start": backtest_line_continuity.py found no lift from continuity on its own.
-            sentences.append(f"{pick_team} brings back most of last year's offensive line ({pct}% continuity) — context only, since a returning line hasn't predicted a better offense in our backtests.")
-        elif pct <= 40:
-            sentences.append(f"{pick_team} is breaking in a mostly new offensive line ({pct}% continuity) — a real wildcard this early in the year.")
-
-    pick_coach = coach_home if pick_side == "home" else coach_away
-    if pick_coach and pick_coach.get("same_coach") is False:
-        sentences.append(f"{pick_team} is also playing under a new head coach this season, adding scheme uncertainty no efficiency stat fully captures yet.")
-
-    if rest_edge is not None and rest_edge != 0:
-        rested_team = home if rest_edge > 0 else away
-        days = abs(rest_edge)
-        sentences.append(f"{rested_team} comes in with {days} extra day{'s' if days != 1 else ''} of rest — context, not something the model scores.")
-
-    if revenge_flag and (revenge_flag.get("home") or revenge_flag.get("away")):
-        revenge_team = home if revenge_flag.get("home") else away
-        sentences.append(f"{revenge_team} lost the last meeting between these division rivals — a good storyline, but revenge spots haven't paid off in 20 years of results, so the model doesn't score it.")
-
-    if former_coach_home or former_coach_away:
-        team, coach = (home, former_coach_home) if former_coach_home else (away, former_coach_away)
-        sentences.append(f"{team} is also facing {coach['coach_name']}, who coached {team} last season — context, not something the model scores.")
-
-    out_of_race = [t for t in (home, away) if (race or {}).get(t) == "out"]
-    if out_of_race:
-        who = " and ".join(out_of_race)
-        verb = "are" if len(out_of_race) > 1 else "is"
-        sentences.append(f"{who} {verb} three or more games out of the playoff picture. Teams in that spot do tend to fade a little, but Vegas prices much of it in, so the model doesn't score it.")
-
-    if neutral_site:
-        where = "an international neutral site" if international_site else "a neutral site"
-        sentences.append(f"This one's at {where}, so the model gives neither team home-field points.")
-    elif international_site:
-        sentences.append("This one's at an international site, so the usual home-field and weather assumptions carry more uncertainty than a normal week.")
-    elif roof in INDOOR_ROOFS:
-        sentences.append("Played indoors, so weather isn't a factor here.")
-    elif weather:
-        sentences.append(
-            f"Forecast for kickoff: {weather['short_forecast']}, {weather['temperature_f']}°F, wind {weather['wind']} "
-            "— something to watch if it turns into a run-heavy day."
-        )
-
-    return " ".join(sentences), " ".join(short)
+        if kind == "qb_out":
+            told = away if model_margin_home > 0 else home
+    extra = extra_sentence(phr, home, away, model_margin_home, breakdown, ranks, qb_flags, qb_uncertain or {}, neutral_site, international_site, told)
+    return " ".join(short + [extra] if extra else short), " ".join(short)
 
 
 def build_market(r, model_margin_home):
@@ -1000,13 +930,10 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
 
         game_ranks = {"home": ranks[home], "away": ranks[away]} if home in ranks and away in ranks else None
         storyline, storyline_short = build_storyline(
-            home, away, model_margin_home, spread_home, our_pick, weights, rest_edge,
-            oline_home, oline_away, coach_home, coach_away, revenge_flag,
-            weather, international_site, neutral_site, r["roof"],
+            home, away, model_margin_home, spread_home, our_pick,
             breakdown=breakdown, ranks={home: ranks[home], away: ranks[away]} if game_ranks else None,
-            qb_injury_home=qb_injury_home, qb_injury_away=qb_injury_away,
-            former_coach_home=former_coach_home, former_coach_away=former_coach_away,
-            phrasing=phrasing, race=race, qb_uncertain={t: qb_conflicts[t] for t in (home, away) if t in qb_conflicts},
+            qb_injury_home=qb_injury_home, qb_injury_away=qb_injury_away, qb_uncertain={t: qb_conflicts[t] for t in (home, away) if t in qb_conflicts},
+            neutral_site=neutral_site, international_site=international_site, phrasing=phrasing,
         )
         market = build_market(r, model_margin_home)
 
@@ -1215,6 +1142,50 @@ def grade_archived_weeks(schedules):
     }
 
 
+def load_first_lines():
+    if not os.path.exists(FIRST_LINES):
+        return {}
+    with open(FIRST_LINES, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_first_lines(game_board):
+    """Keep the first line we see for each game and the model's margin at that
+    moment. The picks are graded against the last line before kickoff, which
+    already has the week's news in it; this keeps the early one on record so we
+    can tell whether picking early would do any better."""
+    lines, now = load_first_lines(), datetime.now(timezone.utc)
+    for g in game_board.get("games") or []:
+        spread = (g.get("market") or {}).get("spread_home")
+        if spread is None or g["model_margin_home"] is None or g["gameday"] <= now.date().isoformat():
+            continue
+        lines.setdefault(g["game_id"], {"spread_home": spread, "model_margin_home": g["model_margin_home"], "saved_at": now.isoformat()})
+    with open(FIRST_LINES, "w") as f:
+        json.dump(json_safe(lines), f, indent=1)
+    return lines
+
+
+def grade_first_lines(lines, schedules):
+    """The model's pick against the first line saved, graded twice: at that line
+    and at the closing one. If the model saw something early that the market came
+    around to, the first record would run ahead of the second and the line would
+    move its way more often than not."""
+    at_first, at_close, moved, weeks = [], [], [], set()
+    for r in schedules.filter(pl.col("game_id").is_in(list(lines)) & pl.col("result").is_not_null() & pl.col("spread_line").is_not_null()).iter_rows(named=True):
+        first = lines[r["game_id"]]
+        lean, move = first["model_margin_home"] - first["spread_home"], r["spread_line"] - first["spread_home"]
+        weeks.add(r["week"])
+        for line, record in ((first["spread_home"], at_first), (r["spread_line"], at_close)):
+            pick = ats_pick(first["model_margin_home"], line)
+            if pick and r["result"] != line:
+                record.append((pick == "home") == (r["result"] > line))
+        if lean and move:
+            moved.append((lean > 0) == (move > 0))
+    if not weeks:
+        return None
+    return {"weeks": [min(weeks), max(weeks)], "at_first_line": _record(at_first), "at_closing_line": _record(at_close), "line_moved_our_way": _record(moved)}
+
+
 def season_to_date(weeks):
     """Running numbers after each graded week, for the Data Breakdown charts:
     the ATS record and how the model's and Vegas's margins correlate with
@@ -1284,7 +1255,9 @@ def main():
 
     print("Grading archived weeks against final results...")
     accountability = grade_archived_weeks(schedules)
+    accountability["first_lines"] = grade_first_lines(save_first_lines(game_board), schedules)
     print(f"  {accountability['weeks_graded']} weeks | ATS {accountability['ats']} | outright {accountability['outright']}")
+    print(f"  first lines: {accountability['first_lines']}")
 
     meta = {"generated_at": datetime.now(timezone.utc).isoformat()}
 

@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Football Forecast — NFL Fantasy &amp; Game Picks Research</title>
 <meta name="description" content="Who to start, which NFL teams are for real, and where the wind changes the game: fantasy rankings and game-by-game numbers, frozen before kickoff and graded after.">
+<link rel="canonical" href="https://footballforecast.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Football Forecast">
+<meta property="og:title" content="Football Forecast — NFL Fantasy &amp; Game Picks Research">
+<meta property="og:description" content="Who to start, which NFL teams are for real, and where the wind changes the game: fantasy rankings and game-by-game numbers, frozen before kickoff and graded after.">
+<meta property="og:url" content="https://footballforecast.net/">
+<meta property="og:image" content="https://footballforecast.net/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Football Forecast: NFL fantasy rankings and Game Picks, graded in public.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15331f">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
@@ -27,10 +38,10 @@
       <li class="nav-item has-sub">
         <a href="fantasy.html" class="site-nav-link">Fantasy</a>
         <ul class="site-subnav">
-          <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
           <li><a href="fantasy.html#weekly-rankings">Weekly Rankings</a></li>
           <li><a href="fantasy.html#defense-streaming-section">Defenses to Stream</a></li>
           <li><a href="fantasy.html#waiver-wire-section">Waiver Watch</a></li>
+          <li><a href="fantasy.html#position-leaders">Position Leaders</a></li>
           <li><a href="fantasy.html#draft-board">Draft Board</a></li>
         </ul>
       </li>
@@ -64,13 +75,6 @@
       <a href="fantasy.html" class="col-cta fantasy">Open Fantasy dashboard &rarr;</a>
 
       <div class="front-block">
-        <div class="stat-sheet">
-          <div class="stat-sheet-title" id="perfect-lineup-title">2025 Perfect Lineup — Box Score</div>
-          <div id="perfect-lineup-rows"><div class="loading">Loading...</div></div>
-        </div>
-      </div>
-
-      <div class="front-block">
         <div class="front-block-title" id="value-gap-title">Draft Board — Biggest Value Gaps</div>
         <div class="table-scroll">
           <table class="tight-table" id="value-gap-table">
@@ -80,7 +84,15 @@
         </div>
       </div>
 
-      <p class="stat-line" id="stream-teaser" style="display: none;"></p>
+      <div class="front-block" id="stream-teaser" style="display: none;">
+        <div class="front-block-title">Defenses to Stream</div>
+        <div class="table-scroll">
+          <table class="tight-table" id="stream-teaser-table">
+            <thead><tr><th>Defense</th><th>Opp</th><th class="num">Opp. Total</th><th class="num">Start Score</th><th class="num">Rostered</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
 
       <div class="front-block" id="waiver-wire-teaser" style="display: none;">
         <div class="front-block-title">Waiver Wire Watch</div>
@@ -92,9 +104,11 @@
         </div>
       </div>
 
-      <div class="front-block" style="margin-bottom: 0.5rem;">
-        <div class="front-block-title">2025 Season Leaders</div>
-        <div class="mini-leader-grid" id="mini-leaders"></div>
+      <div class="front-block">
+        <div class="stat-sheet">
+          <div class="stat-sheet-title" id="perfect-lineup-title">2025 Perfect Lineup — Box Score</div>
+          <div id="perfect-lineup-rows"><div class="loading">Loading...</div></div>
+        </div>
       </div>
 
       <a href="fantasy.html" class="view-more">View full Fantasy dashboard — lineups, rankings, PPR/Standard toggle &rarr;</a>
@@ -110,6 +124,7 @@
       <a href="betting.html" class="col-cta betting">Open Game Picks dashboard &rarr;</a>
 
       <div id="game-list"></div>
+      <button type="button" class="toggle-btn games-more" id="game-list-more" hidden></button>
 
       <div class="front-block" id="wind-teaser" style="display: none;">
         <div class="front-block-title">Wind Watch</div>
@@ -141,11 +156,11 @@
       </div>
       <div>
         <div class="front-block-title">The Method</div>
-        <p>Every number here is explainable, not a black box. Fantasy rankings start from recency-weighted
-           2025 production, then adjust for the "boring" stuff that actually moves outcomes: O-line/D-line
-           continuity, head coach and coordinator continuity, and availability. The Dream Team isn't a
-           top-14 list — it's a real pick-by-pick snake-draft simulation built on Value Over Replacement,
-           the same math serious fantasy strategy runs on. The Game Picks side works the same way in reverse:
+        <p>Every number here is explainable, not a black box. During the season, the
+           Start Score projects each player's week from recent form, Vegas's team total, the opposing defense,
+           targets and carries, and whether he's expected to play. Before the draft, the Draft Board starts
+           from recency-weighted production and adjusts for line, coach and coordinator continuity, and the
+           Dream Team is a real pick-by-pick snake-draft simulation built on Value Over Replacement. The Game Picks side works the same way in reverse:
            offense-vs-defense efficiency, scoring margin and the QB situation, with rest, rivalries and weather
            as context, synthesized into a plain-English storyline for every game instead of a bare number.</p>
       </div>
@@ -287,16 +302,6 @@ async function loadFantasyColumn() {
       loadFantasyColumnPreseason(perfectTeam, draftBoard);
     }
 
-    // Position leader mini-columns stay on the 2025 retrospective regardless
-    // of pivot state -- a different, complementary dataset to whichever
-    // current/preseason content is above it, not a duplicate of it.
-    const pt = perfectTeam.ppr;
-    const positions = ['QB', 'RB', 'WR', 'TE', 'K', 'DST'];
-    document.getElementById('mini-leaders').innerHTML = positions.map(pos => {
-      const top10 = (pt.leaders_by_position[pos] || []).slice(0, 10);
-      const items = top10.map(p => `<li><span class="mlname">${p.name}</span><span class="mlpts">${fmt1(p.points)}</span></li>`).join('');
-      return `<div class="mini-leader-col"><div class="mini-leader-pos">${pos}</div><ol>${items}</ol></div>`;
-    }).join('');
   } catch (e) {
     document.getElementById('fantasy-col-sub').textContent = 'Fantasy data not available yet — run scripts/fantasy_scan.py.';
   }
@@ -351,8 +356,8 @@ async function loadFantasyColumnInSeason(seasonState) {
     fetch('data/fantasy/waiver_wire.json').then(r => r.json()).catch(() => null),
   ]);
 
-  document.getElementById('fantasy-col-title').textContent = week ? `Team of the Week — Week ${week}, ${season}` : `Fantasy — ${season} Season`;
-  document.getElementById('fantasy-col-sub').textContent = 'PPR scoring shown — Week’s picks factor in matchup + injury status';
+  document.getElementById('fantasy-col-title').textContent = `Fantasy — ${season} Season`;
+  document.getElementById('fantasy-col-sub').textContent = 'Start Score projects each player’s PPR points this week';
 
   document.getElementById('perfect-lineup-title').textContent = week ? `Week ${week} Best Lineup — Box Score` : 'Team of the Week';
   if (teamOfWeek) {
@@ -369,44 +374,35 @@ async function loadFantasyColumnInSeason(seasonState) {
     document.getElementById('perfect-lineup-rows').innerHTML = '<div class="empty-state">Team of the Week unlocks once this week’s games are final.</div>';
   }
 
+  // Quarterbacks and defenses lead: they're where the Start Score holds up best
+  // next to FantasyPros. The other positions are one click away.
   document.querySelector('#value-gap-table thead').innerHTML =
-    '<tr><th>Rank</th><th>Player</th><th>Pos</th><th>Team</th><th class="num">Start Score</th><th class="num">Matchup Edge</th></tr>';
-
+    '<tr><th>Rank</th><th>Player</th><th>Team</th><th>Opp</th><th class="num">Start Score</th><th class="num">Matchup</th></tr>';
   if (weeklyRankings && weeklyRankings.available) {
     const wr = weeklyRankings.ppr;
-    document.getElementById('value-gap-title').textContent = `Weekly Rankings — Week ${wr.week} Biggest Matchup Edges`;
-    // Same relevance-cutoff logic as the preseason value-gap table, and the
-    // same bye-week handling for free: players whose team has a bye this
-    // week are never in weekly_rankings.json to begin with (excluded at
-    // the source in compute_weekly_rankings), so they can't show up here.
-    const RELEVANCE_CUTOFF = 24;
-    let edges = [];
-    for (const pos of ['RB', 'WR', 'TE']) {
-      for (const p of (wr.rankings_by_position[pos] || [])) {
-        if (p.matchup_adj !== null && p.rank <= RELEVANCE_CUTOFF) edges.push(p);
-      }
-    }
-    edges.sort((a, b) => b.matchup_adj - a.matchup_adj);
-    edges = edges.slice(0, 16);
-    document.querySelector('#value-gap-table tbody').innerHTML = edges.map(p => {
-      const edgePill = p.matchup_adj > 0 ? `<span class="pill up">+${fmt1(p.matchup_adj)}</span>` : `<span class="pill down">${fmt1(p.matchup_adj)}</span>`;
-      return `<tr><td>${p.rank}</td><td>${p.name}</td><td>${p.position}</td><td>${p.team}</td><td class="num">${fmt1(p.start_score)}</td><td class="num">${edgePill}</td></tr>`;
-    }).join('') || '<tr><td colspan="6" class="empty-state">No data</td></tr>';
+    document.getElementById('fantasy-col-title').textContent = `Week ${wr.week} Fantasy — ${weeklyRankings.season}`;
+    document.getElementById('value-gap-title').textContent = 'Top Quarterbacks';
+    document.querySelector('#value-gap-table tbody').innerHTML = wr.rankings_by_position.QB.slice(0, 8).map(p => {
+      const m = p.matchup_adj;
+      const pill = !m ? '—' : m > 0 ? `<span class="pill up">+${fmt1(m)}</span>` : `<span class="pill down">${fmt1(m)}</span>`;
+      const status = p.injury_status ? ` <span class="pill pos">${p.injury_status}</span>` : '';
+      return `<tr><td>${p.rank}</td><td>${p.name}${status}</td><td>${p.team}</td><td>${p.opponent}</td><td class="num">${fmt1(p.start_score)}</td><td class="num">${pill}</td></tr>`;
+    }).join('');
   } else {
-    document.getElementById('value-gap-title').textContent = 'Weekly Rankings — Biggest Matchup Edges';
+    document.getElementById('value-gap-title').textContent = 'Weekly Rankings';
     document.querySelector('#value-gap-table tbody').innerHTML =
       `<tr><td colspan="6" class="empty-state">${(weeklyRankings && weeklyRankings.note) || 'Weekly rankings unlock once at least one 2026 game has been played.'}</td></tr>`;
   }
 
-  // Sneak peek only -- full position-tabbed listings live on the Fantasy
-  // dashboard. Cross-position, same RB/WR/TE focus as the value-gap table
-  // above it (the "sleeper story" positions, not QB/K/DST streaming).
   const stream = weeklyRankings && weeklyRankings.defense_streaming;
   if (stream && stream.picks.length) {
-    const p = stream.picks[0];
     document.getElementById('stream-teaser').style.display = '';
-    document.getElementById('stream-teaser').innerHTML = `<strong>Defense to stream:</strong> ${teamSpan(p.team)} vs. ${teamSpan(p.opponent)}${p.opponent_total ? `, with ${p.opponent} projected for ${Math.round(p.opponent_total)} points` : ''}.`;
+    document.querySelector('#stream-teaser-table tbody').innerHTML = stream.picks.map(p =>
+      `<tr><td>${teamSpan(p.team)}</td><td>${p.opponent}</td><td class="num">${p.opponent_total ? fmt1(p.opponent_total) : '—'}</td><td class="num">${fmt1(p.start_score)}</td><td class="num">${p.rostered_pct === null ? '—' : Math.round(p.rostered_pct) + '%'}</td></tr>`
+    ).join('');
   }
+  // Sneak peek only: RB, WR and TE pickups across positions. The full
+  // position-tabbed lists live on the Fantasy dashboard.
   if (waiverWire && waiverWire.available) {
     const ww = waiverWire.by_position.ppr;
     let candidates = [];
@@ -435,10 +431,10 @@ function gameRowHtml(g) {
   }
   const stubLabel = g.pick_status === 'no_lean' ? 'No lean' : 'Pick';
   const time = kickoff(g);
-  const isRivalry = g.div_game || (g.revenge_game && (g.revenge_game.home || g.revenge_game.away));
+  const isRivalry = g.div_game || (g.revenge_game && (g.revenge_game.home || g.revenge_game.away)) || g.former_coach;
   const tags = [];
   if (g.primetime) tags.push('<span class="mini-tag blue">Primetime</span>');
-  if (g.div_game) tags.push('<span class="mini-tag">Rivalry</span>');
+  if (g.div_game) tags.push('<span class="mini-tag">Division</span>');
   // Yellow only for what moves the margin; revenge left the margin in v2, but a locked v1 week still has it.
   const scoredRevenge = (g.margin_breakdown || []).some(r => r.kind === 'revenge');
   if (g.revenge_game && (g.revenge_game.home || g.revenge_game.away)) tags.push(`<span class="mini-tag${scoredRevenge ? ' flag' : ''}">Revenge</span>`);
@@ -478,7 +474,16 @@ async function loadBettingColumn() {
     if (gameBoard.games && gameBoard.games.length) {
       document.getElementById('betting-col-title').textContent = `Week ${gameBoard.week} Board — ${gameBoard.season}`;
       sub = `${gameBoard.games.length} games this week`;
-      document.getElementById('game-list').innerHTML = gameBoard.games.map(gameRowHtml).join('');
+      const list = document.getElementById('game-list');
+      list.innerHTML = gameBoard.games.map(gameRowHtml).join('');
+      // On a phone the games come first, so only the next few show until asked.
+      if (gameBoard.games.length > 5) {
+        list.classList.add('short');
+        const more = document.getElementById('game-list-more');
+        more.hidden = false;
+        more.textContent = `Show all ${gameBoard.games.length} games`;
+        more.addEventListener('click', () => { list.classList.remove('short'); more.hidden = true; });
+      }
     } else {
       document.getElementById('game-list').innerHTML = `<p class="empty-state">${gameBoard.note || 'No upcoming games in the current schedule window.'}</p>`;
     }
