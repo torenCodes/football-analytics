@@ -1,36 +1,91 @@
 {
  "meta": {
-  "generated_at": "2026-12-22T03:29:01.023304+00:00"
+  "generated_at": "2026-12-22T07:00:25.151445+00:00"
  },
  "season": 2026,
- "week": 15,
+ "week": 16,
  "first_week": 9,
  "live": true,
  "rule_mph": 10,
  "spots": [
   {
-   "game_id": "2026_15_NE_KC",
-   "week": 15,
-   "gameday": "2026-12-21",
+   "game_id": "2026_16_HOU_PHI",
+   "week": 16,
+   "gameday": "2026-12-24",
    "gametime": "20:15",
-   "weekday": "Monday",
-   "kickoff_utc": "2026-12-22T01:15:00+00:00",
-   "away_team": "NE",
-   "home_team": "KC",
-   "forecast_mph": 19.4,
-   "gust_mph": 43.2,
+   "weekday": "Thursday",
+   "kickoff_utc": "2026-12-25T01:15:00+00:00",
+   "away_team": "HOU",
+   "home_team": "PHI",
+   "forecast_mph": 11.1,
+   "gust_mph": 27.3,
    "total": 36.5,
    "spot": true,
-   "locked_at": "2026-12-21T22:12:09.282034+00:00"
+   "locked_at": "2026-12-22T07:00:25.151445+00:00"
+  },
+  {
+   "game_id": "2026_16_GB_CHI",
+   "week": 16,
+   "gameday": "2026-12-25",
+   "gametime": "13:00",
+   "weekday": "Friday",
+   "kickoff_utc": "2026-12-25T18:00:00+00:00",
+   "away_team": "GB",
+   "home_team": "CHI",
+   "forecast_mph": 13.4,
+   "gust_mph": 32.4,
+   "total": 49.5,
+   "spot": true,
+   "locked_at": "2026-12-22T07:00:25.151445+00:00"
+  },
+  {
+   "game_id": "2026_16_LAC_MIA",
+   "week": 16,
+   "gameday": "2026-12-27",
+   "gametime": "13:00",
+   "weekday": "Sunday",
+   "kickoff_utc": "2026-12-27T18:00:00+00:00",
+   "away_team": "LAC",
+   "home_team": "MIA",
+   "forecast_mph": 13.6,
+   "gust_mph": 14.5,
+   "total": 41.5,
+   "spot": true,
+   "locked_at": "2026-12-22T07:00:25.151445+00:00"
+  },
+  {
+   "game_id": "2026_16_CAR_PIT",
+   "week": 16,
+   "gameday": "2026-12-27",
+   "gametime": "13:00",
+   "weekday": "Sunday",
+   "kickoff_utc": "2026-12-27T18:00:00+00:00",
+   "away_team": "CAR",
+   "home_team": "PIT",
+   "forecast_mph": 10.2,
+   "gust_mph": 20.8,
+   "total": 42.5,
+   "spot": true,
+   "locked_at": "2026-12-22T07:00:25.151445+00:00"
   }
  ],
- "outdoor_games": 10,
+ "outdoor_games": 9,
  "record": {
   "under": 12,
-  "over": 4,
+  "over": 5,
   "push": 0
  },
  "past": [
+  {
+   "game_id": "2026_15_NE_KC",
+   "week": 15,
+   "away_team": "NE",
+   "home_team": "KC",
+   "forecast_mph": 19.4,
+   "total": 36.5,
+   "final": 43,
+   "result": "over"
+  },
   {
    "game_id": "2026_14_HOU_WAS",
    "week": 14,
