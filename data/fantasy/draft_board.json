@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T03:12:49.424605+00:00"
+    "generated_at": "2026-12-22T06:37:12.781108+00:00"
   },
   "ppr": {
     "season_baseline": 2025,
@@ -2646,8 +2646,8 @@
           "coordinator_role": "OC",
           "edge_score": 13.58,
           "market_rank": 20.33,
-          "model_rank": 21,
-          "market_gap": -0.7,
+          "model_rank": 22,
+          "market_gap": -1.7,
           "explain": "O-line continuity is elite (80%), a real tailwind here. New OC (Frank Reich) means a new scheme to learn too.",
           "our_rank": 20
         },
@@ -2690,7 +2690,7 @@
           "coordinator_role": "OC",
           "edge_score": 13.52,
           "market_rank": null,
-          "model_rank": 22,
+          "model_rank": 21,
           "market_gap": null,
           "explain": "Playing under a new head coach this season adds scheme uncertainty. New OC (Brian Daboll) means a new scheme to learn too.",
           "our_rank": 22
@@ -4078,9 +4078,9 @@
           "coordinator_role": "OC",
           "edge_score": 6.21,
           "market_rank": 28.33,
-          "model_rank": 46,
-          "market_gap": -17.7,
-          "explain": "O-line continuity is shaky (40%), a drag on the Edge Score this early. Same OC (Brad Idzik) returning, so scheme continuity holds. The market ranks Tommy Tremble 18 spots higher than we do \u2014 our model is more cautious here.",
+          "model_rank": 47,
+          "market_gap": -18.7,
+          "explain": "O-line continuity is shaky (40%), a drag on the Edge Score this early. Same OC (Brad Idzik) returning, so scheme continuity holds. The market ranks Tommy Tremble 19 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 35
         },
         {
@@ -4304,6 +4304,28 @@
           "our_rank": 45
         },
         {
+          "player_id": "00-0039144",
+          "name": "Luke Musgrave",
+          "position": "TE",
+          "team": "GB",
+          "baseline_ppg": 4.07,
+          "season_ppg": 3.78,
+          "last6_ppg": 4.35,
+          "games_played_2025": 13,
+          "line_continuity_pct": 0.6,
+          "line_continuity_type": "oline",
+          "same_head_coach": true,
+          "same_coordinator": true,
+          "coordinator_name": "Adam Stenavich",
+          "coordinator_role": "OC",
+          "edge_score": 4.47,
+          "market_rank": null,
+          "model_rank": 46,
+          "market_gap": null,
+          "explain": "Same OC (Adam Stenavich) returning, so scheme continuity holds.",
+          "our_rank": 46
+        },
+        {
           "player_id": "00-0039847",
           "name": "Theo Johnson",
           "position": "TE",
@@ -4323,28 +4345,6 @@
           "model_rank": 29,
           "market_gap": 24.0,
           "explain": "O-line continuity is elite (80%), a real tailwind here. Playing under a new head coach this season adds scheme uncertainty. New OC (Matt Nagy) means a new scheme to learn too. We have Theo Johnson 24 spots higher than market consensus \u2014 a value the market hasn't priced in yet.",
-          "our_rank": 46
-        },
-        {
-          "player_id": "00-0039144",
-          "name": "Luke Musgrave",
-          "position": "TE",
-          "team": "GB",
-          "baseline_ppg": 4.07,
-          "season_ppg": 3.78,
-          "last6_ppg": 4.35,
-          "games_played_2025": 13,
-          "line_continuity_pct": 0.6,
-          "line_continuity_type": "oline",
-          "same_head_coach": true,
-          "same_coordinator": true,
-          "coordinator_name": "Adam Stenavich",
-          "coordinator_role": "OC",
-          "edge_score": 4.47,
-          "market_rank": null,
-          "model_rank": 47,
-          "market_gap": null,
-          "explain": "Same OC (Adam Stenavich) returning, so scheme continuity holds.",
           "our_rank": 47
         },
         {
@@ -8582,9 +8582,9 @@
           "coordinator_role": "OC",
           "edge_score": 9.6,
           "market_rank": 6.67,
-          "model_rank": 47,
-          "market_gap": -40.3,
-          "explain": "Same OC (Wes Phillips) returning, so scheme continuity holds. The market ranks Justin Jefferson 40 spots higher than we do \u2014 our model is more cautious here.",
+          "model_rank": 48,
+          "market_gap": -41.3,
+          "explain": "Same OC (Wes Phillips) returning, so scheme continuity holds. The market ranks Justin Jefferson 41 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 17
         },
         {
@@ -8846,9 +8846,9 @@
           "coordinator_role": "OC",
           "edge_score": 7.39,
           "market_rank": 21.0,
-          "model_rank": 48,
-          "market_gap": -27.0,
-          "explain": "New OC (Sean Mannion) means a new scheme to learn too. The market ranks DeVonta Smith 27 spots higher than we do \u2014 our model is more cautious here.",
+          "model_rank": 47,
+          "market_gap": -26.0,
+          "explain": "New OC (Sean Mannion) means a new scheme to learn too. The market ranks DeVonta Smith 26 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 29
         },
         {
@@ -9088,9 +9088,9 @@
           "coordinator_role": "OC",
           "edge_score": 6.66,
           "market_rank": 24.0,
-          "model_rank": 66,
-          "market_gap": -42.0,
-          "explain": "New OC (Eric Bieniemy) means a new scheme to learn too. The market ranks Josh Downs 42 spots higher than we do \u2014 our model is more cautious here.",
+          "model_rank": 67,
+          "market_gap": -43.0,
+          "explain": "New OC (Eric Bieniemy) means a new scheme to learn too. The market ranks Josh Downs 43 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 40
         },
         {
@@ -10344,9 +10344,9 @@
           "coordinator_role": "OC",
           "edge_score": 2.31,
           "market_rank": 52.0,
-          "model_rank": 25,
-          "market_gap": 27.0,
-          "explain": "New OC (Sean Mannion) means a new scheme to learn too. We have Zach Ertz 27 spots higher than market consensus \u2014 a value the market hasn't priced in yet.",
+          "model_rank": 24,
+          "market_gap": 28.0,
+          "explain": "New OC (Sean Mannion) means a new scheme to learn too. We have Zach Ertz 28 spots higher than market consensus \u2014 a value the market hasn't priced in yet.",
           "our_rank": 47
         },
         {
@@ -10394,25 +10394,25 @@
           "our_rank": 49
         },
         {
-          "player_id": "00-0035689",
-          "name": "Dawson Knox",
+          "player_id": "00-0039530",
+          "name": "Brevyn Spann-Ford",
           "position": "TE",
-          "team": "BUF",
-          "baseline_ppg": 5.63,
-          "season_ppg": 4.23,
-          "last6_ppg": 7.03,
+          "team": "DAL",
+          "baseline_ppg": 1.04,
+          "season_ppg": 0.94,
+          "last6_ppg": 1.13,
           "games_played_2025": 16,
-          "line_continuity_pct": 0.8,
+          "line_continuity_pct": 1.0,
           "line_continuity_type": "oline",
-          "same_head_coach": false,
-          "same_coordinator": false,
-          "coordinator_name": "Pete Carmichael Jr.",
+          "same_head_coach": true,
+          "same_coordinator": true,
+          "coordinator_name": "Klayton Adams",
           "coordinator_role": "OC",
           "edge_score": 2.21,
-          "market_rank": 55.0,
-          "model_rank": 24,
-          "market_gap": 31.0,
-          "explain": "O-line continuity is elite (80%), a real tailwind here. Playing under a new head coach this season adds scheme uncertainty. New OC (Pete Carmichael Jr.) means a new scheme to learn too. We have Dawson Knox 31 spots higher than market consensus \u2014 a value the market hasn't priced in yet.",
+          "market_rank": 44.0,
+          "model_rank": 57,
+          "market_gap": -13.0,
+          "explain": "O-line continuity is elite (100%), a real tailwind here. Same OC (Klayton Adams) returning, so scheme continuity holds. The market ranks Brevyn Spann-Ford 13 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 50
         }
       ],
