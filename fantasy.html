@@ -667,8 +667,8 @@ function selectAccountabilityPos(pos) {
 
 function injuryPill(status) {
   if (!status) return '—';
-  // Questionable players usually play; everyone else here isn't expected to.
-  const cls = status === 'Questionable' ? 'pos' : 'down';
+  // Questionable players usually play, and an Uncertain QB might; everyone else here isn't expected to.
+  const cls = status === 'Questionable' || status === 'Uncertain' ? 'pos' : 'down';
   return `<span class="pill ${cls}">${status}</span>`;
 }
 

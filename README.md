@@ -61,6 +61,8 @@ It stays a context tag on the cards until more seasons say otherwise.
 
 **Two more bugs the review turned up.** Every Friday scan rewrote that week's frozen file from a board that only lists unplayed games, which silently dropped the Thursday game: six games, Weeks 3 through 8, were never graded. `scripts/restore_thursday_games.py` put them back from their pre-kickoff commits (the record moved from 57–51 to 61–53), and games now lock one at a time. And Weekly Rankings kept ranking players on reserve lists, who drop off the injury report: Jalen Hurts was QB15 and Davante Adams WR10 with no flag.
 
+**The same bug, on the other side.** In December the Weekly Rankings archive turned out to have the unplayed-games problem too: each team's frozen rows disappeared once its game was final, and Weeks 13 and 15 were being graded on two teams. `scripts/restore_weekly_rankings.py` put the rows back from pre-kickoff commits. The report card got less flattering at running back and receiver (69.3% to 66.5% and 65.8%, head-to-head) and better at tight end (57.6% to 60.1%). The same review found the schedule data naming the wrong past starter in 14 of 448 team-games, which ran one QB penalty a game too long and flipped a pick, and the Waiver Wire counting only part of a traded player's season.
+
 **Fantasy, against the experts.** `scripts/fantasy_lab.py` grades our rankings against seven years of FantasyPros history. Consensus beat a stats-only draft board in 29 of 30 position-seasons from 2021 to 2025, so the 2027 board leans 75% on consensus. (A 2026-only look suggested we beat consensus at kickers and defenses. Five more seasons said that was noise.) For weekly rankings, counting a player who sat out as zero points, the biggest gain by far is knowing who's playing (+0.18 rank correlation), then Vegas team totals (+0.09). Matchups and usage add about 0.01 each, and facing a former team or a receiver's QB being out add nothing. The Start Score is now fitted on those inputs instead of hand-set: 0.43 overall against the old score's 0.22 and FantasyPros' 0.46.
 
 **Looking for an edge.** A dozen richer team ratings built from full play-by-play (turnovers removed, garbage time removed, success rate, special teams) all landed within noise of v2, and a team's past misses don't predict its next one, so the rating sits on a plateau. The search moved to spots the rating doesn't touch:
@@ -101,7 +103,7 @@ Every signal is a named input with a weight fitted on past seasons or checked ou
 | O-line / D-line continuity | Fantasy (scored); shown as a factor tag in Game Picks, not scored there | 1.5 × (continuity% − 60%) | Returning starters (last season's regulars or its final starters) vs. a rebuilt unit, centered on a 60% baseline. Backtested for Game Picks and left out: no measurable gain |
 | Head coach / coordinator continuity | Fantasy | +0.2 / −0.5 pts | Scheme continuity vs. a new system to learn |
 
-The QB-out adjustment is in points on top of the fitted rating. The published backtest doesn't include it, because the injury report as it stood before kickoff isn't kept historically; `factor_lab.py` estimates it from who actually started. Live, the week's starter comes from the schedule's named starters first, then the depth chart, which named the wrong QB1 in 31 of 358 games in 2026.
+The QB-out adjustment is in points on top of the fitted rating. The published backtest doesn't include it, because the injury report as it stood before kickoff isn't kept historically; `factor_lab.py` estimates it from who actually started. Live, both scans take the week's starter from the schedule first, then the depth chart: through Week 15 of 2026 the schedule had the right QB in 434 of 448 team-games, the depth chart in 417. When they disagree, or FantasyPros ranks a different QB higher, the site marks the starter uncertain. For past games, a listed starter who never touched the ball is replaced by the QB who took the snaps.
 
 ---
 
@@ -155,7 +157,7 @@ GitHub Actions (2 scheduled workflows, 6 runs/week: Tue ~1/4/6am
 │   ├── edge_lab.py                      # richer ratings, market rules, moneylines, what lasts (local-only)
 │   ├── wind_watch.py, team_profile.py  # Wind Watch spots and "is this team for real?" (in CI)
 │   ├── backtest_line_continuity.py # tests whether O-line continuity improves the picks (local-only; it doesn't, yet)
-│   ├── restore_thursday_games.py, backfill_weekly_rankings.py  # one-time repairs from git history
+│   ├── restore_thursday_games.py, backfill_weekly_rankings.py, restore_weekly_rankings.py  # one-time repairs from git history
 │   ├── fantasy_scan.py             # Draft Board, Dream Team, Weekly Rankings, Waiver Wire, weekly report card
 │   ├── requirements.txt             # exact-pinned deps -- CI has no lockfile, so floors aren't safe
 │   └── reference/                    # hand-maintained data (coordinator continuity, stadium geocoords)

@@ -28,10 +28,13 @@ from shared import (
     build_coach_continuity,
     build_current_team_lookup,
     build_oline_continuity,
+    fantasypros_top_qbs,
     json_safe,
+    live_qb_starters,
     load_cache,
     ordinal,
-    starting_qb_by_team,
+    qb_conflict_text,
+    qb_source_conflicts,
 )
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -539,7 +542,7 @@ def build_waiver_wire_explain(row):
     return f"Likely available on waivers in most leagues — {expectation}, and they're averaging {row['ppg']:.1f} ppg over {row['games']} {game_word} since."
 
 
-def compute_waiver_wire(stats, schedules):
+def compute_waiver_wire(stats, schedules, current_team):
     """Likely-undrafted players (probably sitting on waivers in most
     leagues) who are outperforming that expectation -- the inverse of
     compute_draft_board_accountability's "steals" list, which explicitly
@@ -547,7 +550,8 @@ def compute_waiver_wire(stats, schedules):
     continue`) since it's grading rank accuracy, not surfacing waiver
     adds. This is the mirror image: it only wants exactly the players
     that filter throws away, plus anyone ranked deeper than a realistic
-    draftable cutoff (WAIVER_DRAFTABLE_DEPTH)."""
+    draftable cutoff (WAIVER_DRAFTABLE_DEPTH). A traded player's games count
+    together, under the team he's on now."""
     board_path = os.path.join(ARCHIVE_DIR, f"{UPCOMING_SEASON}-preseason-draft-board.json")
     if not os.path.exists(board_path):
         return {"available": False, "note": "Waiver wire tracking unlocks once the 2026 preseason Draft Board has been frozen at Week 1 kickoff."}
@@ -557,7 +561,8 @@ def compute_waiver_wire(stats, schedules):
     reg = stats.filter((pl.col("season") == UPCOMING_SEASON) & (pl.col("season_type") == "REG") & pl.col("position").is_in(ROSTER_POS))
     if reg.is_empty():
         return {"available": False, "note": "Waiver wire tracking unlocks once 2026 games have been played."}
-    agg = reg.group_by(["player_id", "player_display_name", "position", "team"]).agg(
+    agg = reg.sort("week").group_by(["player_id", "player_display_name", "position"]).agg(
+        pl.col("team").last(),
         pl.col("fpts_ppr").sum().alias("total_ppr"),
         pl.col("fpts_standard").sum().alias("total_standard"),
         pl.col("week").n_unique().alias("games"),
@@ -587,7 +592,7 @@ def compute_waiver_wire(stats, schedules):
                     {
                         "player_id": r["player_id"],
                         "name": r["player_display_name"],
-                        "team": r["team"],
+                        "team": current_team.get(r["player_id"], r["team"]),
                         "preseason_rank": preseason_rank,
                         "games": r["games"],
                         "ppg": round(r["ppg"], 1),
@@ -1005,10 +1010,11 @@ def _defense_vs_position(stats, season):
     return by_team_pos, league_avg
 
 
-def build_weekly_ranking_explain(row):
+def build_weekly_ranking_explain(row, conflict=None):
     """Short prose readout of why this player's Start Score landed where it
     did -- same explainable spirit as build_draft_board_explain and
-    betting_scan.py's build_storyline, surfaced as this row's tooltip."""
+    betting_scan.py's build_storyline, surfaced as this row's tooltip.
+    conflict: his team's entry from qb_source_conflicts, if its starter is unclear."""
     sentences = [f"Averaging {row['recent_ppg']:.1f} ppg over {row['games_this_season']} game(s) this season."]
     if row["implied_points"] is not None:
         sentences.append(f"Vegas has {row['team']} at about {row['implied_points']:.0f} points against {row['opponent']}.")
@@ -1021,7 +1027,9 @@ def build_weekly_ranking_explain(row):
     if status == "Reserve":
         sentences.append("On a reserve list, so not expected to play.")
     elif status == "Backup":
-        sentences.append(f"Not the starter on {row['team']}'s depth chart.")
+        sentences.append(f"Not {row['team']}'s expected starter this week.")
+    elif status == "Uncertain":
+        sentences.append(f"{qb_conflict_text(row['team'], conflict)} Ranked as if {conflict['starter']} starts.")
     elif status:
         sentences.append(f"Listed {status} on the official injury report.")
     return " ".join(sentences)
@@ -1032,7 +1040,7 @@ def load_start_score_weights():
         return json.load(f)
 
 
-def compute_weekly_rankings(stats, usage, schedules, injuries, current_team, rosters, depth_charts, market_weekly=None):
+def compute_weekly_rankings(stats, usage, schedules, injuries, current_team, rosters, depth_charts, market_weekly=None, fantasypros_qbs=None):
     """Forward-looking start/sit rankings for the upcoming week -- the
     in-season successor to the Draft Board. The Start Score is a projection of
     the week's fantasy points: recent form (with a couple of games' worth of
@@ -1119,7 +1127,9 @@ def compute_weekly_rankings(stats, usage, schedules, injuries, current_team, ros
     snap = rosters.filter((pl.col("season") == UPCOMING_SEASON) & pl.col("gsis_id").is_not_null())
     latest = snap.group_by("gsis_id").agg(pl.col("week").max().alias("week"))
     on_reserve = set(snap.join(latest, on=["gsis_id", "week"], how="inner").filter(pl.col("status") == "RES")["gsis_id"].to_list())
-    starters = starting_qb_by_team(depth_charts, UPCOMING_SEASON)
+    # The same starters Game Picks expects, so the two pages can't name different QBs.
+    starters = live_qb_starters(schedules, depth_charts, UPCOMING_SEASON, next_week)
+    qb_conflicts = qb_source_conflicts(schedules, depth_charts, UPCOMING_SEASON, next_week, fantasypros_qbs)
 
     weights = load_start_score_weights()
     prior_games = weights["prior_games"]
@@ -1198,7 +1208,11 @@ def compute_weekly_rankings(stats, usage, schedules, injuries, current_team, ros
                 "market_rank": (market_weekly or {}).get(pid, {}).get("rank"),
                 "rostered_pct": (market_weekly or {}).get(pid, {}).get("rostered"),
             }
-            row["explain"] = build_weekly_ranking_explain(row)
+            # A label only, set after the score: the sources disagree on who starts.
+            conflict = qb_conflicts.get(team) if position == "QB" else None
+            if conflict and pid in (conflict["starter_id"], conflict["other_id"]) and status in (None, "Backup"):
+                row["injury_status"] = "Uncertain"
+            row["explain"] = build_weekly_ranking_explain(row, conflict)
             rows.append(row)
         return rows
 
@@ -1218,7 +1232,8 @@ def compute_weekly_rankings(stats, usage, schedules, injuries, current_team, ros
             )
             for i, x in enumerate(pos_rows, start=1):
                 x["rank"] = i
-            by_pos[pos] = pos_rows[:50]
+            # A QB who might start stays on the page however low the backup score puts him.
+            by_pos[pos] = pos_rows[:50] + [x for x in pos_rows[50:] if x["injury_status"] == "Uncertain"]
             all_by_pos[pos] = pos_rows
         board[fmt] = {"week": next_week, "rankings_by_position": by_pos}
         frozen[fmt] = all_by_pos
@@ -1226,7 +1241,9 @@ def compute_weekly_rankings(stats, usage, schedules, injuries, current_team, ros
     return {
         "available": True, "season": UPCOMING_SEASON, **board,
         "defense_streaming": defense_streaming(frozen["ppr"]["DST"], implied_by_team, next_week),
-        "_all_rows": frozen, "_week_games": week_games,
+        "_all_rows": frozen,
+        # Every game of the week, played or not: the archive has to know Thursday's teams have started.
+        "_week_games": schedules.filter((pl.col("season") == UPCOMING_SEASON) & (pl.col("game_type") == "REG") & (pl.col("week") == next_week)),
         "_explorer": {"season": UPCOMING_SEASON, "week": next_week, "weights": weights["ppr"], "players": explorer},
     }
 
@@ -1268,14 +1285,19 @@ def weekly_archive_path(season, week):
 def merge_frozen_rows(old_rows, new_rows, started_teams):
     """A player's row stays open until his team's kickoff date, then never
     changes: rows for teams that have started come from what was frozen, the
-    rest from the newest rankings."""
+    rest from the newest rankings. One row per player: someone who changes teams
+    after his old one played keeps the frozen row."""
     kept = [x for x in old_rows if x["team"] in started_teams]
-    return kept + [{k: x.get(k) for k in WEEKLY_ARCHIVE_FIELDS} for x in new_rows if x["team"] not in started_teams]
+    frozen = {x["player_id"] for x in kept}
+    return kept + [{k: x.get(k) for k in WEEKLY_ARCHIVE_FIELDS} for x in new_rows if x["team"] not in started_teams and x["player_id"] not in frozen]
 
 
 def archive_weekly_rankings(weekly_rankings):
     """Freeze the week's rankings, team by team, so the report card grades what
-    was actually published. Same calendar-day rule as betting_scan's archive."""
+    was actually published. Same calendar-day rule as betting_scan's archive.
+    _week_games has to include the games already played: when it listed only
+    unplayed ones, a team's frozen rows were dropped as soon as its game was
+    final (Weeks 9-15, put back by restore_weekly_rankings.py)."""
     if not weekly_rankings.get("available"):
         return
     week = weekly_rankings["ppr"]["week"]
@@ -1517,10 +1539,17 @@ def main():
     except Exception as e:
         print(f"  WARNING: weekly consensus unavailable ({e}), continuing without it")
         market_weekly = {}
+    try:
+        week = schedules.filter((pl.col("season") == UPCOMING_SEASON) & (pl.col("game_type") == "REG") & pl.col("home_score").is_null())["week"].min()
+        fantasypros_qbs = fantasypros_top_qbs(schedules, UPCOMING_SEASON, week)
+        print(f"  {len(fantasypros_qbs)} teams' QBs ranked for week {week}")
+    except Exception as e:
+        print(f"  WARNING: FantasyPros QB ranks unavailable ({e}), checking starters without them")
+        fantasypros_qbs = {}
 
     print("Computing weekly start/sit rankings...")
     usage = raw_stats.select(["player_id", "season", "week", "season_type", "targets", "carries"])
-    weekly_rankings = compute_weekly_rankings(stats, usage, schedules, injuries, current_team, rosters, depth_charts, market_weekly)
+    weekly_rankings = compute_weekly_rankings(stats, usage, schedules, injuries, current_team, rosters, depth_charts, market_weekly, fantasypros_qbs)
     print(f"  available={weekly_rankings['available']}")
 
     print("Freezing this week's rankings and grading finished weeks...")
@@ -1531,7 +1560,7 @@ def main():
     weekly_rankings = {k: v for k, v in weekly_rankings.items() if not k.startswith("_")}
 
     print("Computing waiver wire watch (likely-undrafted players outperforming expectations)...")
-    waiver_wire = compute_waiver_wire(stats, schedules)
+    waiver_wire = compute_waiver_wire(stats, schedules, current_team)
     print(f"  available={waiver_wire['available']}")
 
     meta = {"generated_at": datetime.now(timezone.utc).isoformat()}

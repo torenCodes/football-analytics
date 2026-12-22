@@ -198,6 +198,134 @@ def starting_qb_by_team(depth_charts, season):
     return dict(zip(current["team"].to_list(), current["gsis_id"].to_list()))
 
 
+def with_actual_starters(schedules, player_stats, season):
+    """The schedule with `season`'s played games corrected to the QB who really
+    started. nflverse's starter columns name the wrong man in 14 of 448
+    team-games through 2026 Week 15 (NE's Maye in Week 12, which DeVito
+    started). The named QB stands unless he never threw, ran or took a sack; then
+    it's whoever had the most dropbacks. That matches the first QB to throw
+    in all 448."""
+    qbs = player_stats.filter((pl.col("season") == season) & (pl.col("season_type") == "REG") & (pl.col("position") == "QB"))
+    played, leader = set(), {}
+    for r in qbs.iter_rows(named=True):
+        dropbacks = (r["attempts"] or 0) + (r["sacks_suffered"] or 0)
+        if dropbacks + (r["carries"] or 0) > 0:
+            played.add((r["week"], r["team"], r["player_id"]))
+        if dropbacks > leader.get((r["week"], r["team"]), (0,))[0]:
+            leader[(r["week"], r["team"])] = (dropbacks, r["player_id"], r["player_display_name"])
+
+    fixes = []
+    for r in schedules.filter((pl.col("season") == season) & (pl.col("game_type") == "REG") & pl.col("result").is_not_null()).iter_rows(named=True):
+        for side in ("home", "away"):
+            team = r[f"{side}_team"]
+            top = leader.get((r["week"], team))
+            if top and (r["week"], team, r[f"{side}_qb_id"]) not in played:
+                fixes.append({"game_id": r["game_id"], "side": side, "qb_id": top[1], "qb_name": top[2]})
+    for side in ("home", "away"):
+        rows = [f for f in fixes if f["side"] == side]
+        ids, names = {f["game_id"]: f["qb_id"] for f in rows}, {f["game_id"]: f["qb_name"] for f in rows}
+        if rows:
+            schedules = schedules.with_columns(
+                pl.coalesce(pl.col("game_id").replace_strict(ids, default=None, return_dtype=pl.String), pl.col(f"{side}_qb_id")).alias(f"{side}_qb_id"),
+                pl.coalesce(pl.col("game_id").replace_strict(names, default=None, return_dtype=pl.String), pl.col(f"{side}_qb_name")).alias(f"{side}_qb_name"),
+            )
+    return schedules
+
+
+def live_qb_starters(schedules, depth_charts, season, week):
+    """Each team's expected QB for an upcoming week: the starter the schedule
+    names for that week, else the depth chart's QB1, else whoever started most
+    recently. Checked against who took the first snap in 2026 Weeks 1-15 (448
+    team-games), the schedule was right 434 times and the QB1 listed the day
+    before kickoff 417, mostly missing on an injured starter still listed (LAC's
+    Herbert in Week 12). The schedule misses too: it still names NE's Maye for
+    Week 12, which DeVito started and the depth chart had right. nflverse may
+    correct some names after a game, so 434 could flatter it. Both scans use
+    this, so the two halves of the site name the same QB. Where the sources
+    disagree, see qb_source_conflicts."""
+    played = schedules.filter(
+        (pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") < week) & pl.col("result").is_not_null()
+    ).sort("week")
+    starters = {}
+    for r in played.iter_rows(named=True):
+        for side in ("home", "away"):
+            if r[f"{side}_qb_id"]:
+                starters[r[f"{side}_team"]] = r[f"{side}_qb_id"]
+    starters.update({t: qb for t, qb in starting_qb_by_team(depth_charts, season).items() if qb})
+    named = schedules.filter((pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") == week))
+    for r in named.iter_rows(named=True):
+        for side in ("home", "away"):
+            if r[f"{side}_qb_id"]:
+                starters[r[f"{side}_team"]] = r[f"{side}_qb_id"]
+    return starters
+
+
+FANTASYPROS_TEAMS = {"JAC": "JAX", "LAR": "LA"}  # its codes that differ from nflverse's
+
+
+def fantasypros_top_qbs(schedules, season, week):
+    """FantasyPros' highest-ranked QB on each team this week: {team: (gsis_id, name)}.
+    The feed keeps last week's rankings until the new ones are out (usually
+    Wednesday), so a row counts only if its opponent is this week's."""
+    import nflreadpy as nfl
+
+    code = lambda t: FANTASYPROS_TEAMS.get(t, t)
+    opponent = {}
+    for r in schedules.filter((pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") == week)).iter_rows(named=True):
+        opponent[r["home_team"]], opponent[r["away_team"]] = r["away_team"], r["home_team"]
+    ids = nfl.load_ff_playerids().select(["fantasypros_id", "gsis_id"]).drop_nulls()
+    by_fp = dict(zip(ids["fantasypros_id"].to_list(), ids["gsis_id"].to_list()))
+    top = {}
+    for r in nfl.load_ff_rankings(type="week").filter(pl.col("page_pos") == "QB").sort("ecr").iter_rows(named=True):
+        team = code(r["team"])
+        if team not in top and opponent.get(team) and opponent[team] == code(r["player_opponent_id"]):
+            top[team] = (by_fp.get(r["fantasypros_id"]), r["player_name"])
+    return {t: qb for t, qb in top.items() if qb[0]}
+
+
+def qb_source_conflicts(schedules, depth_charts, season, week, fantasypros=None):
+    """Teams whose starter this week depends on which source you ask:
+    {team: {"starter", "starter_id", "other", "other_id", "source"}}. The starter
+    is live_qb_starters' answer; the other is the QB the depth chart lists or,
+    if that agrees, the one FantasyPros ranks highest (fantasypros:
+    fantasypros_top_qbs). In 2026 Weeks 1-15 the schedule was right in 25 of
+    its 35 disagreements with the depth chart, and in 2 of the 6 where only
+    FantasyPros differed; where schedule and depth chart agreed they were right
+    in 409 of 413. Display only: it moves neither the margin nor the Start Score."""
+    starters = live_qb_starters(schedules, depth_charts, season, week)
+    listed = starting_qb_by_team(depth_charts, season)
+    qbs = depth_charts.filter((pl.col("pos_abb") == "QB") & pl.col("gsis_id").is_not_null()).sort("dt")
+    names = dict(zip(qbs["gsis_id"].to_list(), qbs["player_name"].to_list()))
+    conflicts = {}
+    for r in schedules.filter((pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") == week)).iter_rows(named=True):
+        for side in ("home", "away"):
+            team = r[f"{side}_team"]
+            if r[f"{side}_qb_id"]:
+                names[r[f"{side}_qb_id"]] = r[f"{side}_qb_name"]
+            starter = starters.get(team)
+            if not starter:
+                continue
+            other, source = listed.get(team), "depth chart"
+            if not other or other == starter:
+                (other, name), source = (fantasypros or {}).get(team, (None, None)), "FantasyPros"
+                if not other or other == starter:
+                    continue
+                names.setdefault(other, name)
+            conflicts[team] = {
+                "starter": names.get(starter, "the listed starter"), "starter_id": starter,
+                "other": names.get(other, "someone else"), "other_id": other, "source": source,
+            }
+    return conflicts
+
+
+def qb_conflict_text(team, conflict):
+    """The one sentence both scans use for an uncertain starter."""
+    c = conflict
+    if c["source"] == "depth chart":
+        return f"{team}'s starting QB is uncertain: the schedule names {c['starter']}, the depth chart {c['other']}."
+    return f"{team}'s starting QB is uncertain: {c['starter']} is listed to start, but FantasyPros ranks {c['other']} higher."
+
+
 def build_qb_injury_flags(depth_charts, injuries, season, week, rosters=None):
     """Flags a team's starting QB as a real game-time question when the
     NFL's own official weekly injury report lists them Out or Doubtful --

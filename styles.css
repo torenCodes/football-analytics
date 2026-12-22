@@ -467,6 +467,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 12px); }
 .tr-versions-note { padding: var(--space-2) var(--space-3) var(--space-3); margin: 0; }
 .tr-versions th.left { text-align: left; }
 .tr-versions .w-record { width: 9.5rem; }
+.tr-baseline { color: var(--text-3); font-family: var(--font-sans); font-size: 13px; font-weight: 400; }
 @media (max-width: 560px) {
   .tr-versions table.data-table { min-width: 0; }
   .tr-versions .w-record { width: 6.5rem; }

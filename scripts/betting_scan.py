@@ -49,10 +49,14 @@ from shared import (
     build_former_coach_matchups,
     build_oline_continuity,
     build_qb_injury_flags,
+    fantasypros_top_qbs,
     json_safe,
+    live_qb_starters,
     load_cache,
     REF_DIR,
-    starting_qb_by_team,
+    qb_conflict_text,
+    qb_source_conflicts,
+    with_actual_starters,
 )
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -293,7 +297,9 @@ def games_without(usual, past_starters):
 
 
 def starters_so_far(schedules, season, week):
-    """Each team's starting QBs this season before `week`, in game order."""
+    """Each team's starting QBs this season before `week`, in game order. main()
+    corrects the schedule first (with_actual_starters), so these are the QBs who
+    really started: a wrong name here once ran NE's penalty a game too long."""
     played = schedules.filter(
         (pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") < week) & pl.col("result").is_not_null()
     ).sort("week")
@@ -313,31 +319,6 @@ def usual_qb_by_team(schedules, season, week):
         t: max(dict.fromkeys(qbs), key=qbs.count)
         for t, qbs in starters_so_far(schedules, season, week).items() if len(qbs) >= 2
     }
-
-
-def live_qb_starters(schedules, depth_charts, season, week):
-    """Each team's expected QB for an upcoming week: the starter the schedule
-    names for that week, else the depth chart's QB1, else whoever started most
-    recently. The schedule comes first because nflverse's depth charts lag: on
-    2026 Weeks 1-12 the QB1 listed the day before kickoff wasn't the starter in
-    31 of 358 team-games -- mostly an injured starter still listed (LAC's
-    Herbert in Week 12), once a healthy one listed third (NE's Maye). With no
-    2026 injury-report feed, those games went unflagged or flagged wrongly."""
-    played = schedules.filter(
-        (pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") < week) & pl.col("result").is_not_null()
-    ).sort("week")
-    starters = {}
-    for r in played.iter_rows(named=True):
-        for side in ("home", "away"):
-            if r[f"{side}_qb_id"]:
-                starters[r[f"{side}_team"]] = r[f"{side}_qb_id"]
-    starters.update({t: qb for t, qb in starting_qb_by_team(depth_charts, season).items() if qb})
-    named = schedules.filter((pl.col("season") == season) & (pl.col("game_type") == "REG") & (pl.col("week") == week))
-    for r in named.iter_rows(named=True):
-        for side in ("home", "away"):
-            if r[f"{side}_qb_id"]:
-                starters[r[f"{side}_team"]] = r[f"{side}_qb_id"]
-    return starters
 
 
 def ats_pick(margin_home, spread_home):
@@ -560,7 +541,7 @@ def _signed(x):
 
 def _qb_status(flag):
     if flag["status"] == "Backup starting":
-        return "out of the lineup for a lower-rated replacement"
+        return "listed behind a lower-rated replacement" if flag.get("uncertain") else "out of the lineup for a lower-rated replacement"
     return "on Reserve" if flag["status"] == "Reserve" else f"listed {flag['status']}"
 
 
@@ -736,7 +717,7 @@ def build_storyline(
     oline_home, oline_away, coach_home, coach_away, revenge_flag,
     weather, international_site, neutral_site, roof, breakdown=None, ranks=None,
     qb_injury_home=None, qb_injury_away=None, former_coach_home=None, former_coach_away=None,
-    phrasing=None, race=None,
+    phrasing=None, race=None, qb_uncertain=None,
 ):
     """A short prose readout of *why* the model landed where it did --
     the same factors already computed for this game, synthesized into
@@ -796,6 +777,9 @@ def build_storyline(
                 f"{team} has gone {flag['games_without']} straight games without its usual starting QB. By now "
                 f"{team}'s {UPCOMING_SEASON} numbers carry that change, so the model no longer adds a QB penalty."
             )
+
+    for team, conflict in (qb_uncertain or {}).items():
+        sentences.append(f"{qb_conflict_text(team, conflict)} The model goes with {conflict['starter']}.")
 
     if weights:
         share = sum(weights[s][p] for s in ("home", "away") for p in ("off", "def")) / 4
@@ -938,11 +922,19 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
     # The penalty covers the first QB_OUT_GAMES games without the usual starter. After
     # that the flag stays on the card as context, unscored: this season's plays and
     # scores already carry the change, and the backtest finds no cost left to add.
+    try:
+        fantasypros = fantasypros_top_qbs(schedules, UPCOMING_SEASON, next_week)
+    except Exception as e:
+        print(f"  WARNING: FantasyPros QB ranks unavailable ({e}), checking starters without them")
+        fantasypros = {}
+    qb_conflicts = qb_source_conflicts(schedules, depth_charts, UPCOMING_SEASON, next_week, fantasypros)
     past_starters = starters_so_far(schedules, UPCOMING_SEASON, next_week)
     for team, flag in qb_injury_flags.items():
         run = games_without(usual_qb[team], past_starters.get(team, [])) if team in usual_qb else 0
         if run >= QB_OUT_GAMES:
             flag.update(settled=True, games_without=run)
+        if team in qb_conflicts:
+            flag["uncertain"] = True
 
     picks = []
     for r in week_games.iter_rows(named=True):
@@ -1011,7 +1003,7 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
             breakdown=breakdown, ranks={home: ranks[home], away: ranks[away]} if game_ranks else None,
             qb_injury_home=qb_injury_home, qb_injury_away=qb_injury_away,
             former_coach_home=former_coach_home, former_coach_away=former_coach_away,
-            phrasing=phrasing, race=race,
+            phrasing=phrasing, race=race, qb_uncertain={t: qb_conflicts[t] for t in (home, away) if t in qb_conflicts},
         )
         market = build_market(r, model_margin_home)
 
@@ -1038,6 +1030,7 @@ def build_game_board(schedules, eff, injuries, q, rosters=None):
                 "oline_continuity": {"home": oline_home, "away": oline_away},
                 "coach_continuity": {"home": coach_home, "away": coach_away},
                 "qb_injury": {"home": qb_injury_home, "away": qb_injury_away},
+                "qb_uncertain": {"home": qb_conflicts.get(home), "away": qb_conflicts.get(away)},
                 "qb_change": {
                     "home": bool(game_ranks and ratings[home]["qb_adj"]),
                     "away": bool(game_ranks and ratings[away]["qb_adj"]),
@@ -1262,6 +1255,9 @@ def main():
     if live_stats is not None and not live_stats.is_empty():
         team_stats = pl.concat([team_stats, live_stats], how="diagonal_relaxed")
     eff = team_game_efficiency(team_stats, schedules)
+    live_players = load_live_player_stats(UPCOMING_SEASON, allow_empty=True)
+    if live_players is not None and not live_players.is_empty():
+        schedules = with_actual_starters(schedules, live_players, UPCOMING_SEASON)
     q = qb_quality(load_cache("player_stats_weekly"))
 
     print(f"Building {RETRO_SEASON} walk-forward backtest...")
@@ -1307,6 +1303,18 @@ def load_live_team_stats(season, allow_empty=False):
     except Exception as e:
         if allow_empty:
             print(f"  no team_stats for {season} yet ({e}) -- expected before that season's games start")
+            return None
+        raise
+
+
+def load_live_player_stats(season, allow_empty=False):
+    import nflreadpy as nfl
+
+    try:
+        return nfl.load_player_stats(seasons=[season])
+    except Exception as e:
+        if allow_empty:
+            print(f"  no player_stats for {season} yet ({e}) -- past starters come from the schedule alone")
             return None
         raise
 

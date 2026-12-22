@@ -257,13 +257,16 @@ function factorTags(g) {
   if (g.div_game) tags.push(`<span class="factor-tag">Division game</span>`);
   const homeQbOut = g.qb_injury && g.qb_injury.home;
   const awayQbOut = g.qb_injury && g.qb_injury.away;
-  const qbStatusLabel = s => s === 'Reserve' ? 'QB on Reserve' : s === 'Backup starting' ? 'backup QB starting' : `QB ${s}`;
+  const qbStatusLabel = f => f.status === 'Reserve' ? 'QB on Reserve' : f.status === 'Backup starting' ? `backup QB ${f.uncertain ? 'listed' : 'starting'}` : `QB ${f.status}`;
   // A flag past a new starter's third game is context only: the model no longer scores it.
   const qbTag = (team, f) => f.settled
-    ? `<span class="factor-tag">${teamSpan(team)} ${qbStatusLabel(f.status)}, game ${f.games_without + 1} (no penalty)</span>`
-    : `<span class="factor-tag flag">${teamSpan(team)} ${qbStatusLabel(f.status)}</span>`;
+    ? `<span class="factor-tag">${teamSpan(team)} ${qbStatusLabel(f)}, game ${f.games_without + 1} (no penalty)</span>`
+    : `<span class="factor-tag flag">${teamSpan(team)} ${qbStatusLabel(f)}</span>`;
   if (homeQbOut) tags.push(qbTag(g.home_team, homeQbOut));
   if (awayQbOut) tags.push(qbTag(g.away_team, awayQbOut));
+  for (const side of ['away', 'home']) {
+    if (g.qb_uncertain && g.qb_uncertain[side]) tags.push(`<span class="factor-tag">${teamSpan(g[side + '_team'])} QB uncertain</span>`);
+  }
   for (const side of ['away', 'home']) {
     if (g.qb_change && g.qb_change[side]) tags.push(`<span class="factor-tag flag">${teamSpan(g[side + '_team'])} new QB since last season</span>`);
   }
@@ -499,7 +502,11 @@ function summaryChips(g) {
   if (g.div_game) chips.push('<span class="mini-tag">Division</span>');
   for (const side of ['away', 'home']) {
     const qb = g.qb_injury && g.qb_injury[side];
-    if (qb) chips.push(`<span class="mini-tag${qb.settled ? '' : ' flag'}">${g[side + '_team']} ${qb.settled ? 'backup QB' : 'QB out'}</span>`);
+    const uncertain = g.qb_uncertain && g.qb_uncertain[side];
+    // One chip when the only reason for the flag is who's listed to start, highlighted if it moves the margin.
+    const listed = qb && uncertain && qb.status === 'Backup starting';
+    if (qb && !listed) chips.push(`<span class="mini-tag${qb.settled ? '' : ' flag'}">${g[side + '_team']} ${qb.settled ? 'backup QB' : 'QB out'}</span>`);
+    if (uncertain) chips.push(`<span class="mini-tag${listed && !qb.settled ? ' flag' : ''}">${g[side + '_team']} QB uncertain</span>`);
   }
   if (g.revenge_game && (g.revenge_game.home || g.revenge_game.away)) chips.push(`<span class="mini-tag${scored(g, 'revenge') ? ' flag' : ''}">Revenge</span>`);
   if (g.former_coach) chips.push(`<span class="mini-tag${scored(g, 'former_coach') ? ' flag' : ''}">Former coach</span>`);
@@ -615,6 +622,7 @@ function renderSeasonRecord(acc, lastGraded) {
   const el = document.getElementById('track-record-versions');
   if (!lastGraded) { el.style.display = 'none'; return; }
   const firstWeek = acc.weeks[0].week;
+  const favorites = acc.season_to_date[acc.season_to_date.length - 1].vegas_winners;
   el.innerHTML = `
     <table class="data-table">
       <thead><tr><th class="left">The model</th><th class="w-record">Spread picks</th><th class="w-record">Picked winner</th></tr></thead>
@@ -622,7 +630,7 @@ function renderSeasonRecord(acc, lastGraded) {
         <tr>
           <td class="left">${acc.weeks[0].season} season, Weeks ${firstWeek}–${lastGraded}</td>
           <td class="num-center">${recordText(acc.ats) || 'Pending'}</td>
-          <td class="num-center">${recordText(acc.outright) || 'Pending'}</td>
+          <td class="num-center">${recordText(acc.outright) || 'Pending'}${favorites ? `<div class="tr-baseline">Favorites won ${(favorites * 100).toFixed(1)}%</div>` : ''}</td>
         </tr>
       </tbody>
     </table>
