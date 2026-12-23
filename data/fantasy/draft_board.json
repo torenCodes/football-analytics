@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T20:49:30.526721+00:00"
+    "generated_at": "2026-12-23T01:17:53.686067+00:00"
   },
   "ppr": {
     "season_baseline": 2025,
@@ -5446,9 +5446,9 @@
           "coordinator_role": "DC",
           "edge_score": 7.05,
           "market_rank": 7.4,
-          "model_rank": 16,
-          "market_gap": -8.6,
-          "explain": "Same DC (Steve Spagnuolo) returning, so scheme continuity holds. The market ranks KC D/ST 9 spots higher than we do \u2014 our model is more cautious here.",
+          "model_rank": 17,
+          "market_gap": -9.6,
+          "explain": "Same DC (Steve Spagnuolo) returning, so scheme continuity holds. The market ranks KC D/ST 10 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 7
         },
         {
@@ -5512,9 +5512,9 @@
           "coordinator_role": "DC",
           "edge_score": 6.89,
           "market_rank": 10.0,
-          "model_rank": 17,
-          "market_gap": -7.0,
-          "explain": "Playing under a new head coach this season adds scheme uncertainty. New DC (Mike Rutenberg) means a new scheme to learn too. The market ranks CLE D/ST 7 spots higher than we do \u2014 our model is more cautious here.",
+          "model_rank": 16,
+          "market_gap": -6.0,
+          "explain": "Playing under a new head coach this season adds scheme uncertainty. New DC (Mike Rutenberg) means a new scheme to learn too. The market ranks CLE D/ST 6 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 10
         },
         {
@@ -9006,28 +9006,6 @@
           "our_rank": 36
         },
         {
-          "player_id": "00-0039915",
-          "name": "Ladd McConkey",
-          "position": "WR",
-          "team": "LAC",
-          "baseline_ppg": 5.91,
-          "season_ppg": 7.18,
-          "last6_ppg": 4.63,
-          "games_played_2025": 16,
-          "line_continuity_pct": 0.4,
-          "line_continuity_type": "oline",
-          "same_head_coach": true,
-          "same_coordinator": false,
-          "coordinator_name": "Mike McDaniel",
-          "coordinator_role": "OC",
-          "edge_score": 6.74,
-          "market_rank": 27.0,
-          "model_rank": 55,
-          "market_gap": -28.0,
-          "explain": "O-line continuity is shaky (40%), a drag on the Edge Score this early. New OC (Mike McDaniel) means a new scheme to learn too. The market ranks Ladd McConkey 28 spots higher than we do \u2014 our model is more cautious here.",
-          "our_rank": 37
-        },
-        {
           "player_id": "00-0038997",
           "name": "Josh Downs",
           "position": "WR",
@@ -9042,11 +9020,33 @@
           "same_coordinator": false,
           "coordinator_name": "Eric Bieniemy",
           "coordinator_role": "OC",
-          "edge_score": 6.73,
+          "edge_score": 6.74,
           "market_rank": 24.0,
           "model_rank": 64,
           "market_gap": -40.0,
           "explain": "New OC (Eric Bieniemy) means a new scheme to learn too. The market ranks Josh Downs 40 spots higher than we do \u2014 our model is more cautious here.",
+          "our_rank": 37
+        },
+        {
+          "player_id": "00-0039915",
+          "name": "Ladd McConkey",
+          "position": "WR",
+          "team": "LAC",
+          "baseline_ppg": 5.91,
+          "season_ppg": 7.18,
+          "last6_ppg": 4.63,
+          "games_played_2025": 16,
+          "line_continuity_pct": 0.4,
+          "line_continuity_type": "oline",
+          "same_head_coach": true,
+          "same_coordinator": false,
+          "coordinator_name": "Mike McDaniel",
+          "coordinator_role": "OC",
+          "edge_score": 6.73,
+          "market_rank": 27.0,
+          "model_rank": 56,
+          "market_gap": -29.0,
+          "explain": "O-line continuity is shaky (40%), a drag on the Edge Score this early. New OC (Mike McDaniel) means a new scheme to learn too. The market ranks Ladd McConkey 29 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 38
         },
         {
@@ -11448,9 +11448,9 @@
           "coordinator_role": "DC",
           "edge_score": 7.05,
           "market_rank": 7.4,
-          "model_rank": 16,
-          "market_gap": -8.6,
-          "explain": "Same DC (Steve Spagnuolo) returning, so scheme continuity holds. The market ranks KC D/ST 9 spots higher than we do \u2014 our model is more cautious here.",
+          "model_rank": 17,
+          "market_gap": -9.6,
+          "explain": "Same DC (Steve Spagnuolo) returning, so scheme continuity holds. The market ranks KC D/ST 10 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 7
         },
         {
@@ -11514,9 +11514,9 @@
           "coordinator_role": "DC",
           "edge_score": 6.89,
           "market_rank": 10.0,
-          "model_rank": 17,
-          "market_gap": -7.0,
-          "explain": "Playing under a new head coach this season adds scheme uncertainty. New DC (Mike Rutenberg) means a new scheme to learn too. The market ranks CLE D/ST 7 spots higher than we do \u2014 our model is more cautious here.",
+          "model_rank": 16,
+          "market_gap": -6.0,
+          "explain": "Playing under a new head coach this season adds scheme uncertainty. New DC (Mike Rutenberg) means a new scheme to learn too. The market ranks CLE D/ST 6 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 10
         },
         {
