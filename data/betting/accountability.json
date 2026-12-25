@@ -1,17 +1,17 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T00:39:38.048322+00:00"
+    "generated_at": "2026-12-25T20:03:25.855137+00:00"
   },
   "weeks_graded": 16,
   "ats": {
-    "graded": 214,
-    "correct": 109,
-    "accuracy": 0.509
+    "graded": 215,
+    "correct": 110,
+    "accuracy": 0.512
   },
   "outright": {
-    "graded": 221,
-    "correct": 136,
-    "accuracy": 0.615
+    "graded": 222,
+    "correct": 137,
+    "accuracy": 0.617
   },
   "by_model": {
     "v0": {
@@ -85,18 +85,18 @@
         16
       ],
       "ats": {
-        "graded": 45,
-        "correct": 24,
-        "accuracy": 0.533
+        "graded": 46,
+        "correct": 25,
+        "accuracy": 0.543
       },
       "outright": {
-        "graded": 44,
-        "correct": 27,
-        "accuracy": 0.614
+        "graded": 45,
+        "correct": 28,
+        "accuracy": 0.622
       },
-      "games": 45,
-      "model_corr": 0.32,
-      "vegas_corr": 0.464
+      "games": 46,
+      "model_corr": 0.327,
+      "vegas_corr": 0.469
     }
   },
   "season_to_date": [
@@ -324,6 +324,21 @@
       "vegas_mae": 9.31,
       "model_winners": 0.615,
       "vegas_winners": 0.667
+    },
+    {
+      "week": 16,
+      "games": 225,
+      "ats": {
+        "graded": 215,
+        "correct": 110,
+        "accuracy": 0.512
+      },
+      "model_corr": 0.311,
+      "vegas_corr": 0.478,
+      "model_mae": 9.95,
+      "vegas_mae": 9.28,
+      "model_winners": 0.617,
+      "vegas_winners": 0.668
     }
   ],
   "weeks": [
@@ -3529,16 +3544,16 @@
       "week": 16,
       "round": null,
       "model_version": "v2.1",
-      "locked_at": "2026-12-25T00:39:37.972660+00:00",
+      "locked_at": "2026-12-25T20:03:25.844904+00:00",
       "ats": {
-        "graded": 0,
-        "correct": 0,
-        "accuracy": null
+        "graded": 1,
+        "correct": 1,
+        "accuracy": 1.0
       },
       "outright": {
-        "graded": 0,
-        "correct": 0,
-        "accuracy": null
+        "graded": 1,
+        "correct": 1,
+        "accuracy": 1.0
       },
       "games": [
         {
@@ -3549,10 +3564,10 @@
           "spread_home": -7.0,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -4,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_16_GB_CHI",
@@ -3598,7 +3613,7 @@
           "home_team": "IND",
           "away_team": "CIN",
           "model_margin_home": -2.5,
-          "spread_home": -7.5,
+          "spread_home": -8.5,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
@@ -3756,22 +3771,22 @@
   "first_lines": {
     "weeks": [
       3,
-      15
+      16
     ],
     "at_first_line": {
-      "graded": 179,
-      "correct": 93,
-      "accuracy": 0.52
+      "graded": 180,
+      "correct": 94,
+      "accuracy": 0.522
     },
     "at_closing_line": {
-      "graded": 183,
-      "correct": 94,
-      "accuracy": 0.514
+      "graded": 184,
+      "correct": 95,
+      "accuracy": 0.516
     },
     "line_moved_our_way": {
-      "graded": 113,
-      "correct": 62,
-      "accuracy": 0.549
+      "graded": 114,
+      "correct": 63,
+      "accuracy": 0.553
     }
   }
 }

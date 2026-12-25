@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-25T00:39:38.673968+00:00"
+  "generated_at": "2026-12-25T20:03:26.432357+00:00"
  },
  "season": 2026,
  "week": 16,
@@ -8,21 +8,6 @@
  "live": true,
  "rule_mph": 10,
  "spots": [
-  {
-   "game_id": "2026_16_HOU_PHI",
-   "week": 16,
-   "gameday": "2026-12-24",
-   "gametime": "20:15",
-   "weekday": "Thursday",
-   "kickoff_utc": "2026-12-25T01:15:00+00:00",
-   "away_team": "HOU",
-   "home_team": "PHI",
-   "forecast_mph": 10.4,
-   "gust_mph": 30.2,
-   "total": 35.5,
-   "spot": true,
-   "locked_at": "2026-12-25T00:39:38.673968+00:00"
-  },
   {
    "game_id": "2026_16_GB_CHI",
    "week": 16,
@@ -41,11 +26,21 @@
  ],
  "outdoor_games": 9,
  "record": {
-  "under": 12,
+  "under": 13,
   "over": 5,
   "push": 0
  },
  "past": [
+  {
+   "game_id": "2026_16_HOU_PHI",
+   "week": 16,
+   "away_team": "HOU",
+   "home_team": "PHI",
+   "forecast_mph": 10.4,
+   "total": 35.5,
+   "final": 30,
+   "result": "under"
+  },
   {
    "game_id": "2026_15_NE_KC",
    "week": 15,
