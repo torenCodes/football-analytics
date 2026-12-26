@@ -1,17 +1,17 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T20:03:25.855137+00:00"
+    "generated_at": "2026-12-26T02:34:41.346732+00:00"
   },
   "weeks_graded": 16,
   "ats": {
-    "graded": 215,
-    "correct": 110,
+    "graded": 217,
+    "correct": 111,
     "accuracy": 0.512
   },
   "outright": {
-    "graded": 222,
-    "correct": 137,
-    "accuracy": 0.617
+    "graded": 224,
+    "correct": 139,
+    "accuracy": 0.621
   },
   "by_model": {
     "v0": {
@@ -85,18 +85,18 @@
         16
       ],
       "ats": {
-        "graded": 46,
-        "correct": 25,
-        "accuracy": 0.543
+        "graded": 48,
+        "correct": 26,
+        "accuracy": 0.542
       },
       "outright": {
-        "graded": 45,
-        "correct": 28,
-        "accuracy": 0.622
+        "graded": 47,
+        "correct": 30,
+        "accuracy": 0.638
       },
-      "games": 46,
-      "model_corr": 0.327,
-      "vegas_corr": 0.469
+      "games": 48,
+      "model_corr": 0.33,
+      "vegas_corr": 0.471
     }
   },
   "season_to_date": [
@@ -327,18 +327,18 @@
     },
     {
       "week": 16,
-      "games": 225,
+      "games": 227,
       "ats": {
-        "graded": 215,
-        "correct": 110,
+        "graded": 217,
+        "correct": 111,
         "accuracy": 0.512
       },
-      "model_corr": 0.311,
+      "model_corr": 0.312,
       "vegas_corr": 0.478,
-      "model_mae": 9.95,
-      "vegas_mae": 9.28,
-      "model_winners": 0.617,
-      "vegas_winners": 0.668
+      "model_mae": 9.87,
+      "vegas_mae": 9.21,
+      "model_winners": 0.621,
+      "vegas_winners": 0.671
     }
   ],
   "weeks": [
@@ -3544,15 +3544,15 @@
       "week": 16,
       "round": null,
       "model_version": "v2.1",
-      "locked_at": "2026-12-25T20:03:25.844904+00:00",
+      "locked_at": "2026-12-26T02:34:41.335822+00:00",
       "ats": {
-        "graded": 1,
-        "correct": 1,
-        "accuracy": 1.0
+        "graded": 3,
+        "correct": 2,
+        "accuracy": 0.667
       },
       "outright": {
-        "graded": 1,
-        "correct": 1,
+        "graded": 3,
+        "correct": 3,
         "accuracy": 1.0
       },
       "games": [
@@ -3577,10 +3577,10 @@
           "spread_home": 3.5,
           "our_pick": "away",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": 2,
+          "push": false,
+          "correct": true,
+          "winner_correct": true
         },
         {
           "game_id": "2026_16_BUF_DEN",
@@ -3590,10 +3590,10 @@
           "spread_home": -3.0,
           "our_pick": "home",
           "no_lean": false,
-          "result": null,
-          "push": null,
-          "correct": null,
-          "winner_correct": null
+          "result": -4,
+          "push": false,
+          "correct": false,
+          "winner_correct": true
         },
         {
           "game_id": "2026_16_LA_SEA",
@@ -3652,7 +3652,7 @@
           "home_team": "PIT",
           "away_team": "CAR",
           "model_margin_home": 1.0,
-          "spread_home": -3.0,
+          "spread_home": -2.5,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
@@ -3730,7 +3730,7 @@
           "home_team": "KC",
           "away_team": "SF",
           "model_margin_home": 0.1,
-          "spread_home": -3.0,
+          "spread_home": -2.5,
           "our_pick": "home",
           "no_lean": false,
           "result": null,
@@ -3774,13 +3774,13 @@
       16
     ],
     "at_first_line": {
-      "graded": 180,
-      "correct": 94,
+      "graded": 182,
+      "correct": 95,
       "accuracy": 0.522
     },
     "at_closing_line": {
-      "graded": 184,
-      "correct": 95,
+      "graded": 186,
+      "correct": 96,
       "accuracy": 0.516
     },
     "line_moved_our_way": {

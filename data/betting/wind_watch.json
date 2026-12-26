@@ -1,36 +1,30 @@
 {
  "meta": {
-  "generated_at": "2026-12-25T20:03:26.432357+00:00"
+  "generated_at": "2026-12-26T02:34:41.764249+00:00"
  },
  "season": 2026,
  "week": 16,
  "first_week": 9,
  "live": true,
  "rule_mph": 10,
- "spots": [
-  {
-   "game_id": "2026_16_GB_CHI",
-   "week": 16,
-   "gameday": "2026-12-25",
-   "gametime": "13:00",
-   "weekday": "Friday",
-   "kickoff_utc": "2026-12-25T18:00:00+00:00",
-   "away_team": "GB",
-   "home_team": "CHI",
-   "forecast_mph": 12.9,
-   "gust_mph": 28.4,
-   "total": 48.5,
-   "spot": true,
-   "locked_at": "2026-12-25T00:39:38.673968+00:00"
-  }
- ],
+ "spots": [],
  "outdoor_games": 9,
  "record": {
-  "under": 13,
+  "under": 14,
   "over": 5,
   "push": 0
  },
  "past": [
+  {
+   "game_id": "2026_16_GB_CHI",
+   "week": 16,
+   "away_team": "GB",
+   "home_team": "CHI",
+   "forecast_mph": 12.9,
+   "total": 48.5,
+   "final": 40,
+   "result": "under"
+  },
   {
    "game_id": "2026_16_HOU_PHI",
    "week": 16,
