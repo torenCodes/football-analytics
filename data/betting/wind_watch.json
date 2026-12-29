@@ -1,14 +1,60 @@
 {
  "meta": {
-  "generated_at": "2026-12-29T02:57:27.870277+00:00"
+  "generated_at": "2026-12-29T07:39:00.928885+00:00"
  },
  "season": 2026,
- "week": 16,
+ "week": 17,
  "first_week": 9,
  "live": true,
  "rule_mph": 10,
- "spots": [],
- "outdoor_games": 9,
+ "spots": [
+  {
+   "game_id": "2026_17_BUF_MIA",
+   "week": 17,
+   "gameday": "2027-01-03",
+   "gametime": "13:00",
+   "weekday": "Sunday",
+   "kickoff_utc": "2027-01-03T18:00:00+00:00",
+   "away_team": "BUF",
+   "home_team": "MIA",
+   "forecast_mph": 11.7,
+   "gust_mph": 11.7,
+   "total": 43.5,
+   "spot": true,
+   "locked_at": "2026-12-29T07:39:00.928885+00:00"
+  },
+  {
+   "game_id": "2026_17_DET_CHI",
+   "week": 17,
+   "gameday": "2027-01-03",
+   "gametime": "16:25",
+   "weekday": "Sunday",
+   "kickoff_utc": "2027-01-03T21:25:00+00:00",
+   "away_team": "DET",
+   "home_team": "CHI",
+   "forecast_mph": 13.6,
+   "gust_mph": 29.5,
+   "total": 51.5,
+   "spot": true,
+   "locked_at": "2026-12-29T07:39:00.928885+00:00"
+  },
+  {
+   "game_id": "2026_17_HOU_GB",
+   "week": 17,
+   "gameday": "2027-01-04",
+   "gametime": "20:15",
+   "weekday": "Monday",
+   "kickoff_utc": "2027-01-05T01:15:00+00:00",
+   "away_team": "HOU",
+   "home_team": "GB",
+   "forecast_mph": 18.2,
+   "gust_mph": 33.8,
+   "total": 43.5,
+   "spot": true,
+   "locked_at": "2026-12-29T07:39:00.928885+00:00"
+  }
+ ],
+ "outdoor_games": 12,
  "record": {
   "under": 14,
   "over": 5,
