@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T06:57:55.565388+00:00"
+    "generated_at": "2026-12-29T15:10:53.444588+00:00"
   },
   "available": true,
   "season": 2026,
@@ -424,20 +424,20 @@
       },
       "K": {
         "players_graded": 32,
-        "mean_abs_rank_error": 11.7,
+        "mean_abs_rank_error": 11.6,
         "hit_rate_within_5": 0.312,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.179,
-          "market_rho": 0.352
+          "ours_rho": 0.192,
+          "market_rho": 0.365
         },
         "biggest_steals": [
           {
             "player_id": "00-0035269",
             "name": "Matt Gay",
             "preseason_rank": 37,
-            "actual_rank": 4,
-            "rank_error": -33,
+            "actual_rank": 3,
+            "rank_error": -34,
             "games": 15,
             "ppg": 10.1
           },
@@ -445,8 +445,8 @@
             "player_id": "00-0038428",
             "name": "Andre Szmyt",
             "preseason_rank": 36,
-            "actual_rank": 12,
-            "rank_error": -24,
+            "actual_rank": 13,
+            "rank_error": -23,
             "games": 15,
             "ppg": 8.9
           },
@@ -528,12 +528,12 @@
       },
       "DST": {
         "players_graded": 32,
-        "mean_abs_rank_error": 8.3,
+        "mean_abs_rank_error": 8.4,
         "hit_rate_within_5": 0.375,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.393,
-          "market_rho": 0.388
+          "ours_rho": 0.378,
+          "market_rho": 0.375
         },
         "biggest_steals": [
           {
@@ -546,6 +546,15 @@
             "ppg": 7.5
           },
           {
+            "player_id": "NYJ_DST",
+            "name": "NYJ D/ST",
+            "preseason_rank": 32,
+            "actual_rank": 13,
+            "rank_error": -19,
+            "games": 15,
+            "ppg": 6.2
+          },
+          {
             "player_id": "GB_DST",
             "name": "GB D/ST",
             "preseason_rank": 28,
@@ -553,15 +562,6 @@
             "rank_error": -18,
             "games": 15,
             "ppg": 6.6
-          },
-          {
-            "player_id": "NYJ_DST",
-            "name": "NYJ D/ST",
-            "preseason_rank": 32,
-            "actual_rank": 14,
-            "rank_error": -18,
-            "games": 15,
-            "ppg": 6.2
           },
           {
             "player_id": "PIT_DST",
@@ -587,8 +587,8 @@
             "player_id": "PHI_DST",
             "name": "PHI D/ST",
             "preseason_rank": 4,
-            "actual_rank": 27,
-            "rank_error": 23,
+            "actual_rank": 28,
+            "rank_error": 24,
             "games": 15,
             "ppg": 3.8
           },
@@ -605,8 +605,8 @@
             "player_id": "NO_DST",
             "name": "NO D/ST",
             "preseason_rank": 9,
-            "actual_rank": 25,
-            "rank_error": 16,
+            "actual_rank": 24,
+            "rank_error": 15,
             "games": 15,
             "ppg": 4.9
           },
@@ -1032,8 +1032,8 @@
             "player_id": "00-0030061",
             "name": "Zach Ertz",
             "preseason_rank": 25,
-            "actual_rank": 73,
-            "rank_error": 48,
+            "actual_rank": 72,
+            "rank_error": 47,
             "games": 6,
             "ppg": 1.1
           },
@@ -1050,20 +1050,20 @@
       },
       "K": {
         "players_graded": 32,
-        "mean_abs_rank_error": 11.7,
+        "mean_abs_rank_error": 11.6,
         "hit_rate_within_5": 0.312,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.179,
-          "market_rho": 0.352
+          "ours_rho": 0.192,
+          "market_rho": 0.365
         },
         "biggest_steals": [
           {
             "player_id": "00-0035269",
             "name": "Matt Gay",
             "preseason_rank": 37,
-            "actual_rank": 4,
-            "rank_error": -33,
+            "actual_rank": 3,
+            "rank_error": -34,
             "games": 15,
             "ppg": 10.1
           },
@@ -1071,8 +1071,8 @@
             "player_id": "00-0038428",
             "name": "Andre Szmyt",
             "preseason_rank": 36,
-            "actual_rank": 12,
-            "rank_error": -24,
+            "actual_rank": 13,
+            "rank_error": -23,
             "games": 15,
             "ppg": 8.9
           },
@@ -1154,12 +1154,12 @@
       },
       "DST": {
         "players_graded": 32,
-        "mean_abs_rank_error": 8.3,
+        "mean_abs_rank_error": 8.4,
         "hit_rate_within_5": 0.375,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.393,
-          "market_rho": 0.388
+          "ours_rho": 0.378,
+          "market_rho": 0.375
         },
         "biggest_steals": [
           {
@@ -1172,6 +1172,15 @@
             "ppg": 7.5
           },
           {
+            "player_id": "NYJ_DST",
+            "name": "NYJ D/ST",
+            "preseason_rank": 32,
+            "actual_rank": 13,
+            "rank_error": -19,
+            "games": 15,
+            "ppg": 6.2
+          },
+          {
             "player_id": "GB_DST",
             "name": "GB D/ST",
             "preseason_rank": 28,
@@ -1179,15 +1188,6 @@
             "rank_error": -18,
             "games": 15,
             "ppg": 6.6
-          },
-          {
-            "player_id": "NYJ_DST",
-            "name": "NYJ D/ST",
-            "preseason_rank": 32,
-            "actual_rank": 14,
-            "rank_error": -18,
-            "games": 15,
-            "ppg": 6.2
           },
           {
             "player_id": "PIT_DST",
@@ -1213,8 +1213,8 @@
             "player_id": "PHI_DST",
             "name": "PHI D/ST",
             "preseason_rank": 4,
-            "actual_rank": 27,
-            "rank_error": 23,
+            "actual_rank": 28,
+            "rank_error": 24,
             "games": 15,
             "ppg": 3.8
           },
@@ -1231,8 +1231,8 @@
             "player_id": "NO_DST",
             "name": "NO D/ST",
             "preseason_rank": 9,
-            "actual_rank": 25,
-            "rank_error": 16,
+            "actual_rank": 24,
+            "rank_error": 15,
             "games": 15,
             "ppg": 4.9
           },
