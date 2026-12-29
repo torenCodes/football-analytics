@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T15:10:53.444588+00:00"
+    "generated_at": "2026-12-29T15:44:26.010298+00:00"
   },
   "available": true,
   "season": 2026,
@@ -424,12 +424,12 @@
       },
       "K": {
         "players_graded": 32,
-        "mean_abs_rank_error": 11.6,
-        "hit_rate_within_5": 0.312,
+        "mean_abs_rank_error": 11.8,
+        "hit_rate_within_5": 0.281,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.192,
-          "market_rho": 0.365
+          "ours_rho": 0.171,
+          "market_rho": 0.348
         },
         "biggest_steals": [
           {
@@ -532,8 +532,8 @@
         "hit_rate_within_5": 0.375,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.378,
-          "market_rho": 0.375
+          "ours_rho": 0.387,
+          "market_rho": 0.377
         },
         "biggest_steals": [
           {
@@ -546,15 +546,6 @@
             "ppg": 7.5
           },
           {
-            "player_id": "NYJ_DST",
-            "name": "NYJ D/ST",
-            "preseason_rank": 32,
-            "actual_rank": 13,
-            "rank_error": -19,
-            "games": 15,
-            "ppg": 6.2
-          },
-          {
             "player_id": "GB_DST",
             "name": "GB D/ST",
             "preseason_rank": 28,
@@ -562,6 +553,15 @@
             "rank_error": -18,
             "games": 15,
             "ppg": 6.6
+          },
+          {
+            "player_id": "NYJ_DST",
+            "name": "NYJ D/ST",
+            "preseason_rank": 32,
+            "actual_rank": 14,
+            "rank_error": -18,
+            "games": 15,
+            "ppg": 6.2
           },
           {
             "player_id": "PIT_DST",
@@ -1050,12 +1050,12 @@
       },
       "K": {
         "players_graded": 32,
-        "mean_abs_rank_error": 11.6,
-        "hit_rate_within_5": 0.312,
+        "mean_abs_rank_error": 11.8,
+        "hit_rate_within_5": 0.281,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.192,
-          "market_rho": 0.365
+          "ours_rho": 0.171,
+          "market_rho": 0.348
         },
         "biggest_steals": [
           {
@@ -1158,8 +1158,8 @@
         "hit_rate_within_5": 0.375,
         "vs_consensus": {
           "players": 31,
-          "ours_rho": 0.378,
-          "market_rho": 0.375
+          "ours_rho": 0.387,
+          "market_rho": 0.377
         },
         "biggest_steals": [
           {
@@ -1172,15 +1172,6 @@
             "ppg": 7.5
           },
           {
-            "player_id": "NYJ_DST",
-            "name": "NYJ D/ST",
-            "preseason_rank": 32,
-            "actual_rank": 13,
-            "rank_error": -19,
-            "games": 15,
-            "ppg": 6.2
-          },
-          {
             "player_id": "GB_DST",
             "name": "GB D/ST",
             "preseason_rank": 28,
@@ -1188,6 +1179,15 @@
             "rank_error": -18,
             "games": 15,
             "ppg": 6.6
+          },
+          {
+            "player_id": "NYJ_DST",
+            "name": "NYJ D/ST",
+            "preseason_rank": 32,
+            "actual_rank": 14,
+            "rank_error": -18,
+            "games": 15,
+            "ppg": 6.2
           },
           {
             "player_id": "PIT_DST",
