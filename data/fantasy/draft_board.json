@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T15:44:26.010298+00:00"
+    "generated_at": "2026-12-29T22:11:28.528890+00:00"
   },
   "ppr": {
     "season_baseline": 2025,
@@ -2652,28 +2652,6 @@
           "our_rank": 20
         },
         {
-          "player_id": "00-0038117",
-          "name": "Wan'Dale Robinson",
-          "position": "WR",
-          "team": "TEN",
-          "baseline_ppg": 14.52,
-          "season_ppg": 13.62,
-          "last6_ppg": 15.42,
-          "games_played_2025": 16,
-          "line_continuity_pct": 0.6,
-          "line_continuity_type": "oline",
-          "same_head_coach": false,
-          "same_coordinator": false,
-          "coordinator_name": "Brian Daboll",
-          "coordinator_role": "OC",
-          "edge_score": 13.52,
-          "market_rank": null,
-          "model_rank": 21,
-          "market_gap": null,
-          "explain": "Playing under a new head coach this season adds scheme uncertainty. New OC (Brian Daboll) means a new scheme to learn too.",
-          "our_rank": 21
-        },
-        {
           "player_id": "00-0037740",
           "name": "Garrett Wilson",
           "position": "WR",
@@ -2690,9 +2668,31 @@
           "coordinator_role": "OC",
           "edge_score": 13.52,
           "market_rank": 21.0,
-          "model_rank": 22,
-          "market_gap": -1.0,
+          "model_rank": 21,
+          "market_gap": 0.0,
           "explain": "O-line continuity is elite (80%), a real tailwind here. New OC (Frank Reich) means a new scheme to learn too.",
+          "our_rank": 21
+        },
+        {
+          "player_id": "00-0038117",
+          "name": "Wan'Dale Robinson",
+          "position": "WR",
+          "team": "TEN",
+          "baseline_ppg": 14.52,
+          "season_ppg": 13.62,
+          "last6_ppg": 15.42,
+          "games_played_2025": 16,
+          "line_continuity_pct": 0.6,
+          "line_continuity_type": "oline",
+          "same_head_coach": false,
+          "same_coordinator": false,
+          "coordinator_name": "Brian Daboll",
+          "coordinator_role": "OC",
+          "edge_score": 13.52,
+          "market_rank": null,
+          "model_rank": 22,
+          "market_gap": null,
+          "explain": "Playing under a new head coach this season adds scheme uncertainty. New OC (Brian Daboll) means a new scheme to learn too.",
           "our_rank": 22
         },
         {
@@ -7332,6 +7332,28 @@
           "our_rank": 10
         },
         {
+          "player_id": "00-0039738",
+          "name": "Blake Corum",
+          "position": "RB",
+          "team": "LA",
+          "baseline_ppg": 9.45,
+          "season_ppg": 6.72,
+          "last6_ppg": 12.18,
+          "games_played_2025": 17,
+          "line_continuity_pct": 0.8,
+          "line_continuity_type": "oline",
+          "same_head_coach": true,
+          "same_coordinator": false,
+          "coordinator_name": "Nathan Scheelhaase",
+          "coordinator_role": "OC",
+          "edge_score": 13.29,
+          "market_rank": 10.5,
+          "model_rank": 27,
+          "market_gap": -16.5,
+          "explain": "O-line continuity is elite (80%), a real tailwind here. New OC (Nathan Scheelhaase) means a new scheme to learn too. The market ranks Blake Corum 16 spots higher than we do \u2014 our model is more cautious here.",
+          "our_rank": 11
+        },
+        {
           "player_id": "00-0036555",
           "name": "Chuba Hubbard",
           "position": "RB",
@@ -7346,12 +7368,12 @@
           "same_coordinator": true,
           "coordinator_name": "Brad Idzik",
           "coordinator_role": "OC",
-          "edge_score": 13.29,
+          "edge_score": 13.13,
           "market_rank": 5.5,
           "model_rank": 42,
           "market_gap": -36.5,
           "explain": "Same OC (Brad Idzik) returning, so scheme continuity holds. The market ranks Chuba Hubbard 36 spots higher than we do \u2014 our model is more cautious here.",
-          "our_rank": 11
+          "our_rank": 12
         },
         {
           "player_id": "00-0035700",
@@ -7368,33 +7390,11 @@
           "same_coordinator": true,
           "coordinator_name": "Adam Stenavich",
           "coordinator_role": "OC",
-          "edge_score": 13.13,
+          "edge_score": 12.98,
           "market_rank": 13.75,
           "model_rank": 18,
           "market_gap": -4.2,
           "explain": "Same OC (Adam Stenavich) returning, so scheme continuity holds.",
-          "our_rank": 12
-        },
-        {
-          "player_id": "00-0039738",
-          "name": "Blake Corum",
-          "position": "RB",
-          "team": "LA",
-          "baseline_ppg": 9.45,
-          "season_ppg": 6.72,
-          "last6_ppg": 12.18,
-          "games_played_2025": 17,
-          "line_continuity_pct": 0.8,
-          "line_continuity_type": "oline",
-          "same_head_coach": true,
-          "same_coordinator": false,
-          "coordinator_name": "Nathan Scheelhaase",
-          "coordinator_role": "OC",
-          "edge_score": 12.98,
-          "market_rank": 10.5,
-          "model_rank": 28,
-          "market_gap": -17.5,
-          "explain": "O-line continuity is elite (80%), a real tailwind here. New OC (Nathan Scheelhaase) means a new scheme to learn too. The market ranks Blake Corum 18 spots higher than we do \u2014 our model is more cautious here.",
           "our_rank": 13
         },
         {
@@ -7986,9 +7986,9 @@
           "coordinator_role": "OC",
           "edge_score": 6.79,
           "market_rank": 47.75,
-          "model_rank": 27,
-          "market_gap": 20.8,
-          "explain": "O-line continuity is shaky (20%), a drag on the Edge Score this early. Same OC (Grant Udinski) returning, so scheme continuity holds. We have J.K. Dobbins 21 spots higher than market consensus \u2014 a value the market hasn't priced in yet.",
+          "model_rank": 28,
+          "market_gap": 19.8,
+          "explain": "O-line continuity is shaky (20%), a drag on the Edge Score this early. Same OC (Grant Udinski) returning, so scheme continuity holds. We have J.K. Dobbins 20 spots higher than market consensus \u2014 a value the market hasn't priced in yet.",
           "our_rank": 40
         },
         {
